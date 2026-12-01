@@ -84,15 +84,15 @@ async function carregar(){
   var rows=q.data||[];
   var graos=[],mestres=[],eno=[],comend=[],honra=[];
   rows.forEach(function(m){var g=(""+(m.grau||"")).toLowerCase(),n=(""+(m.nome||"")).toLowerCase();
-    if(/jean.?marc/.test(n)){m._titulo="Grão-Mestre · International";m._destaque=1;graos.push(m);}
+    if(/jean.?marc/.test(n)){m._titulo="Grão-Mestre de Honra";m._sub="Grand Maître International 2023–2026";m._jm=1;honra.push(m);}
     else if(rank(m.grau)===0){m._titulo="Grão-Mestre · Brasil";m._destaque=1;graos.push(m);}
     else if(/giacometti/.test(n)){m._titulo="Enólogo da Commanderie";m._sub="Comendador"+(m.nucleo?(" · "+m.nucleo):"");eno.push(m);}
     else if(g.indexOf("honra")>=0)honra.push(m);else if(g.indexOf("mestre")>=0){m._titulo="Mestre"+(m.nucleo?(" · "+m.nucleo):"");mestres.push(m);}else comend.push(m);});
-  if(!graos.some(function(m){return m._titulo.indexOf("International")>=0;}))graos.unshift({nome:"Jean-Marc",_titulo:"Grão-Mestre · International",_sub:"Commanderies de Bordeaux",_destaque:1});
+  if(!graos.some(function(m){return m._titulo.indexOf("International")>=0;}))graos.unshift({nome:"Hubert de Boüard",_titulo:"Grão-Mestre · International",_sub:"Grand Conseil du Vin de Bordeaux",_destaque:1});
   graos.sort(function(a,b){return (a._titulo.indexOf("International")>=0?0:1)-(b._titulo.indexOf("International")>=0?0:1);});
   mestres.sort(function(a,b){return rank(a.grau)-rank(b.grau)||(a.nome||"").localeCompare(b.nome||"","pt");});
   comend.sort(function(a,b){return (a.nome||"").localeCompare(b.nome||"","pt");});
-  honra.sort(function(a,b){return (a.nome||"").localeCompare(b.nome||"","pt");});
+  honra.sort(function(a,b){return (b._jm?1:0)-(a._jm?1:0)||(a.nome||"").localeCompare(b.nome||"","pt");});
   document.getElementById("wrap").innerHTML=grupo("Grão-Mestres",graos)+grupo("Mestres",mestres)+grupo("Enólogo da Commanderie",eno)+grupo("Comendadores",comend)+grupo("Membros de Honra",honra);
   document.getElementById("dir").style.display="block";try{setLang(localStorage.getItem("lang")||"pt");}catch(e){}
 }

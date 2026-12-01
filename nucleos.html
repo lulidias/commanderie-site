@@ -117,7 +117,7 @@ async function iniciar(){
     +"<div class='gm'>"+(gmBr.id?avE(fotoMestre(gmBr),"x","_mestre_"+gmBr.id):av(gmBr))+"<div><div class='k'>Grão-Mestre · Brasil</div><b>"+esc(gmBr.nome)+"</b><div class='s'>Commanderie de Bordeaux do Brasil</div></div></div></div>"
     +"<div class='hist'>"+avE(fotoExt("_gm_abertura","Jean-Marc Dulong"),"x","_gm_abertura")+"<div><div class='k'>&#10022; Na abertura da Commanderie no Brasil</div><b>Jean-Marc Dulong</b><div class='s'>Grand Maître Internacional do Grand Conseil du Vin de Bordeaux de 2023 a outubro de 2026 — participou da abertura da Commanderie de Bordeaux no Brasil.</div></div></div>";
   NUC.forEach(function(N){var k=nrm(N.n);
-    var mest=M.filter(function(m){return nrm(m.nucleo)===k&&/mestre/.test(nrm(m.grau))&&!/grao/.test(nrm(m.grau));});
+    var mest=M.filter(function(m){return nrm(m.nucleo)===k&&/mestre/.test(nrm(m.grau))&&!/grao/.test(nrm(m.grau))&&!/jean.?marc/.test(nrm(m.nome));});
     var nMem=M.filter(function(m){return nrm(m.nucleo)===k;}).length;
     // eventos do núcleo: pelo campo núcleo, ou (sem núcleo) pela cidade/local do evento
     var doN=E.filter(function(e){var en=nrm(e.nucleo);return e.data&&(e.realizado||e.data<=hoje)&&(en===k||((!en||en==="brasil")&&(nrm(e.cidade).indexOf(k)>=0||nrm(e.local).indexOf(k)>=0)));});

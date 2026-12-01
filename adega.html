@@ -180,7 +180,7 @@ function renderCompras(){var lv=document.getElementById("lote").value;var lotes=
   document.getElementById("ctabs").innerHTML="<span class='tab"+(lv?"":" on")+"' onclick=\"filtraLote('')\">Todas as compras<small>"+tot+" gf</small></span>"+L.map(function(x){return "<span class='tab"+(lv===x.l?" on":"")+"' onclick=\"filtraLote('"+esc(x.l)+"')\">&#128230; "+esc(x.c.titulo||("Compra "+x.l))+"<small>"+x.ad+" gf</small></span>";}).join("");
   if(lv)L=L.filter(function(x){return x.l===lv;});
   document.getElementById("compras").innerHTML=L.map(function(x){var c=x.c;var dt=c.data?new Date(c.data+"T12:00:00").toLocaleDateString("pt-BR",/-01$/.test(c.data)?{month:"long",year:"numeric"}:{day:"numeric",month:"long",year:"numeric"}):"sem data";
-    return "<div class='cp"+(lv===x.l?" on":"")+"' onclick=\"filtraLote('"+esc(x.l)+"')\"><div style='display:flex;justify-content:space-between;gap:8px;'><h4>&#128230; "+esc(c.titulo||("Compra "+x.l))+"</h4><a class='lk' style='margin:0;' onclick=\"event.stopPropagation();editCompra('"+esc(x.l)+"')\">editar</a></div>"
+    return "<div class='cp"+(lv===x.l?" on":"")+"' onclick=\"filtraLote('"+esc(x.l)+"')\"><div style='display:flex;justify-content:space-between;gap:8px;'><h4>&#128230; "+esc(c.titulo||("Compra "+x.l))+"</h4><span style='white-space:nowrap;'>"+(c.nota_url?("<a class='lk' style='margin:0 10px 0 0;' href='"+esc(c.nota_url)+"' target='_blank' rel='noopener' onclick='event.stopPropagation();'>&#128196; ver nota</a>"):"")+"<a class='lk' style='margin:0 10px 0 0;' onclick=\"event.stopPropagation();anexarNota('"+esc(x.l)+"')\">&#128206; "+(c.nota_url?"trocar nota":"nota fiscal")+"</a><a class='lk' style='margin:0;' onclick=\"event.stopPropagation();editCompra('"+esc(x.l)+"')\">editar</a></span></div>"
       +"<div class='dt'>"+esc(dt)+(c.nota_fiscal?(" · "+esc(c.nota_fiscal)):"")+" · lote "+esc(x.l)+"</div><div class='gr'>"
       +"<div><span>Garrafas</span><b>"+x.ad+"</b><i>"+x.n+" vinhos"+(x.gM?(" · "+x.g750+" × 750 mL + "+x.gM+" × 1,5 L"):"")+"</i></div>"
       +"<div><span>Saídas</span><b>"+x.sd+"</b></div>"
@@ -189,6 +189,14 @@ function renderCompras(){var lv=document.getElementById("lote").value;var lotes=
       +"<div><span>Valor em estoque</span><b style='color:#2f6b3a;'>"+(x.tem?brl(x.vEs):"—")+"</b></div>"
       +"</div>"+(c.valor_pago!=null&&c.valor_nota!=null&&Number(c.valor_nota)-Number(c.valor_pago)>0.009?("<div class='vd' style='margin-top:8px;'>Nota "+brl(c.valor_nota)+" · pago pela Commanderie <b>"+brl(c.valor_pago)+"</b> · <b style='color:#2f6b3a;'>ofertado pelos produtores "+brl(Number(c.valor_nota)-Number(c.valor_pago))+"</b></div>"):"")+(c.obs?("<div class='vd' style='margin-top:8px;'>"+esc(c.obs)+"</div>"):"")+"</div>";}).join("");}
 function filtraLote(l){document.getElementById("lote").value=l;render();}
+// Anexar a nota fiscal (PDF ou foto) na compra — guardada no bucket "comprovantes", pasta adega/
+function anexarNota(l){var i=document.createElement("input");i.type="file";i.accept="application/pdf,image/*";i.onchange=async function(){var f=i.files[0];if(!f)return;
+  if(f.size>20*1048576){alert("Arquivo muito grande (máx. 20 MB).");return;}
+  var nm=(f.name||"nota").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9._-]+/g,"_").slice(-70),path="adega/"+String(l).replace(/[^A-Za-z0-9_-]+/g,"_")+"/"+Date.now()+"_"+nm;
+  var up=await sb.storage.from("comprovantes").upload(path,f,{contentType:f.type||"application/octet-stream",upsert:false});if(up.error){alert("Erro no envio: "+up.error.message);return;}
+  var url=sb.storage.from("comprovantes").getPublicUrl(path).data.publicUrl;var c=COMP.find(function(x){return x.lote===l;})||{lote:l};
+  var r=await sb.from("adega_compras").upsert({lote:l,titulo:c.titulo||null,data:c.data||null,nota_fiscal:c.nota_fiscal||null,valor_nota:c.valor_nota!=null?c.valor_nota:null,nota_url:url,nota_nome:f.name||null});
+  if(r.error){alert("Erro: "+r.error.message+(/nota_url/.test(r.error.message)?"\n(rode o SQL adega_nota_arquivo.sql no Supabase)":""));return;}carregar();};i.click();}
 async function editCompra(l){var c=COMP.find(function(x){return x.lote===l;})||{lote:l};
   var d=prompt("Data da compra (dd/mm/aaaa):",c.data?c.data.split("-").reverse().join("/"):"");if(d===null)return;
   var nf=prompt("Nota fiscal (ex.: NF-e 9.548):",c.nota_fiscal||"");if(nf===null)return;

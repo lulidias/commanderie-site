@@ -187,13 +187,14 @@ function renderCompras(){var lv=document.getElementById("lote").value;var lotes=
       +"<div><span>Em estoque</span><b style='color:#2f6b3a;'>"+x.es+"</b></div>"
       +"<div><span>Valor de aquisição</span><b>"+(c.valor_nota!=null?brl(c.valor_nota):(x.tem?brl(x.vAd):"—"))+"</b>"+((c.valor_nota==null||x.sv)?("<i>"+[c.valor_nota==null?"sem nota lançada":"",x.sv?(x.sv+" itens sem valor"):""].filter(Boolean).join(" · ")+"</i>"):"")+"</div>"
       +"<div><span>Valor em estoque</span><b style='color:#2f6b3a;'>"+(x.tem?brl(x.vEs):"—")+"</b></div>"
-      +"</div>"+(c.obs?("<div class='vd' style='margin-top:8px;'>"+esc(c.obs)+"</div>"):"")+"</div>";}).join("");}
+      +"</div>"+(c.valor_pago!=null&&c.valor_nota!=null&&Number(c.valor_nota)-Number(c.valor_pago)>0.009?("<div class='vd' style='margin-top:8px;'>Nota "+brl(c.valor_nota)+" · pago pela Commanderie <b>"+brl(c.valor_pago)+"</b> · <b style='color:#2f6b3a;'>ofertado pelos produtores "+brl(Number(c.valor_nota)-Number(c.valor_pago))+"</b></div>"):"")+(c.obs?("<div class='vd' style='margin-top:8px;'>"+esc(c.obs)+"</div>"):"")+"</div>";}).join("");}
 function filtraLote(l){document.getElementById("lote").value=l;render();}
 async function editCompra(l){var c=COMP.find(function(x){return x.lote===l;})||{lote:l};
   var d=prompt("Data da compra (dd/mm/aaaa):",c.data?c.data.split("-").reverse().join("/"):"");if(d===null)return;
   var nf=prompt("Nota fiscal (ex.: NF-e 9.548):",c.nota_fiscal||"");if(nf===null)return;
   var vn=prompt("Total da nota em R$ (ex.: 19075,49):",c.valor_nota!=null?(""+c.valor_nota).replace(".",","):"");if(vn===null)return;
-  var m=d.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);var rec={lote:l,titulo:c.titulo||null,data:m?(m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2)):null,nota_fiscal:nf.trim()||null,valor_nota:vn.trim()?Number(vn.replace(/\./g,"").replace(",",".")):null};
+  var vp=prompt("Valor efetivamente PAGO pela Commanderie em R$\n(deixe vazio se foi o mesmo da nota; a diferença aparece como vinhos ofertados pelos produtores):",c.valor_pago!=null?(""+c.valor_pago).replace(".",","):"");if(vp===null)return;
+  var m=d.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);var rec={lote:l,titulo:c.titulo||null,data:m?(m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2)):null,nota_fiscal:nf.trim()||null,valor_nota:vn.trim()?Number(vn.replace(/\./g,"").replace(",",".")):null};if(vp.trim())rec.valor_pago=Number(vp.replace(/\./g,"").replace(",","."));else if(c.valor_pago!=null)rec.valor_pago=null;
   var r=await sb.from("adega_compras").upsert(rec);if(r.error){alert("Erro: "+r.error.message+"\n(rode o SQL adega_compras.sql)");return;}carregar();}
 function fechar(id){document.getElementById(id).style.display="none";}
 // ---------- saída ----------

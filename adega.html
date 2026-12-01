@@ -180,7 +180,7 @@ function renderCompras(){var lv=document.getElementById("lote").value;var lotes=
   document.getElementById("ctabs").innerHTML="<span class='tab"+(lv?"":" on")+"' onclick=\"filtraLote('')\">Todas as compras<small>"+tot+" gf</small></span>"+L.map(function(x){return "<span class='tab"+(lv===x.l?" on":"")+"' onclick=\"filtraLote('"+esc(x.l)+"')\">&#128230; "+esc(x.c.titulo||("Compra "+x.l))+"<small>"+x.ad+" gf</small></span>";}).join("");
   if(lv)L=L.filter(function(x){return x.l===lv;});
   document.getElementById("compras").innerHTML=L.map(function(x){var c=x.c;var dt=c.data?new Date(c.data+"T12:00:00").toLocaleDateString("pt-BR",/-01$/.test(c.data)?{month:"long",year:"numeric"}:{day:"numeric",month:"long",year:"numeric"}):"sem data";
-    return "<div class='cp"+(lv===x.l?" on":"")+"' onclick=\"filtraLote('"+esc(x.l)+"')\"><div style='display:flex;justify-content:space-between;gap:8px;'><h4>&#128230; "+esc(c.titulo||("Compra "+x.l))+"</h4><span style='white-space:nowrap;'>"+(c.nota_url?("<a class='lk' style='margin:0 10px 0 0;' href='"+esc(c.nota_url)+"' target='_blank' rel='noopener' onclick='event.stopPropagation();'>&#128196; ver nota</a>"):"")+"<a class='lk' style='margin:0 10px 0 0;' onclick=\"event.stopPropagation();anexarNota('"+esc(x.l)+"')\">&#128206; "+(c.nota_url?"trocar nota":"nota fiscal")+"</a><a class='lk' style='margin:0;' onclick=\"event.stopPropagation();editCompra('"+esc(x.l)+"')\">editar</a></span></div>"
+    return "<div class='cp"+(lv===x.l?" on":"")+"' onclick=\"filtraLote('"+esc(x.l)+"')\"><div style='display:flex;justify-content:space-between;gap:8px;'><h4>&#128230; "+esc(c.titulo||("Compra "+x.l))+"</h4><span style='white-space:nowrap;'>"+(c.nota_url?("<a class='lk' style='margin:0 10px 0 0;' href='"+esc(c.nota_url)+"' target='_blank' rel='noopener' onclick='event.stopPropagation();'>&#128196; ver nota</a>"):"")+(c.nota_url&&/\.pdf(\?|$)/i.test(c.nota_url)?("<a class='lk' style='margin:0 10px 0 0;' onclick=\"event.stopPropagation();lerNotaUrl('"+esc(x.l)+"')\">&#128214; ler preços da nota</a>"):"")+"<a class='lk' style='margin:0 10px 0 0;' onclick=\"event.stopPropagation();anexarNota('"+esc(x.l)+"')\">&#128206; "+(c.nota_url?"trocar nota":"nota fiscal")+"</a><a class='lk' style='margin:0;' onclick=\"event.stopPropagation();editCompra('"+esc(x.l)+"')\">editar</a></span></div>"
       +"<div class='dt'>"+esc(dt)+(c.nota_fiscal?(" · "+esc(c.nota_fiscal)):"")+" · lote "+esc(x.l)+"</div><div class='gr'>"
       +"<div><span>Garrafas</span><b>"+x.ad+"</b><i>"+x.n+" vinhos"+(x.gM?(" · "+x.g750+" × 750 mL + "+x.gM+" × 1,5 L"):"")+"</i></div>"
       +"<div><span>Saídas</span><b>"+x.sd+"</b></div>"
@@ -196,7 +196,67 @@ function anexarNota(l){var i=document.createElement("input");i.type="file";i.acc
   var up=await sb.storage.from("comprovantes").upload(path,f,{contentType:f.type||"application/octet-stream",upsert:false});if(up.error){alert("Erro no envio: "+up.error.message);return;}
   var url=sb.storage.from("comprovantes").getPublicUrl(path).data.publicUrl;var c=COMP.find(function(x){return x.lote===l;})||{lote:l};
   var r=await sb.from("adega_compras").upsert({lote:l,titulo:c.titulo||null,data:c.data||null,nota_fiscal:c.nota_fiscal||null,valor_nota:c.valor_nota!=null?c.valor_nota:null,nota_url:url,nota_nome:f.name||null});
-  if(r.error){alert("Erro: "+r.error.message+(/nota_url/.test(r.error.message)?"\n(rode o SQL adega_nota_arquivo.sql no Supabase)":""));return;}carregar();};i.click();}
+  if(r.error){alert("Erro: "+r.error.message+(/nota_url/.test(r.error.message)?"\n(rode o SQL adega_nota_arquivo.sql no Supabase)":""));return;}await carregar();
+  if(/pdf/i.test(f.type||f.name)&&confirm("Nota anexada.\n\nQuer ler agora os preços por garrafa desta nota e lançar nos vinhos da compra?"))lerNota(l,await f.arrayBuffer());};i.click();}
+// ---- leitor de DANFE (pdf.js) ----
+function nBR2(t){return parseFloat(String(t).replace(/\./g,"").replace(",","."));}
+async function lerDanfe(buf){
+  var pdf=await pdfjsLib.getDocument({data:buf}).promise,linhas=[];
+  for(var pg=1;pg<=pdf.numPages;pg++){var page=await pdf.getPage(pg),tc=await page.getTextContent(),rows=[];
+    tc.items.forEach(function(it){if(!it.str||!it.str.trim())return;var y=it.transform[5],x=it.transform[4],r=rows.find(function(r){return Math.abs(r.y-y)<2.5;});if(!r){r={y:y,its:[]};rows.push(r);}r.its.push({x:x,s:it.str});});
+    rows.sort(function(a,b){return b.y-a.y;});rows.forEach(function(r){r.its.sort(function(a,b){return a.x-b.x;});linhas.push({t:r.its.map(function(i){return i.s;}).join(" ").replace(/\s+/g," ").trim(),x0:r.its[0].x});});}
+  var itens=[],re=/^(\S+)\s+(.+?)\s+(\d{8})\s+\d{3,4}\s+\d{4}\s+([A-Za-z]{1,4})\s+([\d.]+,\d{1,4})\s+([\d.]+,\d{2,10})\s+([\d.]+,\d{2})\b/;
+  var cab=/DANFE|LCULO|ISSQN|CALCULO|DADOS|INFORMA|NATUREZA|PROTOCOLO|INSCRI|CHAVE|CONSULTA|P[áa]gina|CÓDIGO|CODIGO|ALÍQ|ALIQ|Documento|Fiscal|Emp[óo]rio|Av\.|Atuba|SÉRIE|SERIE|^N[ºo°]|RESERVADO|CONTINUA/i;
+  var cur=null;
+  linhas.forEach(function(l){var m=l.t.match(re);
+    if(m){cur={cod:m[1],desc:m[2],ncm:m[3],un:m[4],qtd:nBR2(m[5]),unit:nBR2(m[6]),tot:nBR2(m[7])};itens.push(cur);return;}
+    if(cur&&!cab.test(l.t)&&!/\d{8}/.test(l.t)&&l.t.length<70&&!/\d+,\d{4}/.test(l.t)&&!/[\d.]+,\d{2}\s*$/.test(l.t)){cur.desc+=" "+l.t;cur.ext=(cur.ext||0)+1;if(cur.ext>=2)cur=null;}
+    else if(cur&&cab.test(l.t))cur=null;});
+  itens.forEach(function(i){i.desc=i.desc.replace(/\s*,\s*$/,"").replace(/,\s*,/g,",").trim();});
+  var txt=linhas.map(function(l){return l.t;}).join("\n"),nota=null,prod=null,num=null,data=null;
+  for(var k=0;k<linhas.length;k++){var t=linhas[k].t;
+    if(/VALOR TOTAL DA NOTA/i.test(t)&&nota==null){var nx=(linhas[k+1]||{}).t||"",v=nx.match(/[\d.]+,\d{2}/g);if(v)nota=nBR2(v[v.length-1]);}
+    if(/VALOR TOTAL DOS PRODUTOS/i.test(t)&&prod==null){var nx2=(linhas[k+1]||{}).t||"",v2=nx2.match(/[\d.]+,\d{2}/g);if(v2)prod=nBR2(v2[v2.length-1]);}
+    if(/DATA DA EMISS/i.test(t)&&!data){for(var j=k;j<k+3&&j<linhas.length;j++){var d=linhas[j].t.match(/(\d{2})\/(\d{2})\/(\d{4})/);if(d){data=d[3]+"-"+d[2]+"-"+d[1];break;}}}}
+  var mn=txt.match(/N[ºo°]\.?\s*([\d.]{5,})/);if(mn)num=String(parseInt(mn[1].replace(/\./g,""),10));
+  var soma=itens.reduce(function(a,i){return a+i.tot;},0);
+  return {itens:itens,nota:nota,prod:prod||Math.round(soma*100)/100,num:num,data:data};}
+
+function carregaPdfJs(){return new Promise(function(ok,ko){if(window.pdfjsLib)return ok();var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok();};sc.onerror=function(){ko(new Error("não consegui carregar o leitor de PDF"));};document.head.appendChild(sc);});}
+var STOPN="vinho fino tinto seco branco rose suave doce espumante extra brut nature chateau cht clos domaine aoc aop doc grand grands cru crus classe classes premier safra alc saint st de la le les du des en et bordeaux superieur blanc blancs magnum ml cuvee".split(" ");
+function tokN(t){return (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").split(" ").filter(function(w){return w.length>=3&&STOPN.indexOf(w)<0&&!/^\d+$/.test(w);});}
+function nomeNF(d){return d.replace(/^vinho[^,]*,\s*/i,"").replace(/,?\s*(safra\s*\d{4}|\d+([.,]\d+)?%\s*alc\.?).*$/i,"").trim();}
+async function lerNotaUrl(l){var c=COMP.find(function(x){return x.lote===l;});if(!c||!c.nota_url)return;try{var r=await fetch(c.nota_url);if(!r.ok)throw new Error("HTTP "+r.status);lerNota(l,await r.arrayBuffer());}catch(e){alert("Não consegui abrir a nota: "+e.message);}}
+var NFL=null;
+async function lerNota(l,buf){
+  var box=document.getElementById("mNF");if(!box){box=document.createElement("div");box.className="modal";box.id="mNF";box.innerHTML="<div class='box' style='max-width:980px;'><div id='nfC'></div></div>";document.body.appendChild(box);}
+  box.style.display="flex";var C=document.getElementById("nfC");C.innerHTML="<p>Lendo a nota…</p>";var nf;
+  try{await carregaPdfJs();nf=await lerDanfe(buf);}catch(e){C.innerHTML="<p style='color:#8f1d24;'>Não consegui ler a nota: "+esc(e.message)+"</p><button class='btn' onclick=\"fechar('mNF')\">Fechar</button>";return;}
+  if(!nf.itens.length){C.innerHTML="<p style='color:#8f1d24;'>Não encontrei itens nesta nota. Ela precisa ser o PDF da DANFE gerado pelo sistema (nota escaneada ou foto não dá para ler). Preencha os preços em “editar” de cada vinho.</p><button class='btn' onclick=\"fechar('mNF')\">Fechar</button>";return;}
+  var VL=VIN.filter(function(v){return v.lote===l;});if(!VL.length)VL=VIN.slice();
+  var usados={};nf.itens.forEach(function(it){var tk=tokN(nomeNF(it.desc)),best=null,bs=0,emp=false;
+    VL.forEach(function(v){var tv=tokN(v.nome+" "+(v.denominacao||"")),sc=tk.filter(function(w){return tv.indexOf(w)>=0;}).length;if(v.safra&&new RegExp("\\b"+v.safra+"\\b").test(it.desc))sc+=0.5;if(sc>bs){bs=sc;best=v;emp=false;}else if(sc===bs&&sc>0)emp=true;});
+    it.vid=(best&&bs>=1&&!emp&&!usados[best.id])?best.id:"";if(it.vid)usados[it.vid]=1;});
+  NFL={l:l,nf:nf,VL:VL};
+  var fator=nf.nota&&nf.prod?nf.nota/nf.prod:1;
+  var opts=function(sel){return "<option value=''>— não lançar —</option>"+VL.map(function(v){return "<option value='"+v.id+"'"+(String(v.id)===String(sel)?" selected":"")+">"+esc(v.nome+(v.safra?" "+v.safra:"")+(fmt(v)?" · "+fmt(v):""))+" ("+(Number(v.adquirido)||0)+" gf)</option>";}).join("");};
+  var ok=nf.itens.filter(function(i){return i.vid;}).length;
+  C.innerHTML="<h3 style='font-family:Georgia,serif;color:var(--navy);font-weight:normal;margin:0 0 4px;'>&#128214; Preços da nota"+(nf.num?" NF-e "+Number(nf.num).toLocaleString("pt-BR"):"")+"</h3>"
+   +"<div class='vd'>"+nf.itens.length+" itens · produtos "+brl(nf.prod)+(nf.nota?(" · total da nota <b>"+brl(nf.nota)+"</b>"+(Math.abs(nf.nota-nf.prod)>0.5?(" (inclui "+brl(nf.nota-nf.prod)+" de impostos/despesas, repartidos proporcionalmente)"):"")):"")+(nf.data?(" · emitida em "+nf.data.split("-").reverse().join("/")):"")+"</div>"
+   +"<div class='vd' style='margin:6px 0 10px;'>Liguei automaticamente <b>"+ok+" de "+nf.itens.length+"</b>. Confira a coluna <b>Vinho da Adega</b> e corrija o que estiver errado antes de gravar.</div>"
+   +"<div style='overflow-x:auto;max-height:60vh;'><table><thead><tr><th>Item da nota</th><th class='n'>Qtd</th><th class='n'>Preço/gf na nota</th><th class='n'>Custo/gf c/ impostos</th><th>Vinho da Adega</th></tr></thead><tbody>"
+   +nf.itens.map(function(it,k){return "<tr><td>"+esc(nomeNF(it.desc))+"<div class='vd' style='font-size:11px;'>"+esc(it.cod)+"</div></td><td class='n'>"+it.qtd+"</td><td class='n'>"+brl(it.unit)+"</td><td class='n'>"+brl(it.unit*fator)+"</td><td><select id='nfv"+k+"' style='max-width:330px;padding:6px;border:1px solid #ddd0ad;border-radius:8px;"+(it.vid?"":"background:#fbeaea;")+"'>"+opts(it.vid)+"</select></td></tr>";}).join("")+"</tbody></table></div>"
+   +"<label style='display:block;font-size:13px;margin:10px 0;'><input type='checkbox' id='nfTot' checked> Gravar também na compra: total da nota "+(nf.nota?brl(nf.nota):"—")+(nf.num?", NF-e "+Number(nf.num).toLocaleString("pt-BR"):"")+(nf.data?", data "+nf.data.split("-").reverse().join("/"):"")+"</label>"
+   +"<div style='display:flex;gap:8px;flex-wrap:wrap;'><button class='btn v' onclick='gravarNota()'>Gravar preços</button><button class='btn g' onclick=\"fechar('mNF')\">Cancelar</button><span id='nfMsg' style='font-size:13px;align-self:center;'></span></div>";}
+async function gravarNota(){var N=NFL;if(!N)return;var msg=document.getElementById("nfMsg"),n=0,erro=null,vist={};
+  for(var k=0;k<N.nf.itens.length;k++){var vid=document.getElementById("nfv"+k).value;if(!vid)continue;if(vist[vid]){msg.innerHTML="<span style='color:#8f1d24;'>O mesmo vinho da Adega foi escolhido em dois itens. Corrija antes de gravar.</span>";return;}vist[vid]=1;}
+  msg.textContent="Gravando…";
+  for(var k2=0;k2<N.nf.itens.length;k2++){var v2=document.getElementById("nfv"+k2).value;if(!v2)continue;var r=await sb.from("adega_vinhos").update({valor_unit:N.nf.itens[k2].unit}).eq("id",v2);if(r.error){erro=r.error.message;break;}n++;}
+  if(!erro&&document.getElementById("nfTot").checked&&N.nf.nota){var c=COMP.find(function(x){return x.lote===N.l;})||{lote:N.l};
+    var rc=await sb.from("adega_compras").upsert({lote:N.l,titulo:c.titulo||null,data:c.data||N.nf.data||null,nota_fiscal:c.nota_fiscal||(N.nf.num?("NF-e "+Number(N.nf.num).toLocaleString("pt-BR")):null),valor_nota:N.nf.nota});if(rc.error)erro=rc.error.message;}
+  if(erro){msg.innerHTML="<span style='color:#8f1d24;'>Erro: "+esc(erro)+"</span>";return;}
+  fechar("mNF");await carregar();alert("Pronto: preço gravado em "+n+" vinho(s).");}
+
 async function editCompra(l){var c=COMP.find(function(x){return x.lote===l;})||{lote:l};
   var d=prompt("Data da compra (dd/mm/aaaa):",c.data?c.data.split("-").reverse().join("/"):"");if(d===null)return;
   var nf=prompt("Nota fiscal (ex.: NF-e 9.548):",c.nota_fiscal||"");if(nf===null)return;

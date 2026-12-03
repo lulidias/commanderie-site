@@ -812,9 +812,11 @@ async function addDespesa(){
   var nucleo=document.getElementById("dpNucleo").value||null;var desc=document.getElementById("dpDesc").value.trim()||null;
   var valor=numBR(document.getElementById("dpValor").value);var pago=document.getElementById("dpPago").checked;
   if(!ano||isNaN(valor)){msg.style.color="#8f1d24";msg.textContent="Informe ano e valor.";return;}
+  var quem=null;if(pago){quem=await quemPagou({categoria:cat,descricao:desc},valor);if(!quem){msg.textContent="";return;}}
   msg.style.color="#2f6b3a";msg.textContent="Salvando...";
   var r=await sb.from("despesas").insert({ano:ano,categoria:cat,nucleo:nucleo,descricao:desc,valor:valor,pago:pago}).select("id").single();
   if(r.error){msg.style.color="#8f1d24";msg.textContent="Erro: "+r.error.message;return;}
+  if(quem==="gm"||quem==="luli")await gmAdiantarDesp({categoria:cat,descricao:desc},valor,quem);
   var _fa=document.getElementById("dpAnexo");var _fs=_fa&&_fa.files;if(_fs&&_fs.length&&r.data&&r.data.id){msg.textContent="Enviando os anexos...";var _ok=await subirAnexosDesp(r.data.id,_fs,document.getElementById("dpAnexoTipo").value,[],msg);if(_ok<_fs.length){msg.style.color="#8f1d24";msg.textContent="Despesa salva, mas o anexo falhou (veja acima).";}_fa.value="";}
   msg.textContent="Adicionada!";document.getElementById("dpDesc").value="";document.getElementById("dpValor").value="";document.getElementById("dpPago").checked=false;
   await carregarDespesas();document.getElementById("anoSel").value=ano;renderAno();

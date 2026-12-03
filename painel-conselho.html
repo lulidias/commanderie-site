@@ -153,10 +153,24 @@ async function init(){
   var u=(await sb.auth.getUser()).data.user;
   if(!u){state("needLogin");return;}
   var ic=await sb.rpc("is_conselho");
-  if(ic.error||!ic.data){state("notAllowed");return;}
+  if(ic.error||!ic.data){var ict=await sb.rpc("is_contador");if(ict.error||!ict.data){state("notAllowed");return;}modoContador();return;}
+  try{var ad=await sb.rpc("is_admin_total");window.FIN_ADMIN=!ad.error&&!!ad.data;}catch(e){window.FIN_ADMIN=false;}
   state("panel");
   mostrarSecao();
+  if(!window.FIN_ADMIN)somenteLeituraFin("&#128274; <b>Financeiro em modo leitura.</b> Lançar, editar e remover no Financeiro é só com o Grão-Mestre (Manu) e a Luli.");
 }
+// ===== Acesso de CONTADOR: só o Financeiro, somente leitura =====
+var RO_OK=/^\s*(filtrar|verHist|imprimir|recibo|fecharFicha|evTab|aba\(|if\(event|document\.getElementById\('anxModal'\)|this\.)/;
+function modoContador(){window.CONTADOR=true;document.body.classList.add("contador");
+  try{history.replaceState(null,"","painel-conselho.html?sec=financeiro");}catch(e){}
+  state("panel");mostrarSecao();
+  somenteLeituraFin("&#128274; <b>Acesso de contador</b> — somente leitura. Você vê todos os números, anexos e relatórios (PDF) do Financeiro, mas não pode alterar nada.");}
+function somenteLeituraFin(aviso){var fin=document.getElementById("secFin");if(!fin||fin.getAttribute("data-ro"))return;fin.setAttribute("data-ro","1");
+  var b=document.createElement("div");b.style.cssText="background:#eef1f8;border:1px solid #cfd6ea;color:#1e2a56;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;";b.innerHTML=aviso;fin.insertBefore(b,fin.firstChild);
+  var roAplicar=function(){fin.querySelectorAll("a[onclick],button[onclick]").forEach(function(el){var oc=el.getAttribute("onclick")||"";if(!RO_OK.test(oc))el.style.display="none";});
+    ["dpCat","rcCat","cicloAno","balAno"].forEach(function(id){var e=document.getElementById(id);if(!e)return;var c=e.closest(".card")||e.parentElement;if(c)c.style.display="none";});
+    fin.querySelectorAll("input[type=file]").forEach(function(e){e.style.display="none";});};
+  roAplicar();new MutationObserver(roAplicar).observe(fin,{childList:true,subtree:true});}
 function mostrarSecao(){
   var sec=new URLSearchParams(location.search).get("sec");
   ["secNovo","secInd","secEv","secFin","secMel","secInsc"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display="none";});

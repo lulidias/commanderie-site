@@ -83,7 +83,7 @@ async function carregar(){
   if(q.error){document.getElementById("needLogin").style.display="block";document.getElementById("needLogin").querySelector("p").textContent="Não foi possível carregar ("+q.error.message+").";return;}
   var rows=q.data||[];
   var graos=[],mestres=[],eno=[],comend=[],honra=[];
-  rows.forEach(function(m){var g=(""+(m.grau||"")).toLowerCase(),n=(""+(m.nome||"")).toLowerCase();
+  rows.forEach(function(m){var g=(""+(m.grau||"")).toLowerCase(),n=(""+(m.nome||"")).toLowerCase();if(g.indexOf("convidado")===0||m.convidado_externo===true)return;
     if(/jean.?marc/.test(n)){m._titulo="Grão-Mestre de Honra";m._sub="Grand Maître International 2023–2026";m._jm=1;honra.push(m);}
     else if(rank(m.grau)===0){m._titulo="Grão-Mestre · Brasil";m._destaque=1;graos.push(m);}
     else if(/giacometti/.test(n)){m._titulo="Enólogo da Commanderie";m._sub="Comendador"+(m.nucleo?(" · "+m.nucleo):"");eno.push(m);}

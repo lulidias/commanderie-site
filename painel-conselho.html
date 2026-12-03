@@ -742,8 +742,13 @@ function renderCaixa(){
     +"<div id=\"cxReemb\"></div><div id=\"gmBox\"></div>";
   renderGM();
 }
+function sugReemb(saldo,p,l){var ap=0;(despesas||[]).forEach(function(x){if(!x.pago)ap+=Math.max(0,(Number(x.valor)||0)-despPg(x));});var disp=Math.floor(Math.max(0,saldo-ap)*100)/100,t=p+l;
+  var box="margin-top:8px;border-radius:12px;padding:12px 18px;font-size:13px;line-height:1.6;";
+  if(disp<0.01)return "<div style=\""+box+"background:#fbf6ea;border:1px solid var(--line);color:#5b5446;\">&#128161; <b>Sugestão de reembolso:</b> ainda não há saldo livre"+(ap>0.009?" — o saldo em conta ("+brl(saldo)+") cobre só as despesas a pagar ("+brl(ap)+")":"")+".</div>";
+  var v=Math.min(disp,t),vp=Math.round(v*(p/t)*100)/100,vl=Math.round((v-vp)*100)/100;
+  return "<div style=\""+box+"background:#eef6ef;border:1px solid #cfe6d3;color:#2a2620;\">&#128161; <b>Sugestão de reembolso agora: "+brl(v)+"</b>"+(v>=t-0.009?" (quita tudo)":"")+"<br>Manu <b>"+brl(vp)+"</b> · Luli <b>"+brl(vl)+"</b> <span style=\"color:#8a8270;\">(proporcional ao que cada um tem a receber)</span><div style=\"font-size:11.5px;color:#8a8270;\">Saldo em conta "+brl(saldo)+(ap>0.009?" − despesas ainda a pagar "+brl(ap):"")+" = livre "+brl(disp)+". Depois do PIX, registre em “Registrar reembolso pago” na aba de cada um.</div></div>";}
 function renderCxReemb(){var el=document.getElementById("cxReemb");if(!el||!Array.isArray(GMALL))return;var p=gmSaldoDe("manu"),l=gmSaldoDe("luli"),t=p+l;if(t<0.009){el.innerHTML="";return;}var c=window.CAIXA_ATUAL||0;
-  el.innerHTML="<div style=\"margin-top:8px;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:22px;font-size:13px;color:#2a2620;\"><div><div style=\"color:#8a8270;font-size:12px;\">A reembolsar</div><b style=\"font-size:16px;color:#8f1d24;\">"+brl(t)+"</b><div style=\"font-size:11.5px;color:#8a8270;\">Manu "+brl(p)+" · Luli "+brl(l)+"</div></div><div><div style=\"color:#8a8270;font-size:12px;\">Saldo em conta (estimado)</div><b style=\"font-size:16px;color:var(--navy);\">"+brl(c+t)+"</b><div style=\"font-size:11.5px;color:#8a8270;\">Caixa atual + a reembolsar · confira com o extrato do banco</div></div></div><p style=\"font-size:11.5px;color:#9a937f;margin:6px 2px 0;\">O Caixa atual já desconta as despesas pagas do próprio bolso pelo Manu e pelo Luli; o dinheiro delas ainda está na conta até o reembolso.</p>";}
+  el.innerHTML="<div style=\"margin-top:8px;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:22px;font-size:13px;color:#2a2620;\"><div><div style=\"color:#8a8270;font-size:12px;\">A reembolsar</div><b style=\"font-size:16px;color:#8f1d24;\">"+brl(t)+"</b><div style=\"font-size:11.5px;color:#8a8270;\">Manu "+brl(p)+" · Luli "+brl(l)+"</div></div><div><div style=\"color:#8a8270;font-size:12px;\">Saldo em conta (estimado)</div><b style=\"font-size:16px;color:var(--navy);\">"+brl(c+t)+"</b><div style=\"font-size:11.5px;color:#8a8270;\">Caixa atual + a reembolsar · confira com o extrato do banco</div></div></div>"+sugReemb(c+t,p,l)+"<p style=\"font-size:11.5px;color:#9a937f;margin:6px 2px 0;\">O Caixa atual já desconta as despesas pagas do próprio bolso pelo Manu e pelo Luli; o dinheiro delas ainda está na conta até o reembolso.</p>";}
 function filtrarDesp(g){window.DESP_FILTRO=g;renderDespTabela(window.DESP_ANO);}
 function renderDespTabela(ano){
   window.DESP_ANO=ano;var OUT="Outros / categorias antigas";
@@ -873,6 +878,8 @@ async function salvarEdicao(tipo,id){
   var valor=numBR(document.getElementById("edValor").value);
   if(!ano||isNaN(valor)){msg.style.color="#8f1d24";msg.textContent="Informe ano e valor.";return;}
   var dados={categoria:document.getElementById("edCat").value,ano:ano,nucleo:document.getElementById("edNuc").value||null,descricao:document.getElementById("edDesc").value.trim()||null,valor:valor,pago:document.getElementById("edPago").checked};
+  var _ant=tipo==="despesa"?despesas.filter(function(r){return String(r.id)===String(id);})[0]:null,quem=null,_falta=0;
+  if(_ant&&dados.pago&&!_ant.pago){_falta=Math.round((valor-despPg(_ant))*100)/100;if(_falta>0.009){quem=await quemPagou(dados,_falta);if(!quem)return;msg=document.getElementById("edMsg")||{style:{}};}}
   msg.style.color="#2f6b3a";msg.textContent="Salvando...";
   var tabela=tipo==="receita"?"receitas":"despesas";
   var r=await sb.from(tabela).update(dados).eq("id",id).select("id,valor");
@@ -880,6 +887,7 @@ async function salvarEdicao(tipo,id){
   if(!r.data||!r.data.length){msg.style.color="#8f1d24";msg.textContent="O banco não aceitou a alteração (sem permissão para editar este lançamento). Avise o suporte do site.";return;}
   if(Math.abs(Number(r.data[0].valor)-valor)>0.001){msg.style.color="#8f1d24";msg.textContent="O banco gravou "+brl(r.data[0].valor)+" em vez de "+brl(valor)+". Avise o suporte do site.";return;}
   fecharFicha();
+  if(quem==="gm"||quem==="luli")await gmAdiantarDesp(dados,_falta,quem);
   if(tipo==="receita")await carregarReceitas();else await carregarDespesas();
   document.getElementById("anoSel").value=ano;renderAno();
 }

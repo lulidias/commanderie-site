@@ -46,7 +46,7 @@ tfoot td{background:#f6efdc;font-weight:bold;}
 .lk{color:var(--navy);cursor:pointer;font-size:12.5px;margin-left:12px;text-decoration:none;}
 .lk.r{color:var(--red);}
 .modal{position:fixed;inset:0;background:rgba(20,29,56,.55);z-index:10050;display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;}
-.box{background:#fffdf7;border-radius:14px;max-width:760px;width:100%;padding:18px 20px;}
+.box{background:#fffdf7;border-radius:14px;max-width:760px;width:100%;padding:18px 20px;}.modal>.box{margin:auto;}@media(min-width:901px){body:has(.ps-side) .modal{left:var(--ps-w,258px);}}
 .box h3{font-family:Georgia,serif;color:var(--navy);font-weight:normal;margin:0 0 10px;font-size:20px;}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px;}
 .g2 label span{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#8a8270;margin-bottom:3px;}
@@ -225,7 +225,8 @@ async function lerDanfe(buf){
 function carregaPdfJs(){return new Promise(function(ok,ko){if(window.pdfjsLib)return ok();var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok();};sc.onerror=function(){ko(new Error("não consegui carregar o leitor de PDF"));};document.head.appendChild(sc);});}
 var STOPN="vinho fino tinto seco branco rose suave doce espumante extra brut nature chateau cht clos domaine aoc aop doc grand grands cru crus classe classes premier safra alc saint st de la le les du des en et bordeaux superieur blanc blancs magnum ml cuvee".split(" ");
 function tokN(t){return (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").split(" ").filter(function(w){return w.length>=3&&STOPN.indexOf(w)<0&&!/^\d+$/.test(w);});}
-function nomeNF(d){return d.replace(/^vinho[^,]*,\s*/i,"").replace(/,?\s*(safra\s*\d{4}|\d+([.,]\d+)?%\s*alc\.?).*$/i,"").trim();}
+function nomeNF(d){var r=nomeNF0(d);return r.length>=3?r:d;}
+function nomeNF0(d){return d.replace(/^vinhos?(\s+(fino|tinto|branco|ros[eé]|seco|suave|meio|demi|sec|doce|espumante|de|mesa))*\s*,\s*/i,"").replace(/,?\s*(safra\s*\d{4}|\d+([.,]\d+)?%\s*alc\.?).*$/i,"").trim();}
 async function lerNotaUrl(l){var c=COMP.find(function(x){return x.lote===l;});if(!c||!c.nota_url)return;try{var r=await fetch(c.nota_url);if(!r.ok)throw new Error("HTTP "+r.status);lerNota(l,await r.arrayBuffer());}catch(e){alert("Não consegui abrir a nota: "+e.message);}}
 var NFL=null;
 async function lerNota(l,buf){
@@ -234,7 +235,7 @@ async function lerNota(l,buf){
   try{await carregaPdfJs();nf=await lerDanfe(buf);}catch(e){C.innerHTML="<p style='color:#8f1d24;'>Não consegui ler a nota: "+esc(e.message)+"</p><button class='btn' onclick=\"fechar('mNF')\">Fechar</button>";return;}
   if(!nf.itens.length){C.innerHTML="<p style='color:#8f1d24;'>Não encontrei itens nesta nota. Ela precisa ser o PDF da DANFE gerado pelo sistema (nota escaneada ou foto não dá para ler). Preencha os preços em “editar” de cada vinho.</p><button class='btn' onclick=\"fechar('mNF')\">Fechar</button>";return;}
   var VL=VIN.filter(function(v){return v.lote===l;});if(!VL.length)VL=VIN.slice();
-  var usados={};nf.itens.forEach(function(it){var tk=tokN(nomeNF(it.desc)),best=null,bs=0,emp=false,mgN=/1[,.]5\s*l|magnum|1500\s*ml/i.test(it.desc);
+  var usados={};nf.itens.forEach(function(it){var tk=tokN(it.desc),best=null,bs=0,emp=false,mgN=/1[,.]5\s*l|magnum|1500\s*ml/i.test(it.desc);
     VL.forEach(function(v){if(usados[v.id])return;var tv=tokN(v.nome+" "+(v.denominacao||"")),sc=tk.filter(function(w){return tv.indexOf(w)>=0;}).length;if(!sc)return;if(v.safra&&new RegExp("\\b"+v.safra+"\\b").test(it.desc))sc+=0.5;var mgV=!!fmt(v);sc+=(mgV===mgN)?0.6:-0.6;if(Number(v.adquirido)===Number(it.qtd))sc+=0.3;if(sc>bs){bs=sc;best=v;emp=false;}else if(sc===bs&&sc>0)emp=true;});
     it.vid=(best&&bs>=1&&!emp&&!usados[best.id])?best.id:"";if(it.vid)usados[it.vid]=1;});
   NFL={l:l,nf:nf,VL:VL};

@@ -223,11 +223,11 @@ async function lerDanfe(buf){
   return {itens:itens,nota:nota,prod:prod||Math.round(soma*100)/100,num:num,data:data};}
 
 // ===== Nova compra pela nota: lê a DANFE e cria lote + vinhos + compra =====
-function nomeBonito(d){var d0=d.match(/^(vinhos?\b[^,]*),\s*(.+)$/i);if(d0&&!/ch[aá]teau|clos|domaine|villa|cht\b/i.test(d0[1])&&d0[2].length>=3)d=d0[2];var t=nomeNF0(d).replace(/\b(19|20)\d{2}\b/g," ").replace(/\b\d+([.,]\d+)?\s*(ml|l|lt|cl)\b/gi," ").replace(/\bmagnum\b/gi," ").replace(/\b(cx|caixa)\s*\d*\b/gi," ").replace(/\s+/g," ").trim();
+function nomeBonito(d){d=d.replace(/^\s*v(h|nh|inho)?\.[a-z.]*\s+/i,"").replace(/^\s*vinhos?\s+(tinto|branco|ros[eé]|italiano|frances|franc[eê]s|portugu[eê]s|espanhol)\s+/i,"");var d0=d.match(/^(vinhos?\b[^,]*),\s*(.+)$/i);if(d0&&!/ch[aá]teau|clos|domaine|villa|cht\b/i.test(d0[1])&&d0[2].length>=3)d=d0[2];var t=nomeNF0(d).replace(/\b(19|20)\d{2}\b/g," ").replace(/\b\d+([.,]\d+)?\s*(ml|l|lt|cl)\b/gi," ").replace(/\bmagnum\b/gi," ").replace(/\b(cx|caixa)\s*\d*\b/gi," ").replace(/\s+/g," ").trim();
   var low=["de","da","do","des","du","la","le","les","et","en","di","del"];
   t=t.toLowerCase().split(" ").map(function(w,k){if(!w)return w;if(/^(ch|cht|chat|chateau)\.?$/.test(w.normalize("NFD").replace(/[\u0300-\u036f]/g,"")))return "Château";if(k>0&&low.indexOf(w)>=0)return w;
     return w.split(/([-'’])/).map(function(p,j,a){if(p==="-"||p==="'"||p==="’")return p;if(j>0&&(a[j-1]==="'"||a[j-1]==="’")&&a[j-2]&&/^[dl]$/.test(a[j-2]))return p.charAt(0).toUpperCase()+p.slice(1);if(/^[dl]$/.test(p)&&a[j+1]&&/['’]/.test(a[j+1]))return p;return p.charAt(0).toUpperCase()+p.slice(1);}).join("");}).join(" ");
-  t=t.replace(/\s*-\s+/g,"-").replace(/\s+-\s*/g,"-").trim();return t.charAt(0).toUpperCase()+t.slice(1);}
+  t=t.replace(/\s*-\s+/g,"-").replace(/\s+-\s*/g,"-").trim();t=t.replace(/\b(Igt|Doc|Docg|Aoc|Aop|Igp|Dop|Do)\b/g,function(x){return x.toUpperCase();});return t.charAt(0).toUpperCase()+t.slice(1);}
 function corNF(d){d=d.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();if(/espumante|champagne|cremant|brut|prosecco|cava\b/.test(d))return "Espumante";if(/\brose\b/.test(d))return "Rosé";if(/sauternes|barsac|doce|licoroso|porto\b|tokaj/.test(d))return "Doce";if(/branco|blanc\b|white/.test(d))return "Branco";return "Tinto";}
 function fmtNF(d){if(/1[,.]5\s*l|1500\s*ml|magnum/i.test(d))return "1,5 L";if(/\b3\s*l\b|3000\s*ml|jeroboam|double magnum/i.test(d))return "3 L";if(/375\s*ml|37[,.]5\s*cl|meia/i.test(d))return "375 mL";return "750 mL";}
 function safraNF(d){var m=d.match(/safra\s*(\d{4})/i)||d.match(/\b(19[5-9]\d|20[0-4]\d)\b/);return m?m[1]:"";}

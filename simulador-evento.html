@@ -89,6 +89,7 @@ td.n,th.n{text-align:right;white-space:nowrap;}
     <button class="btn g mS" onclick="novaSim()">+ Nova simulação</button><button class="btn g mP" onclick="novaPrest()">+ Nova prestação de contas</button>
     <button class="btn g mP" onclick="novoCons()">+ Relatório de vários eventos</button>
     <button class="btn v" onclick="salvarSim()">&#128190; Salvar</button>
+    <button class="btn" id="btnLF" onclick="lancarFinanceiro()" style="display:none;">&#128228; Lançar no Financeiro</button>
     <button class="btn g" onclick="duplicarSim()">Duplicar</button>
     <button class="btn g" onclick="imprimir()">&#128424; Imprimir</button><button class="btn" onclick="imprimir('pdf')">&#128196; Baixar PDF</button>
     <button class="btn r" onclick="excluirSim()">Excluir</button>
@@ -214,6 +215,7 @@ async function lancarFinanceiro(){if(!CUR){msg("Salve a prestação de contas an
   (X.custos||[]).forEach(function(c){var v=num(c.valor)*(c.modo==="pessoa"?C.P:1);if(v>0.009)L.push({t:"d",desc:(c.nome||"Custo")+" — "+tit,cat:lfCat(c.nome),v:Math.round(v*100)/100});});
   if(C.impr>0.009)L.push({t:"d",desc:"Imprevistos — "+tit,cat:"Jantares e Confrarias",v:Math.round(C.impr*100)/100});
   var vAd=0;(X.vinhos||[]).forEach(function(w){var v=(w.qtd||0)*num(w.preco);if(w.pago||!(v>0))return;if(w.adega){vAd+=v;return;}L.push({t:"d",desc:"Vinho "+(w.nome||"")+" ("+w.qtd+" gf) — "+tit,cat:"Aquisição de vinhos",v:Math.round(v*100)/100});});
+  if(vAd>0.009)L.push({t:"d",desc:"Vinhos da Adega ("+(X.vinhos||[]).filter(function(w){return w.adega&&!w.pago;}).map(function(w){return w.nome;}).slice(0,3).join(", ")+") — "+tit,cat:"Aquisição de vinhos",v:Math.round(vAd*100)/100,adega:1});
   // despesas que já existem no Financeiro (mesmo ano e valor, lançadas à mão) não são lançadas de novo
   var ex=await sb.from("despesas").select("id,valor,pago,descricao,categoria,fonte").eq("ano",ano);var EX=ex.error?[]:(ex.data||[]),semFonte=!ex.error;
   if(ex.error){var ex2=await sb.from("despesas").select("id,valor,pago,descricao,categoria").eq("ano",ano);EX=ex2.data||[];}
@@ -221,14 +223,14 @@ async function lancarFinanceiro(){if(!CUR){msg("Salve a prestação de contas an
   LF={L:L,ano:ano,id:CUR,semFonte:!semFonte};
   var box=document.getElementById("mLF");if(!box){box=document.createElement("div");box.id="mLF";box.style.cssText="position:fixed;inset:0;background:rgba(20,29,56,.55);z-index:10050;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;";document.body.appendChild(box);}box.style.display="flex";
   var inp="padding:6px 8px;border:1px solid #ddd0ad;border-radius:8px;font-size:13px;width:100%;box-sizing:border-box;";
-  var lin=L.map(function(l,k){var R=l.t==="r";return "<tr style='border-top:1px solid #eee3c8;'><td style='padding:6px;'><input type='checkbox' id='lfOk"+k+"' "+(l.ja?"":"checked")+"></td><td style='padding:6px;'><span style='font-size:11px;letter-spacing:1px;color:"+(R?"#2f6b3a":"#8f1d24")+";'>"+(R?"RECEITA":"DESPESA")+"</span><input id='lfD"+k+"' value=\""+esc(l.desc)+"\" style='"+inp+"'>"+(l.ja?"<div style='font-size:11.5px;color:#8a6a1f;margin-top:3px;'>Já existe no Financeiro: “"+esc(l.ja.descricao||l.ja.categoria||"")+"” ("+(l.ja.pago?"paga":"a pagar")+") — não lança de novo"+(l.ja.pago?"":"; pague por lá")+".</div>":"")+"</td>"
+  var lin=L.map(function(l,k){var R=l.t==="r";return "<tr style='border-top:1px solid #eee3c8;'><td style='padding:6px;'><input type='checkbox' id='lfOk"+k+"' "+(l.ja||l.adega?"":"checked")+"></td><td style='padding:6px;'><span style='font-size:11px;letter-spacing:1px;color:"+(R?"#2f6b3a":"#8f1d24")+";'>"+(R?"RECEITA":"DESPESA")+"</span><input id='lfD"+k+"' value=\""+esc(l.desc)+"\" style='"+inp+"'>"+(l.adega&&!l.ja?"<div style='font-size:11.5px;color:#8a6a1f;margin-top:3px;'>Vinhos da Adega: marque só se a compra deles <b>ainda não</b> foi lançada como despesa no Financeiro (senão conta duas vezes).</div>":"")+(l.ja?"<div style='font-size:11.5px;color:#8a6a1f;margin-top:3px;'>Já existe no Financeiro: “"+esc(l.ja.descricao||l.ja.categoria||"")+"” ("+(l.ja.pago?"paga":"a pagar")+") — não lança de novo"+(l.ja.pago?"":"; pague por lá")+".</div>":"")+"</td>"
     +"<td style='padding:6px;width:190px;'>"+(R?"<div style='font-size:12.5px;'>Eventos (fora do site)</div>":"<select id='lfC"+k+"' style='"+inp+"'>"+LF_CATS.map(function(c){return "<option"+(c===l.cat?" selected":"")+">"+c+"</option>";}).join("")+"</select>")+"</td>"
     +"<td style='padding:6px;width:120px;'><input id='lfV"+k+"' value='"+l.v.toFixed(2).replace(".",",")+"' style='"+inp+"text-align:right;'></td>"
     +"<td style='padding:6px;width:150px;'>"+(R?"<span style='font-size:12.5px;'>recebido</span>":"<select id='lfQ"+k+"' style='"+inp+"'><option value='cdb'>Paga pela Commanderie</option><option value='manu'>Paga pelo Manu</option><option value='luli'>Paga pelo Luli</option><option value='apagar'>A pagar</option></select>")+"</td></tr>";}).join("");
   box.innerHTML="<div style='background:#fffdf7;border-radius:14px;max-width:980px;width:100%;padding:18px 20px;margin:auto;font-family:Arial,sans-serif;'><h3 style='font-family:Georgia,serif;color:#1e2a56;font-weight:normal;margin:0 0 4px;'>&#128228; Lançar no Financeiro · "+esc(tit)+"</h3>"
    +"<div style='font-size:12.5px;color:#8a8270;'>Ano "+ano+". Confira, desmarque o que não deve entrar e clique em Lançar. Se lançar de novo depois de corrigir a prestação, os lançamentos desta prestação são refeitos (não duplicam).</div>"
    +(EVL?"<div style='font-size:12.5px;color:#5b5446;margin-top:6px;'>Os pagamentos dos participantes vêm das reservas do evento do calendário (Confirmar pagamento) — não entram aqui.</div>":"")
-   +(vAd>0.009?"<div style='font-size:12.5px;color:#5b5446;margin-top:6px;'>Vinhos da Adega ("+brl(vAd)+") não entram como despesa: já são pagos na compra deles (Aquisição de vinhos).</div>":"")
+   
    +(L.some(function(l){return l.ja;})?"<div style='font-size:12.5px;color:#8a6a1f;margin-top:6px;'>Linhas com o mesmo valor de uma despesa já lançada vêm desmarcadas.</div>":"")
    +"<div style='overflow-x:auto;margin-top:10px;'><table style='width:100%;border-collapse:collapse;font-size:13px;'><tbody>"+(lin||"<tr><td>Nada para lançar.</td></tr>")+"</tbody></table></div>"
    +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;'><button class='btn v' onclick='lfConfirmar()'>Lançar no Financeiro</button><button class='btn' style='background:transparent;color:#1e2a56;border:1.5px solid #b08a3a;' onclick=\"document.getElementById('mLF').style.display='none'\">Cancelar</button><span id='lfMsg' style='font-size:13px;'></span></div></div>";}
@@ -255,7 +257,7 @@ function stepper(path,val,sm){return "<span class='st"+(sm?" sm":"")+"'><button 
 function stp(path,d){var o=S,k=path.split(".");for(var i=0;i<k.length-1;i++)o=o[k[i]];var n=Math.max(0,(parseInt(o[k[k.length-1]],10)||0)+d);o[k[k.length-1]]=n;SUJO=true;render();}
 function money(path,val,w){return "<span class='money'><input class='inp' inputmode='decimal' value='"+fv(val)+"' placeholder='0,00' style='"+(w?("width:"+w+"px;"):"")+"' oninput=\"set('"+path+"',num(this.value))\" onblur='render()'></span>";}
 function seg(path,val,opts){return "<span class='seg'>"+opts.map(function(o){return "<button type='button' class='"+(val===o[0]?"on":"")+"' onclick=\"set('"+path+"','"+o[0]+"',1)\">"+o[1]+"</button>";}).join("")+"</span>";}
-function render(){if(isCons()){renderCons();return;}
+function render(){var _b=document.getElementById("btnLF");if(_b)_b.style.display=(!isCons()&&S&&S.status==="realizado")?"":"none";if(isCons()){renderCons();return;}
   var C=calc();var p=S.p,real=S.status==="realizado";var h="";var n=0;function I(){n++;return "<i>"+n+"</i>";}
   document.getElementById("h1").textContent=real?"Prestação de contas do evento":"Simulação de custo do evento";
   document.getElementById("h1s").textContent=real?"Despesas e recebimentos do evento realizado. Mude qualquer número para ver como ficaria.":"Preencha os custos e as pessoas — o sistema calcula o rateio necessário para cobrir todas as despesas.";

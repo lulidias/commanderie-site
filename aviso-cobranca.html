@@ -39,11 +39,12 @@ tr.tot td{font-weight:bold;color:var(--navy);font-size:15px;background:#f3ecd9;}
 .acts{max-width:760px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
 .msg{max-width:760px;margin:8px auto 0;text-align:center;font-family:Arial,sans-serif;font-size:13px;color:#2f6b3a;min-height:18px;}
 @media (max-width:620px){.inner{padding:24px 18px;}.top{flex-direction:column;}.tit{text-align:left;}}
-body.gerandoPdf .sheet{box-shadow:none;max-width:none!important;}body.gerandoPdf .inner{padding:34px 40px 30px!important;}body.gerandoPdf .top{flex-direction:row!important;}body.gerandoPdf .tit{text-align:right!important;}
-@media print{body{background:#fff;padding:0;}.acts,.msg{display:none!important;}.sheet{box-shadow:none;max-width:none;}@page{size:A4;margin:12mm;}}
+body.gerandoPdf .sheet{box-shadow:none;max-width:none!important;}body.gerandoPdf .topbar{display:none!important;}body.gerandoPdf .inner{padding:34px 40px 30px!important;}body.gerandoPdf .top{flex-direction:row!important;}body.gerandoPdf .tit{text-align:right!important;}
+@media print{body{background:#fff;padding:0;}.acts,.msg,.topbar{display:none!important;}.sheet{box-shadow:none;max-width:none;}@page{size:A4;margin:12mm;}}
 </style>
 </head>
 <body>
+<div class="topbar" style="max-width:760px;margin:0 auto 10px;font-family:Arial,sans-serif;font-size:13px;"><a href="javascript:voltar()" style="color:var(--navy);text-decoration:none;">← Voltar</a></div>
 <div class="sheet"><div class="inner">
   <div class="top">
     <div style="display:flex;gap:14px;align-items:center;"><img src="img/brasao.png" alt=""><div class="org"><b>Associação Commanderie de Bordeaux au Brésil</b><br>CNPJ 69.296.264/0001-30<br>R. Senador Xavier da Silva, 488, conj. 706 · Centro Cívico<br>Curitiba/PR · <span style="white-space:nowrap">CEP&nbsp;80.530&#8209;060</span></div></div>
@@ -64,7 +65,7 @@ body.gerandoPdf .sheet{box-shadow:none;max-width:none!important;}body.gerandoPdf
 
   <div class="pe">Depois de pagar, envie o comprovante para <b>sac@commanderiedebordeaux.com.br</b> ou pelo Painel do Importador.<div class="lema">« Bordeaux, toujours Bordeaux »</div></div>
 </div></div>
-<div class="acts"><button class="btn" style="background:#8f1d24" onclick="whatsAviso()">📄 WhatsApp (PDF)</button><button class="btn" onclick="window.print()">🖨 Imprimir / salvar em PDF</button><button class="btn g" onclick="copiar()">Copiar PIX copia e cola</button></div>
+<div class="acts"><button class="btn g" onclick="voltar()">← Voltar</button><button class="btn" style="background:#8f1d24" onclick="whatsAviso()">📄 WhatsApp (PDF)</button><button class="btn" onclick="window.print()">🖨 Imprimir / salvar em PDF</button><button class="btn g" onclick="copiar()">Copiar PIX copia e cola</button></div>
 <div class="msg" id="msg"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -99,6 +100,7 @@ async function whatsPdf(sel,nome,txt,tel,diz){diz=diz||function(){};diz("Gerando
   window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(txt),"_blank");}
 function whatsAviso(){var m=document.getElementById("msg");var rep=(g("rep")||"").split(" ")[0];var nome=("Aviso-de-cobranca-"+(g("n",30)||ANO)).replace(/[^A-Za-z0-9-]/g,"")+".pdf";
   whatsPdf(".sheet",nome,"Olá"+(rep?" "+rep:"")+"! Segue em PDF o aviso de cobrança da cotização "+ANO+" da "+(g("razao")||"sua importadora")+" no Programa das Importadoras Oficiais da Commanderie de Bordeaux do Brasil, com o valor e o PIX. (Documento informativo, não é fatura. Após o pagamento enviamos o recibo.)",g("tel",20),function(t,c){m.style.color=c||"#5b5446";m.textContent=t;});}
+function voltar(){if(history.length>1&&document.referrer){history.back();return;}try{window.close();}catch(e){}setTimeout(function(){location.href="painel-importadoras.html";},300);}
 function copiar(){var m=document.getElementById("msg");(navigator.clipboard?navigator.clipboard.writeText(PIX):Promise.reject()).then(function(){m.textContent="✔ PIX copia e cola copiado.";}).catch(function(){prompt("Copie o código PIX:",PIX);});}
 (async function(){
   var num=g("n",30)||("IMP-"+ANO);document.getElementById("num").innerHTML="Nº "+esc(num)+"<br>Emitido em "+new Date().toLocaleDateString("pt-BR");

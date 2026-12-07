@@ -73,7 +73,7 @@ body.gerandoPdf .inner{padding:34px 40px 30px!important;}body.gerandoPdf h1{font
 </head>
 <body>
 <div class="bar">
-  <a href="javascript:history.back()" id="tVolta">← Voltar</a>
+  <a href="javascript:voltar()" id="tVolta">← Voltar</a>
   <div class="langs"><button data-l="pt" onclick="setLang('pt')">PT</button><button data-l="fr" onclick="setLang('fr')">FR</button><button data-l="en" onclick="setLang('en')">EN</button></div>
 </div>
 <div id="okBox" class="ok" style="display:none;"></div>
@@ -251,6 +251,7 @@ async function assinarCdb(){var t=T[L];if(!confirm(t.confCdb))return;var r=await
 async function abrir(id,k){var r=await sb.rpc("ver_contrato_importadora",{p_id:id,p_token:k||null});
   if(r.error||!r.data){document.getElementById("doc").innerHTML="<p style=\"text-align:center;color:#8f1d24;\">"+T[L].nao+"</p>";return false;}
   C=r.data;MODO="view";document.getElementById("formBox").style.display="none";document.getElementById("signBox").style.display="none";if(C.idioma&&!Q.get("lang"))L=C.idioma;render();return true;}
+function voltar(){if(history.length>1&&document.referrer){history.back();return;}try{window.close();}catch(e){}setTimeout(function(){location.href="painel-importadoras.html";},300);}
 function setLang(l){L=l;try{localStorage.setItem("lang",l);}catch(e){}
   if(MODO==="form"){var ok=PADH;render();}else render();}
 

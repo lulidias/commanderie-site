@@ -1,7 +1,7 @@
 {
   "name": "Commanderie de Bordeaux do Brasil",
   "short_name": "Commanderie",
-  "description": "Confraria dos vinhos de Bordeaux no Brasil.",
+  "description": "Commanderie dos vinhos de Bordeaux no Brasil.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

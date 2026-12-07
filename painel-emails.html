@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E-mails — Administração — Commanderie de Bordeaux</title>
-<meta name="description" content="Commanderie de Bordeaux do Brasil — a confraria oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
+<meta name="description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Commanderie de Bordeaux do Brasil">
 <meta property="og:title" content="E-mails — Administração — Commanderie de Bordeaux">
-<meta property="og:description" content="Commanderie de Bordeaux do Brasil — a confraria oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
+<meta property="og:description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
 <meta property="og:url" content="https://commanderiedebordeaux.com.br/painel-emails.html">
 <meta property="og:image" content="https://commanderiedebordeaux.com.br/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -86,7 +86,7 @@ function quandoDesc(m){var s=((m.nome||"")+" "+(m.chave||"")).toLowerCase();
   if(/indicad|candidat/.test(s))return "Enviado ao indicado quando a indicação é registrada.";
   if(/indicador|padrinho/.test(s))return "Enviado a quem indicou, confirmando o registro da indicação.";
   if(/convite|acesso|ativa|boas|vindo/.test(s))return "Quando um novo membro é criado — leva o link de primeiro acesso.";
-  return "Enviado automaticamente pelo sistema, conforme o fluxo da confraria.";}
+  return "Enviado automaticamente pelo sistema, conforme o fluxo da Commanderie.";}
 function subPrev(t){var v={nome:"Luiz",evento:"Capítulo VI",quando:"12/09/2026, 20h",onde:"Le Petit Bordeaux — São Paulo",indicado:"João Silva",indicador:"Maria Souza",codigo:"0042",data:"02/11/2026",link:"#"};return (""+(t==null?"":t)).replace(/\{(\w+)\}/g,function(_,k){return v[k]!=null?v[k]:("{"+k+"}");});}
 // Reproduz EXATAMENTE o email_layout/email_montar (o que sera enviado)
 function previewHtml(m){var titulo=subPrev(m.titulo),corpo=subPrev(m.corpo),cta=subPrev(m.cta_label||"");

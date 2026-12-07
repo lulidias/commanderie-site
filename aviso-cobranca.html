@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviso de cobrança — Commanderie de Bordeaux do Brasil</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon-64.png">
+<style>
+:root{--navy:#1e2a56;--gold:#b08a3a;--gold-lt:#c9a85c;--red:#8f1d24;--paper:#faf7ef;--ink:#2a2620;--ink2:#5b5446;--line:#ddd0ad;}
+*{box-sizing:border-box;}
+body{margin:0;background:#eee7d5;font-family:Georgia,'Times New Roman',serif;color:var(--ink);line-height:1.55;padding:22px 12px 50px;}
+.sheet{max-width:760px;margin:0 auto;background:var(--paper);border:1px solid var(--gold);box-shadow:0 10px 40px rgba(30,26,20,.12);border-radius:6px;}
+.inner{border:1px solid var(--line);margin:10px;border-radius:4px;padding:34px 40px 30px;}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;}
+.top img{width:64px;height:auto;}
+.org{font-size:13px;color:var(--ink2);font-family:Arial,sans-serif;line-height:1.5;}
+.org b{font-family:Georgia,serif;color:var(--navy);font-size:15px;font-weight:normal;}
+.tit{text-align:right;}
+.tit h1{margin:0;font-weight:normal;color:var(--navy);font-size:24px;letter-spacing:3px;text-transform:uppercase;}
+.tit .n{font-family:Arial,sans-serif;font-size:12px;color:var(--ink2);margin-top:4px;}
+.aviso{margin:16px 0;background:#fbf2dd;border:1px solid var(--gold-lt);border-radius:8px;padding:10px 14px;font-family:Arial,sans-serif;font-size:12.5px;color:#6b5420;}
+.lbl{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:bold;margin:18px 0 6px;}
+.para{font-size:15px;}
+table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;margin-top:4px;}
+th{background:var(--navy);color:#f3ecd9;font-weight:normal;text-align:left;padding:8px 10px;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;}
+td.v,th.v{text-align:right;white-space:nowrap;}
+tr.tot td{font-weight:bold;color:var(--navy);font-size:15px;background:#f3ecd9;}
+.cot{font-family:Arial,sans-serif;font-size:11.5px;color:var(--ink2);margin-top:6px;}
+.pix{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:6px;}
+#qr{background:#fff;padding:8px;border:1px solid var(--line);border-radius:8px;}
+.pix .t{font-family:Arial,sans-serif;font-size:13.5px;line-height:1.7;flex:1;min-width:220px;}
+.cc{font-family:monospace;font-size:10.5px;word-break:break-all;background:#fff;border:1px dashed var(--line);border-radius:6px;padding:6px 8px;margin-top:6px;color:#5b5446;}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:9px;padding:9px 16px;font-size:13.5px;cursor:pointer;font-family:Arial,sans-serif;text-decoration:none;display:inline-block;}
+.btn.g{background:transparent;color:var(--navy);border:1.5px solid var(--gold);}
+.pe{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;text-align:center;font-family:Arial,sans-serif;font-size:11.5px;color:#8a8270;}
+.lema{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:13px;margin-top:4px;}
+.acts{max-width:760px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.msg{max-width:760px;margin:8px auto 0;text-align:center;font-family:Arial,sans-serif;font-size:13px;color:#2f6b3a;min-height:18px;}
+@media (max-width:620px){.inner{padding:24px 18px;}.top{flex-direction:column;}.tit{text-align:left;}}
+@media print{body{background:#fff;padding:0;}.acts,.msg{display:none!important;}.sheet{box-shadow:none;max-width:none;}@page{size:A4;margin:12mm;}}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="inner">
+  <div class="top">
+    <div style="display:flex;gap:14px;align-items:center;"><img src="img/brasao.png" alt=""><div class="org"><b>Associação Commanderie de Bordeaux au Brésil</b><br>CNPJ 69.296.264/0001-30<br>R. Senador Xavier da Silva, 488, conj. 706 · Centro Cívico<br>Curitiba/PR · CEP 80.530-060</div></div>
+    <div class="tit"><h1>Aviso de cobrança</h1><div class="n" id="num"></div></div>
+  </div>
+
+  <div class="aviso"><b>Documento informativo.</b> Este aviso <b>não é fatura nem nota fiscal</b>. A Commanderie de Bordeaux do Brasil é uma associação sem fins lucrativos e não emite fatura: ele apenas informa o valor da cotização e como pagar. Após a confirmação do pagamento, a Commanderie envia o <b>recibo</b>.</div>
+
+  <div class="lbl">Associada</div>
+  <div class="para" id="assoc"></div>
+
+  <div class="lbl">Cotização</div>
+  <table><thead><tr><th>Descrição</th><th class="v">Valor</th></tr></thead><tbody id="itens"></tbody></table>
+  <div class="cot" id="cot"></div>
+
+  <div class="lbl">Como pagar · PIX</div>
+  <div class="pix"><div id="qr"></div><div class="t">Favorecido: <b>Associação Commanderie de Bordeaux au Brésil</b><br>Chave PIX (CNPJ): <b>69.296.264/0001-30</b><br><span id="venc"></span>No app do banco: <b>Pix → Ler QR Code</b> ou <b>Pix Copia e Cola</b> (o valor já vem preenchido).<div class="cc" id="cc"></div></div></div>
+
+  <div class="pe">Depois de pagar, envie o comprovante para <b>sac@commanderiedebordeaux.com.br</b> ou pelo Painel do Importador.<div class="lema">« Bordeaux, toujours Bordeaux »</div></div>
+</div></div>
+<div class="acts"><button class="btn" onclick="window.print()">🖨 Imprimir / salvar em PDF</button><button class="btn g" onclick="copiar()">Copiar PIX copia e cola</button></div>
+<div class="msg" id="msg"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var Q=new URLSearchParams(location.search);
+function g(k,max){return (Q.get(k)||"").slice(0,max||120);}
+function esc(s){return (""+(s||"")).replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;","\"":"&quot;"}[c];});}
+var PIX_CHAVE="69296264000130",PIX_NOME="ASSOCIACAO COMMANDERIE DE",PIX_CIDADE="CURITIBA",PIX="";
+var COTA=/prata/i.test(g("cota"))?"Prata":"Ouro",EURV=parseFloat(g("eur"));if(!(EURV>0&&EURV<100000))EURV=COTA==="Prata"?900:1800;
+var EX=Math.max(0,Math.min(50,parseInt(g("ex"),10)||0)),ANO=g("ano",4).replace(/\D/g,"")||String(new Date().getFullYear());
+var COT=null,COT_HORA="";
+function brl(n){return "R$ "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function eur(n){return "€ "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fdata(iso){if(!iso)return "";var p=iso.split("-");return p.length===3?(p[2]+"/"+p[1]+"/"+p[0]):iso;}
+async function cotacao(){
+  try{var r=await fetch("https://economia.awesomeapi.com.br/json/last/EUR-BRL",{cache:"no-store"});var j=await r.json();var b=parseFloat(j.EURBRL.bid);if(b>0){COT=b;var d=new Date((j.EURBRL.create_date||"").replace(" ","T"));COT_HORA=isNaN(d)?"":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}}catch(e){}
+  if(!COT){try{var r2=await fetch("https://open.er-api.com/v6/latest/EUR");var j2=await r2.json();if(j2&&j2.rates&&j2.rates.BRL){COT=j2.rates.BRL;COT_HORA=new Date().toLocaleString("pt-BR");}}catch(e){}}}
+function tlv(id,v){v=""+v;return id+(v.length<10?"0":"")+v.length+v;}
+function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var k=0;k<8;k++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF;}return ("0000"+c.toString(16).toUpperCase()).slice(-4);}
+function pixPayload(valor,txid){var mai=tlv("00","BR.GOV.BCB.PIX")+tlv("01",PIX_CHAVE);var p=tlv("00","01")+tlv("26",mai)+tlv("52","0000")+tlv("53","986")+(valor?tlv("54",valor.toFixed(2)):"")+tlv("58","BR")+tlv("59",PIX_NOME)+tlv("60",PIX_CIDADE)+tlv("62",tlv("05",txid||"***"))+"6304";return p+crc16(p);}
+function copiar(){var m=document.getElementById("msg");(navigator.clipboard?navigator.clipboard.writeText(PIX):Promise.reject()).then(function(){m.textContent="✔ PIX copia e cola copiado.";}).catch(function(){prompt("Copie o código PIX:",PIX);});}
+(async function(){
+  var num=g("n",30)||("IMP-"+ANO);document.getElementById("num").innerHTML="Nº "+esc(num)+"<br>Emitido em "+new Date().toLocaleDateString("pt-BR");
+  var doc=g("doc",30),end=g("end",160),cid=g("cid",80),rep=g("rep",80);
+  document.getElementById("assoc").innerHTML="<b>"+esc(g("razao")||"Importadora")+"</b>"+(doc?(" · CNPJ "+esc(doc)):"")+(end||cid?("<br>"+esc([end,cid].filter(Boolean).join(" · "))):"")+(rep?("<br>Representante: "+esc(rep)):"")+"<br>Importadora Oficial · Cota "+COTA;
+  await cotacao();
+  var vAnu=COT?Math.ceil(EURV*COT):0,vEx=EX*1000,tot=vAnu+vEx;
+  var h="<tr><td>Cotização anual "+ANO+" · Programa das Importadoras Oficiais · Cota "+COTA+"<div style=\"font-size:12px;color:#8a8270;\">"+eur(EURV)+(COT?(" × câmbio "+COT.toLocaleString("pt-BR",{maximumFractionDigits:4})):"")+"</div></td><td class=\"v\">"+(COT?brl(vAnu):eur(EURV))+"</td></tr>";
+  if(EX)h+="<tr><td>"+EX+" indicação(ões) extra(s) de Comendador · R$ 1.000 cada</td><td class=\"v\">"+brl(vEx)+"</td></tr>";
+  h+="<tr class=\"tot\"><td>Total a pagar</td><td class=\"v\">"+(COT?brl(tot):(eur(EURV)+(EX?" + "+brl(vEx):"")))+"</td></tr>";
+  document.getElementById("itens").innerHTML=h;
+  document.getElementById("cot").textContent=COT?("Valor em reais pelo câmbio comercial do euro"+(COT_HORA?" de "+COT_HORA:"")+". O valor é recalculado ao abrir este aviso; vale o câmbio do dia do pagamento."):"Não foi possível obter o câmbio agora: o valor em reais é o do câmbio comercial do euro no dia do pagamento.";
+  var venc=g("venc",10);document.getElementById("venc").innerHTML=venc?("Vencimento: <b>"+fdata(venc)+"</b><br>"):"";
+  var txid=("IMP"+(g("razao")||"").normalize("NFD").replace(/[^A-Za-z0-9]/g,"").toUpperCase()+ANO).slice(0,25);
+  PIX=pixPayload(COT?tot:0,txid);document.getElementById("cc").textContent=PIX;
+  try{new QRCode(document.getElementById("qr"),{text:PIX,width:150,height:150,correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -59,7 +59,7 @@ table.bn tr.sel td.c.on{background:#f3ecd9;}
 .ok{max-width:860px;margin:0 auto 14px;background:#eef6ef;border:1px solid #cfe6d3;border-radius:10px;padding:12px 16px;font-family:Arial,sans-serif;font-size:14px;color:#2f6b3a;}
 .acts{max-width:860px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
 body.gerandoPdf .sheet{box-shadow:none;max-width:none!important;}
-body.gerandoPdf .inner{padding:34px 40px 30px!important;}body.gerandoPdf h1{font-size:30px!important;}body.gerandoPdf .ass{grid-template-columns:1fr 1fr!important;}body.gerandoPdf p{text-align:left!important;}body.gerandoPdf table.bn td.c{width:110px!important;}
+body.gerandoPdf .inner{padding:34px 40px 30px!important;}body.gerandoPdf h1{font-size:30px!important;}body.gerandoPdf .ass{grid-template-columns:1fr 1fr!important;}body.gerandoPdf p:not([style*="center"]){text-align:left!important;}body.gerandoPdf table.bn td.c{width:110px!important;}
 @media (max-width:640px){.inner{padding:26px 18px;}h1{font-size:24px;}.ass{grid-template-columns:1fr;}table.bn td.c{width:70px;}}
 @media print{
   body{background:#fff;padding:0;}
@@ -67,7 +67,7 @@ body.gerandoPdf .inner{padding:34px 40px 30px!important;}body.gerandoPdf h1{font
   .sheet{box-shadow:none;border:1px solid var(--gold);max-width:none;}
   .f{background:none;}
   @page{size:A4;margin:12mm;}
-  h2{break-after:avoid;}table.bn,.ass{break-inside:avoid;}
+  h2{break-after:avoid;}table.bn,.ass,.assbloco{break-inside:avoid;}
 }
 </style>
 </head>
@@ -179,12 +179,12 @@ function render(){var t=T[L];document.documentElement.lang=L==="pt"?"pt-BR":L;do
   var ci=(cu==="Prata"?2:1);h+=sec(2,"<table class=\"bn\"><thead><tr><th>"+t.bh[0]+"</th><th>"+t.bh[ci]+"</th></tr></thead><tbody>"+t.b.map(function(r){return "<tr><td>"+r[0]+"</td><td class=\"c\">"+r[ci]+"</td></tr>";}).join("")+"</tbody></table>"+t.bnota);
   h+=sec(3,"<ol>"+t.comp.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>");
   h+=sec(4,preencher(t.cot));h+=sec(5,t.vig);h+=sec(6,t.enc);h+=sec(7,t.marca);h+=sec(8,t.ger);
-  h+="<h2><span></span>"+t.ass+"</h2><p style=\"text-align:center;\">"+t.local.replace("{data}",fdata(C?C.assinado_em:null))+"</p>";
+  h+="<div class=\"assbloco\"><h2><span></span>"+t.ass+"</h2><p style=\"text-align:center;\">"+t.local.replace("{data}",fdata(C?C.assinado_em:null))+"</p>";
   var cdbOk=C&&C.commanderie_em;
   var cdb="<div class=\"bx\"><div class=\"im\">"+(cdbOk?("<img class=\"sg\" src=\"adega-assinatura.png\" alt=\"\">"+SELO):"")+"</div><div class=\"ln\"><div class=\"nm\">Manu Brandão</div><div class=\"sm\">"+t.pres+" · "+t.cdb+"<br>"+(cdbOk?(t.assinado+" "+fdh(C.commanderie_em)):"<span class=\"wait\">"+t.aguarda+"</span>")+"</div></div></div>";
   var src=C?C.dados:D;
   var imp="<div class=\"bx\"><div class=\"im\">"+(C&&C.assinatura_img?("<img class=\"sg\" src=\""+C.assinatura_img+"\" alt=\"\">"):"")+"</div><div class=\"ln\"><div class=\"nm\">"+esc((C&&C.assinado_nome)||src.representante||"")+"</div><div class=\"sm\">"+t.rep+(src.razao?(" · "+esc(src.razao)):"")+(C?("<br>"+t.assinado+" "+fdh(C.assinado_em)):"")+"</div></div></div>";
-  h+="<div class=\"ass\">"+cdb+imp+"</div>";
+  h+="<div class=\"ass\">"+cdb+imp+"</div></div>";
   if(C)h+="<div class=\"verif\">"+t.verif+": "+esc((C.texto_hash||"").slice(0,32))+" · ID "+esc(C.id)+"</div>";
   document.getElementById("doc").innerHTML=h;
   if(MODO==="form"){if(SO_VER){document.getElementById("formBox").style.display="none";document.getElementById("signBox").style.display="none";}else{renderForm();renderSign();}}
@@ -236,8 +236,14 @@ async function enviarEmail(){var t=T[L],x=destino(),m=document.getElementById("e
   if(r.error){m.style.color="#8f1d24";m.textContent=/enviar_contrato_importadora/.test(r.error.message)?"Rode o SQL contrato_presidente_assina.sql no Supabase.":r.error.message;return;}m.style.color="#2f6b3a";m.textContent=t.envOk+" "+e;}
 function carregaH2P(){return new Promise(function(ok,ko){if(window.html2pdf)return ok();var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";sc.onload=ok;sc.onerror=function(){ko(new Error("PDF"));};document.head.appendChild(sc);});}
 function nomePdf(){var x=destino();return ("Contrato-Commanderie-"+(x.razao||"importadora")).normalize("NFD").replace(/[^A-Za-z0-9]+/g,"-").replace(/-+$/,"").slice(0,60)+".pdf";}
-async function gerarPdf(){await carregaH2P();var el=document.querySelector(".sheet");var y=window.scrollY;window.scrollTo(0,0);document.body.classList.add("gerandoPdf");try{
-  return await html2pdf().set({margin:[8,8,8,8],filename:nomePdf(),image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:"#faf7ef",scrollX:0,scrollY:0,windowWidth:740},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["h2","tr","p","li",".ass",".head"]}}).from(el).outputPdf("blob");}finally{document.body.classList.remove("gerandoPdf");window.scrollTo(0,y);}}
+async function gerarPdf(){await carregaH2P();var el=document.querySelector(".sheet");
+  // no PDF os campos preenchidos viram texto simples (o Safari do iPhone desalinha os destaques e some com o texto ao redor)
+  document.querySelectorAll("#doc .f").forEach(function(sp){var b=document.createElement("b");b.textContent=sp.classList.contains("vazio")?"__________":sp.textContent;b.style.color="#1e2a56";sp.parentNode.replaceChild(b,sp);});
+  document.querySelectorAll("#doc p").forEach(function(pp){pp.normalize();});
+  // números com ponto, barra ou hífen (CNPJ, CEP, leis) não quebram de linha no PDF
+  (function(){var w=document.createTreeWalker(document.getElementById("doc"),NodeFilter.SHOW_TEXT,null),L=[],n;while((n=w.nextNode()))if(/\d[\d.\/\u2011-]*[.\/\u2011-][\d.\/\u2011-]*\d/.test(n.nodeValue))L.push(n);
+    L.forEach(function(t){var frag=document.createDocumentFragment(),re=/\d[\d.\/\u2011-]*[.\/\u2011-][\d.\/\u2011-]*\d/g,v=t.nodeValue,i=0,m;while((m=re.exec(v))){if(m.index>i)frag.appendChild(document.createTextNode(v.slice(i,m.index)));var sp=document.createElement("span");sp.style.whiteSpace="nowrap";sp.textContent=m[0];frag.appendChild(sp);i=m.index+m[0].length;}if(i<v.length)frag.appendChild(document.createTextNode(v.slice(i)));t.parentNode.replaceChild(frag,t);});})();var y=window.scrollY;window.scrollTo(0,0);document.body.classList.add("gerandoPdf");try{
+  return await html2pdf().set({margin:[8,8,8,8],filename:nomePdf(),image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:"#faf7ef",scrollX:0,scrollY:0,windowWidth:740},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["h2","tr","p","li",".ass",".head",".assbloco"]}}).from(el).outputPdf("blob");}finally{document.body.classList.remove("gerandoPdf");window.scrollTo(0,y);var _k=MODO;MODO="view";render();MODO=_k;}}
 async function enviarWa(){var t=T[L],x=destino(),m=document.getElementById("envMsg");var txt=t.waPdf.replace("{nome}",x.nome||"").replace("{razao}",x.razao||"");
   if(m){m.style.color="#5b5446";m.textContent=t.gerandoPdf;}
   var blob=null;try{blob=await gerarPdf();}catch(e){}

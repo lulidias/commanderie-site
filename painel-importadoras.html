@@ -167,7 +167,12 @@ async function salvarImp(id){var x=IMPS.filter(function(i){return i.id===id;})[0
   var eo=document.getElementById("ei_owner_user_id_"+id);if(eo&&eo.value!==(x.owner_user_id||""))patch.owner_user_id=eo.value||null;
   var msg=document.getElementById("ei_msg_"+id);if(!Object.keys(patch).length){msg.style.color="#8a8270";msg.textContent="Nada para alterar.";return;}
   if(patch.nome===null){msg.style.color="#8f1d24";msg.textContent="Informe o nome.";return;}
-  msg.style.color="#2f6b3a";msg.textContent="Salvando...";var r=await sb.rpc("conselho_editar_importadora",{p_id:id,p_patch:patch});
+  msg.style.color="#2f6b3a";msg.textContent="Salvando...";
+  var rc={};["representante_cpf","representante_cargo"].forEach(function(k){if(k in patch){rc[k]=patch[k];delete patch[k];}});
+  if(Object.keys(rc).length){var r2=await sb.rpc("salvar_dados_contrato_importadora",{p_imp:String(id),d:{cpf:rc.representante_cpf||"",cargo:rc.representante_cargo||""}});
+    if(r2.error){msg.style.color="#8f1d24";msg.textContent=/salvar_dados_contrato/.test(r2.error.message)?"Falta rodar o SQL sql/contrato_importadora_salvar.sql no Supabase.":r2.error.message;return;}
+    if(!Object.keys(patch).length){msg.textContent="Salvo!";await carregar();return;}}
+  var r=await sb.rpc("conselho_editar_importadora",{p_id:id,p_patch:patch});
   if(r.error){msg.style.color="#8f1d24";msg.textContent=/conselho_editar_importadora/.test(r.error.message)?"Falta rodar o SQL sql/importadoras_editar.sql no Supabase.":r.error.message;return;}
   msg.textContent="Salvo!";await carregar();}
 async function setPlanoImp(id,v){var r=await sb.rpc("importadora_set_plano",{p_imp:id,p_plano:v});if(r.error){alert(r.error.message);return;}ABERTO=id;await carregar();}

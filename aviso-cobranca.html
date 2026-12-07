@@ -39,7 +39,7 @@ tr.tot td{font-weight:bold;color:var(--navy);font-size:15px;background:#f3ecd9;}
 .acts{max-width:760px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
 .msg{max-width:760px;margin:8px auto 0;text-align:center;font-family:Arial,sans-serif;font-size:13px;color:#2f6b3a;min-height:18px;}
 @media (max-width:620px){.inner{padding:24px 18px;}.top{flex-direction:column;}.tit{text-align:left;}}
-body.gerandoPdf .sheet{box-shadow:none;}
+body.gerandoPdf .sheet{box-shadow:none;max-width:none!important;}body.gerandoPdf .inner{padding:34px 40px 30px!important;}body.gerandoPdf .top{flex-direction:row!important;}body.gerandoPdf .tit{text-align:right!important;}
 @media print{body{background:#fff;padding:0;}.acts,.msg{display:none!important;}.sheet{box-shadow:none;max-width:none;}@page{size:A4;margin:12mm;}}
 </style>
 </head>
@@ -88,7 +88,7 @@ function pixPayload(valor,txid){var mai=tlv("00","BR.GOV.BCB.PIX")+tlv("01",PIX_
 
 function _carregaH2P(){return new Promise(function(ok,ko){if(window.html2pdf)return ok();var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";sc.onload=ok;sc.onerror=function(){ko(new Error("PDF"));};document.head.appendChild(sc);});}
 async function _pdfDe(sel,nome){await _carregaH2P();var el=document.querySelector(sel),y=window.scrollY;window.scrollTo(0,0);document.body.classList.add("gerandoPdf");
-  try{return await html2pdf().set({margin:[8,8,8,8],filename:nome,image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0,windowWidth:900},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["tr"]}}).from(el).outputPdf("blob");}
+  try{return await html2pdf().set({margin:[8,8,8,8],filename:nome,image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0,windowWidth:740},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["tr","p","table",".pix",".pe",".top"]}}).from(el).outputPdf("blob");}
   finally{document.body.classList.remove("gerandoPdf");window.scrollTo(0,y);}}
 async function whatsPdf(sel,nome,txt,tel,diz){diz=diz||function(){};diz("Gerando o PDF…","#5b5446");var blob=null;try{blob=await _pdfDe(sel,nome);}catch(e){diz("Não foi possível gerar o PDF agora. Use Imprimir / Salvar em PDF.","#8f1d24");return;}
   var f=new File([blob],nome,{type:"application/pdf"});

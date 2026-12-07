@@ -155,7 +155,7 @@ function dataBR(iso,longo){if(!iso)return "";var d=new Date(iso+"T12:00:00");if(
 function render(){var tp=TIPOS[$("f_tipo").value]||TIPOS.outro;var v=num($("f_valor").value);
   $("r_tipo").textContent=tp.t;$("r_num").textContent=$("f_num").value||"—";
   $("r_nome").textContent=$("f_nome").value||"________________________";
-  $("r_doc").textContent=$("f_doc").value?(", CPF/CNPJ "+$("f_doc").value+","):",";
+  $("r_doc").textContent=$("f_doc").value?(", "+(($("f_doc").value.replace(/\D/g,"").length===14)?"CNPJ ":(($("f_doc").value.replace(/\D/g,"").length===11)?"CPF ":"CPF/CNPJ "))+$("f_doc").value+","):",";
   $("r_valor").textContent=brl(v);$("r_extenso").textContent=extenso(v)+" ("+brl(v)+")";
   $("r_frase").textContent=tp.f;
   var ref=$("f_desc").value.trim();var forma=$("f_forma").value.trim();

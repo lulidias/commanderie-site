@@ -39,6 +39,7 @@ tr.tot td{font-weight:bold;color:var(--navy);font-size:15px;background:#f3ecd9;}
 .acts{max-width:760px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
 .msg{max-width:760px;margin:8px auto 0;text-align:center;font-family:Arial,sans-serif;font-size:13px;color:#2f6b3a;min-height:18px;}
 @media (max-width:620px){.inner{padding:24px 18px;}.top{flex-direction:column;}.tit{text-align:left;}}
+body.gerandoPdf .sheet{box-shadow:none;}
 @media print{body{background:#fff;padding:0;}.acts,.msg{display:none!important;}.sheet{box-shadow:none;max-width:none;}@page{size:A4;margin:12mm;}}
 </style>
 </head>
@@ -63,7 +64,7 @@ tr.tot td{font-weight:bold;color:var(--navy);font-size:15px;background:#f3ecd9;}
 
   <div class="pe">Depois de pagar, envie o comprovante para <b>sac@commanderiedebordeaux.com.br</b> ou pelo Painel do Importador.<div class="lema">« Bordeaux, toujours Bordeaux »</div></div>
 </div></div>
-<div class="acts"><button class="btn" onclick="window.print()">🖨 Imprimir / salvar em PDF</button><button class="btn g" onclick="copiar()">Copiar PIX copia e cola</button></div>
+<div class="acts"><button class="btn" style="background:#8f1d24" onclick="whatsAviso()">📄 WhatsApp (PDF)</button><button class="btn" onclick="window.print()">🖨 Imprimir / salvar em PDF</button><button class="btn g" onclick="copiar()">Copiar PIX copia e cola</button></div>
 <div class="msg" id="msg"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -84,6 +85,20 @@ async function cotacao(){
 function tlv(id,v){v=""+v;return id+(v.length<10?"0":"")+v.length+v;}
 function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var k=0;k<8;k++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF;}return ("0000"+c.toString(16).toUpperCase()).slice(-4);}
 function pixPayload(valor,txid){var mai=tlv("00","BR.GOV.BCB.PIX")+tlv("01",PIX_CHAVE);var p=tlv("00","01")+tlv("26",mai)+tlv("52","0000")+tlv("53","986")+(valor?tlv("54",valor.toFixed(2)):"")+tlv("58","BR")+tlv("59",PIX_NOME)+tlv("60",PIX_CIDADE)+tlv("62",tlv("05",txid||"***"))+"6304";return p+crc16(p);}
+
+function _carregaH2P(){return new Promise(function(ok,ko){if(window.html2pdf)return ok();var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";sc.onload=ok;sc.onerror=function(){ko(new Error("PDF"));};document.head.appendChild(sc);});}
+async function _pdfDe(sel,nome){await _carregaH2P();var el=document.querySelector(sel),y=window.scrollY;window.scrollTo(0,0);document.body.classList.add("gerandoPdf");
+  try{return await html2pdf().set({margin:[8,8,8,8],filename:nome,image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0,windowWidth:900},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["tr"]}}).from(el).outputPdf("blob");}
+  finally{document.body.classList.remove("gerandoPdf");window.scrollTo(0,y);}}
+async function whatsPdf(sel,nome,txt,tel,diz){diz=diz||function(){};diz("Gerando o PDF…","#5b5446");var blob=null;try{blob=await _pdfDe(sel,nome);}catch(e){diz("Não foi possível gerar o PDF agora. Use Imprimir / Salvar em PDF.","#8f1d24");return;}
+  var f=new File([blob],nome,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt,title:nome});diz("✔ Enviado.","#2f6b3a");return;}catch(e){if(e&&e.name==="AbortError"){diz("");return;}}}
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+  tel=(tel||"").replace(/\D/g,"");if(tel&&tel.length<=11)tel="55"+tel;
+  diz("✔ PDF baixado (pasta Downloads). No computador, o WhatsApp não aceita anexo automático: na conversa que abriu, clique no clipe 📎 e anexe o PDF. No celular, o PDF vai direto.","#2f6b3a");
+  window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(txt),"_blank");}
+function whatsAviso(){var m=document.getElementById("msg");var rep=(g("rep")||"").split(" ")[0];var nome=("Aviso-de-cobranca-"+(g("n",30)||ANO)).replace(/[^A-Za-z0-9-]/g,"")+".pdf";
+  whatsPdf(".sheet",nome,"Olá"+(rep?" "+rep:"")+"! Segue em PDF o aviso de cobrança da cotização "+ANO+" da "+(g("razao")||"sua importadora")+" no Programa das Importadoras Oficiais da Commanderie de Bordeaux do Brasil, com o valor e o PIX. (Documento informativo, não é fatura. Após o pagamento enviamos o recibo.)",g("tel",20),function(t,c){m.style.color=c||"#5b5446";m.textContent=t;});}
 function copiar(){var m=document.getElementById("msg");(navigator.clipboard?navigator.clipboard.writeText(PIX):Promise.reject()).then(function(){m.textContent="✔ PIX copia e cola copiado.";}).catch(function(){prompt("Copie o código PIX:",PIX);});}
 (async function(){
   var num=g("n",30)||("IMP-"+ANO);document.getElementById("num").innerHTML="Nº "+esc(num)+"<br>Emitido em "+new Date().toLocaleDateString("pt-BR");

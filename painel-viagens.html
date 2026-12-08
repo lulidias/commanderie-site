@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Viagens futuras — Commanderie de Bordeaux</title>
+<title>Viagens — Commanderie de Bordeaux</title>
 <meta name="description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Commanderie de Bordeaux do Brasil">
-<meta property="og:title" content="Viagens futuras — Commanderie de Bordeaux">
+<meta property="og:title" content="Viagens — Commanderie de Bordeaux">
 <meta property="og:description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
 <meta property="og:url" content="https://commanderiedebordeaux.com.br/painel-viagens.html">
 <meta property="og:image" content="https://commanderiedebordeaux.com.br/img/og-card.png">
@@ -29,6 +29,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 18px;}
 .tab{font-family:Georgia,serif;font-size:15px;color:var(--navy);background:#fffdf7;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;}
 .tab.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.seg{display:flex;justify-content:center;margin:4px 0 14px;}.seg div{display:inline-flex;background:#fffdf7;border:1px solid var(--gold);border-radius:999px;padding:3px;}.seg button{font:15px Georgia,serif;color:var(--navy);background:none;border:0;border-radius:999px;padding:8px 22px;cursor:pointer;}.seg button.on{background:var(--gold);color:#fff;}
 .tab.add{border-style:dashed;border-color:var(--gold);color:#8a6a1f;}
 .proj{background:#fffdf7;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:20px 22px;box-shadow:0 6px 18px rgba(40,30,10,.06);}
 .proj h2{font-family:Georgia,serif;font-weight:normal;color:var(--navy);font-size:26px;margin:0;}
@@ -52,6 +53,8 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 .b{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:9px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none;}
 .b.s{background:var(--navy);color:#fff;}.b.g{background:transparent;color:var(--navy);border:1px solid var(--gold);}
 .lk{font-size:11.5px;color:#8a8270;cursor:pointer;}.lk.r{color:var(--red);}
+.emb{border-radius:12px;overflow:hidden;background:#0b1020;}.emb iframe{display:block;width:100%;height:min(78vh,640px);border:0;}
+.embx{display:flex;gap:14px;justify-content:flex-end;font-size:12px;margin-top:6px;}.embx a{color:#8a6a1f;cursor:pointer;text-decoration:none;}.embx a.r{color:var(--red);}
 .vazio{text-align:center;color:#8a8270;font-size:13.5px;padding:18px 10px;border:1px dashed var(--line);border-radius:12px;}
 .up{margin-top:20px;border:1.5px dashed var(--gold);border-radius:14px;padding:16px;text-align:center;}
 .up label.btn{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;cursor:pointer;font-family:Georgia,serif;}
@@ -65,15 +68,15 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 .state{text-align:center;padding:40px 20px;color:#6a634f;}
 @media(max-width:560px){.doc{flex-wrap:wrap;}.doc .x{width:100%;justify-content:flex-start;padding-left:54px;}.proj{padding:18px 14px;}}
 </style></head><body>
-<div class="dtop"><a href="painel-conselho.html" style="display:inline-flex;align-items:center;" title="Painel do Conselho"><img src="img/brasao.png" alt="Brasão"></a><b>Viagens futuras</b><a class="back" href="painel-conselho.html">&#8592; Voltar</a></div>
-<div class="dhead"><div class="k">Conselho Diretor</div><h1>Viagens futuras</h1><p>Projetos de viagem: vídeos e documentos.</p></div>
+<div class="dtop"><a href="painel-conselho.html" style="display:inline-flex;align-items:center;" title="Painel do Conselho"><img src="img/brasao.png" alt="Brasão"></a><b>Viagens</b><a class="back" href="painel-conselho.html">&#8592; Voltar</a></div>
+<div class="dhead"><div class="k">Conselho Diretor</div><h1>Viagens</h1><p>Viagens futuras e passadas: vídeos e documentos.</p></div>
 <div class="wrap"><div id="app"><div class="state">Carregando…</div></div></div>
 <div id="viewer"><div class="vb"><span id="vT"></span><button onclick="fecharViewer()">&#10005; Fechar</button></div><iframe id="vF" title="Documento"></iframe></div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var sb=window.supabase.createClient("https://yvdkaycwtulqjnvlpgvy.supabase.co","sb_publishable_v3QZOo0NYLpOAk9p5JBNjQ_r0vb-Zjd");
-var BK="viagens-projetos",PROJ=[],ARQ=[],URLS={},ATUAL=null,MAXMB=50;
+var BK="viagens-projetos",PROJ=[],ARQ=[],URLS={},ATUAL=null,MAXMB=50,LADO="futura",TEM_SIT=true;
 function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function toast(t,c){var e=document.getElementById("toast");e.style.background=c||"#2f6b3a";e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0;},4200);}
 function mb(n){return n?(n/1048576).toLocaleString("pt-BR",{maximumFractionDigits:1})+" MB":"";}
@@ -89,16 +92,26 @@ async function carregar(){var p=await sb.from("viagem_projetos").select("*").ord
   PROJ=p.data||[];var a=await sb.from("viagem_arquivos").select("*").order("ordem").order("created_at");ARQ=a.data||[];
   var paths=ARQ.map(function(x){return x.path;});URLS={};
   if(paths.length){var s=await sb.storage.from(BK).createSignedUrls(paths,6*3600);(s.data||[]).forEach(function(r){if(r.signedUrl)URLS[r.path]=r.signedUrl;});}
-  var q=new URLSearchParams(location.search).get("p");if(!ATUAL||!PROJ.some(function(x){return x.id===ATUAL;}))ATUAL=(q&&PROJ.some(function(x){return x.id===q;}))?q:(PROJ[0]&&PROJ[0].id);
+  TEM_SIT=!PROJ.length||("situacao" in PROJ[0]);PROJ.forEach(function(x){x.situacao=x.situacao||"futura";});
+  var q=new URLSearchParams(location.search).get("p"),pq=PROJ.filter(function(x){return x.id===q;})[0];if(pq&&!ATUAL){ATUAL=pq.id;LADO=pq.situacao;}
+  if(!ATUAL||!PROJ.some(function(x){return x.id===ATUAL&&x.situacao===LADO;})){var f=PROJ.filter(function(x){return x.situacao===LADO;})[0];ATUAL=f?f.id:null;}
   render();}
-function render(){var tabs="<div class=\"tabs\">"+PROJ.map(function(p){return "<button class=\"tab"+(p.id===ATUAL?" on":"")+"\" onclick=\"aba('"+p.id+"')\">"+esc(p.titulo)+"</button>";}).join("")+"<button class=\"tab add\" onclick=\"novoProj()\">+ Novo projeto</button></div>";
-  var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p){st(tabs+"<div class=\"vazio\">Nenhum projeto ainda.</div>");return;}
-  var fs=ARQ.filter(function(x){return x.projeto_id===p.id;}),vs=fs.filter(function(x){return x.tipo==="video";}),ds=fs.filter(function(x){return x.tipo!=="video";});
-  var h="<div class=\"proj\"><div class=\"ph\"><div><h2>"+esc(p.titulo)+"</h2>"+(p.subtitulo?"<div class=\"sub\">"+esc(p.subtitulo)+"</div>":"")+"</div><div class=\"ed\"><a onclick=\"editarProj()\">editar nome</a><a class=\"r\" onclick=\"removerProj()\">remover projeto</a></div></div>";
+function render(){var nF=PROJ.filter(function(x){return x.situacao==="futura";}).length,nP=PROJ.length-nF;
+  var seg="<div class=\"seg\"><div><button class=\""+(LADO==="futura"?"on":"")+"\" onclick=\"lado('futura')\">Futuras ("+nF+")</button><button class=\""+(LADO==="passada"?"on":"")+"\" onclick=\"lado('passada')\">Passadas ("+nP+")</button></div></div>"+(TEM_SIT?"":"<div class=\"vazio\" style=\"margin-bottom:12px;\">Falta rodar no Supabase o SQL <b>viagens_passadas.sql</b>.</div>");
+  var tabs=seg+"<div class=\"tabs\">"+PROJ.filter(function(x){return x.situacao===LADO;}).map(function(p){return "<button class=\"tab"+(p.id===ATUAL?" on":"")+"\" onclick=\"aba('"+p.id+"')\">"+esc(p.titulo)+"</button>";}).join("")+"<button class=\"tab add\" onclick=\"novoProj()\">+ Nova viagem</button></div>";
+  var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p){st(tabs+"<div class=\"vazio\">Nenhuma viagem "+(LADO==="futura"?"futura":"passada")+" ainda. Use <b>+ Nova viagem</b>.</div>");return;}
+  var fs=ARQ.filter(function(x){return x.projeto_id===p.id;}),vs=fs.filter(function(x){return x.tipo==="video";}),hs=fs.filter(function(x){return x.tipo==="html";}),ds=fs.filter(function(x){return x.tipo!=="video"&&x.tipo!=="html";});
+  var h="<div class=\"proj\"><div class=\"ph\"><div><h2>"+esc(p.titulo)+"</h2>"+(p.subtitulo?"<div class=\"sub\">"+esc(p.subtitulo)+"</div>":"")+"</div><div class=\"ed\"><a onclick=\"editarProj()\">editar nome</a>"+(TEM_SIT?"<a onclick=\"moverProj()\">mover para "+(p.situacao==="futura"?"Passadas":"Futuras")+"</a>":"")+"<a class=\"r\" onclick=\"removerProj()\">remover viagem</a></div></div>";
   h+="<div class=\"grp\">Vídeos</div>"+(vs.length?"<div class=\"vids\">"+vs.map(function(v){return "<div class=\"vid\"><video controls playsinline preload=\"metadata\" src=\""+esc(URLS[v.path]||"")+"#t=0.1\"></video><div class=\"t\">"+esc(v.titulo)+"<span class=\"x\"><a href=\""+esc(URLS[v.path]||"#")+"\" download target=\"_blank\" rel=\"noopener\">baixar</a><a onclick=\"renomear('"+v.id+"')\">renomear</a><a onclick=\"remover('"+v.id+"')\" style=\"color:#e6a0a5;\">remover</a></span></div></div>";}).join("")+"</div>":"<div class=\"vazio\">Nenhum vídeo ainda.</div>");
+  if(hs.length)h+=hs.map(function(d){return "<div class=\"grp\">"+esc(d.titulo)+"</div><div class=\"emb\"><iframe data-path=\""+esc(d.path)+"\" title=\""+esc(d.titulo)+"\" loading=\"lazy\"></iframe></div><div class=\"embx\"><a onclick=\"abrir('"+d.id+"')\">&#x26F6; tela cheia</a><a href=\""+esc(URLS[d.path]||"#")+"\" download target=\"_blank\" rel=\"noopener\">baixar</a><a onclick=\"renomear('"+d.id+"')\">renomear</a><a class=\"r\" onclick=\"remover('"+d.id+"')\">remover</a></div>";}).join("");
   h+="<div class=\"grp\">Documentos</div>"+(ds.length?ds.map(function(d){var lab={pdf:"PDF",html:"HTML",imagem:"IMG"}[d.tipo]||"ARQ";return "<div class=\"doc\"><div class=\"ic"+(d.tipo==="html"?" h":"")+"\">"+lab+"</div><div class=\"n\"><b>"+esc(d.titulo)+"</b><span>"+(d.tipo==="html"?"página interativa · ":"")+mb(d.tamanho)+"</span><div><a class=\"lk\" onclick=\"renomear('"+d.id+"')\">renomear</a> &middot; <a class=\"lk r\" onclick=\"remover('"+d.id+"')\">remover</a></div></div><div class=\"x\"><button class=\"b s\" onclick=\"abrir('"+d.id+"')\">Abrir</button><a class=\"b g\" href=\""+esc(URLS[d.path]||"#")+"\" download target=\"_blank\" rel=\"noopener\">Baixar</a></div></div>";}).join(""):"<div class=\"vazio\">Nenhum documento ainda.</div>");
   h+="<div class=\"up\"><label class=\"btn\">+ Adicionar vídeo ou documento<input type=\"file\" multiple accept=\"video/*,application/pdf,.pdf,.html,.htm,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx\" style=\"display:none\" onchange=\"enviar(this)\"></label><div class=\"hint\">Vídeos (MP4, MOV), PDF, páginas HTML, imagens, Word, Excel e PowerPoint · até "+MAXMB+" MB por arquivo</div><div class=\"bar\" id=\"bar\"><i></i></div><div class=\"hint\" id=\"upMsg\"></div></div></div>";
-  st(tabs+h);}
+  st(tabs+h);carregarEmbeds();}
+var BLOBS={};async function blobDe(path){if(BLOBS[path])return BLOBS[path];var t=await (await fetch(URLS[path])).text();BLOBS[path]=URL.createObjectURL(new Blob([t],{type:"text/html"}));return BLOBS[path];}
+function carregarEmbeds(){document.querySelectorAll(".emb iframe[data-path]").forEach(function(f){var pth=f.getAttribute("data-path");if(!URLS[pth])return;blobDe(pth).then(function(u){f.src=u;}).catch(function(){f.outerHTML="<div class=\"vazio\">Não consegui carregar esta página.</div>";});});}
+function lado(l){LADO=l;ATUAL=null;var f=PROJ.filter(function(x){return x.situacao===l;})[0];if(f)ATUAL=f.id;try{history.replaceState(null,"",ATUAL?"?p="+ATUAL:location.pathname);}catch(e){}render();}
+async function moverProj(){var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p)return;var nv=p.situacao==="futura"?"passada":"futura";if(!confirm("Mover \""+p.titulo+"\" para "+(nv==="passada"?"Passadas":"Futuras")+"?\n\nOs vídeos e documentos vão junto."))return;
+  var r=await sb.from("viagem_projetos").update({situacao:nv}).eq("id",p.id);if(r.error){alert(r.error.message);return;}LADO=nv;await carregar();toast("✔ Movida para "+(nv==="passada"?"Passadas":"Futuras"));}
 function aba(id){ATUAL=id;try{history.replaceState(null,"","?p="+id);}catch(e){}render();}
 async function enviar(inp){var fs=Array.prototype.slice.call(inp.files||[]);inp.value="";if(!fs.length)return;var m=document.getElementById("upMsg"),bar=document.getElementById("bar");
   var grandes=fs.filter(function(f){return f.size>MAXMB*1048576;});if(grandes.length){m.style.color="#8f1d24";m.textContent="Arquivo maior que "+MAXMB+" MB: "+grandes.map(function(f){return f.name+" ("+mb(f.size)+")";}).join(", ")+". Reduza o tamanho e envie de novo.";fs=fs.filter(function(f){return f.size<=MAXMB*1048576;});if(!fs.length)return;}
@@ -111,19 +124,19 @@ async function enviar(inp){var fs=Array.prototype.slice.call(inp.files||[]);inp.
     if(r.error){m.style.color="#8f1d24";m.textContent="Erro: "+r.error.message;bar.style.display="none";return;}}
   bar.firstChild.style.width="100%";await carregar();toast("✔ "+(fs.length>1?fs.length+" arquivos enviados":"Arquivo enviado"));}
 async function abrir(id){var d=ARQ.filter(function(x){return x.id===id;})[0];if(!d)return;var u=URLS[d.path];if(!u){toast("Não consegui abrir o arquivo.","#8f1d24");return;}
-  if(d.tipo==="html"){toast("Abrindo…","#1e2a56");try{var t=await (await fetch(u)).text();var bl=URL.createObjectURL(new Blob([t],{type:"text/html"}));document.getElementById("vT").textContent=d.titulo;document.getElementById("vF").src=bl;document.getElementById("viewer").style.display="flex";document.getElementById("toast").style.opacity=0;document.body.style.overflow="hidden";}catch(e){toast("Não consegui abrir: "+e.message,"#8f1d24");}return;}
+  if(d.tipo==="html"){toast("Abrindo…","#1e2a56");try{var bl=await blobDe(d.path);document.getElementById("vT").textContent=d.titulo;document.getElementById("vF").src=bl;document.getElementById("viewer").style.display="flex";document.getElementById("toast").style.opacity=0;document.body.style.overflow="hidden";}catch(e){toast("Não consegui abrir: "+e.message,"#8f1d24");}return;}
   window.open(u,"_blank","noopener");}
-function fecharViewer(){var f=document.getElementById("vF");try{URL.revokeObjectURL(f.src);}catch(e){}f.src="about:blank";document.getElementById("viewer").style.display="none";document.body.style.overflow="";}
+function fecharViewer(){var f=document.getElementById("vF");f.src="about:blank";document.getElementById("viewer").style.display="none";document.body.style.overflow="";}
 async function renomear(id){var d=ARQ.filter(function(x){return x.id===id;})[0];if(!d)return;var t=prompt("Título:",d.titulo);if(t==null||!t.trim())return;var r=await sb.from("viagem_arquivos").update({titulo:t.trim()}).eq("id",id);if(r.error){alert(r.error.message);return;}await carregar();}
 async function remover(id){var d=ARQ.filter(function(x){return x.id===id;})[0];if(!d)return;if(!confirm("Remover \""+d.titulo+"\"?\n\nO arquivo é apagado e não dá para desfazer."))return;
   var r=await sb.from("viagem_arquivos").delete().eq("id",id);if(r.error){alert(r.error.message);return;}try{await sb.storage.from(BK).remove([d.path]);}catch(e){}await carregar();toast("Removido");}
-async function novoProj(){var t=prompt("Nome do novo projeto de viagem (ex.: Setembro 2029 · Champagne):");if(t==null||!t.trim())return;var s=prompt("Subtítulo (opcional):","");
-  var r=await sb.from("viagem_projetos").insert({titulo:t.trim(),subtitulo:(s||"").trim()||null,ordem:(PROJ.length+1)*10}).select().single();if(r.error){alert(r.error.message);return;}ATUAL=r.data.id;await carregar();}
-async function editarProj(){var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p)return;var t=prompt("Nome do projeto:",p.titulo);if(t==null||!t.trim())return;var s=prompt("Subtítulo (opcional):",p.subtitulo||"");if(s==null)s=p.subtitulo||"";
+async function novoProj(){var t=prompt("Nome da nova viagem "+(LADO==="futura"?"futura":"passada")+" (ex.: Setembro 2029 · Champagne):");if(t==null||!t.trim())return;var s=prompt("Subtítulo (opcional):","");
+  var rec={titulo:t.trim(),subtitulo:(s||"").trim()||null,ordem:(PROJ.length+1)*10};if(TEM_SIT)rec.situacao=LADO;var r=await sb.from("viagem_projetos").insert(rec).select().single();if(r.error){alert(r.error.message);return;}ATUAL=r.data.id;await carregar();}
+async function editarProj(){var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p)return;var t=prompt("Nome da viagem:",p.titulo);if(t==null||!t.trim())return;var s=prompt("Subtítulo (opcional):",p.subtitulo||"");if(s==null)s=p.subtitulo||"";
   var r=await sb.from("viagem_projetos").update({titulo:t.trim(),subtitulo:s.trim()||null}).eq("id",p.id);if(r.error){alert(r.error.message);return;}await carregar();}
 async function removerProj(){var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p)return;var n=ARQ.filter(function(x){return x.projeto_id===p.id;});
-  if(n.length){alert("Este projeto ainda tem "+n.length+" arquivo(s). Remova os arquivos antes de remover o projeto.");return;}
-  if(!confirm("Remover o projeto \""+p.titulo+"\"?"))return;var r=await sb.from("viagem_projetos").delete().eq("id",p.id);if(r.error){alert(r.error.message);return;}ATUAL=null;await carregar();}
+  if(n.length){alert("Este projeto ainda tem "+n.length+" arquivo(s). Remova os arquivos antes de remover a viagem.");return;}
+  if(!confirm("Remover a viagem \""+p.titulo+"\"?"))return;var r=await sb.from("viagem_projetos").delete().eq("id",p.id);if(r.error){alert(r.error.message);return;}ATUAL=null;await carregar();}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")fecharViewer();});
 init();
 </script>

@@ -43,7 +43,7 @@
       { t: "Membro do Ano", h: "painel-membro-ano.html", i: "selo" },
       { t: "Disciple & Compagnon", h: "disciples-compagnons.html", i: "doc" }] },
     { g: "Eventos", itens: [{ t: "Eventos e Capítulos", h: "painel-conselho.html?sec=eventos", i: "cal", c: "ev" }] },
-    { g: "Viagens", itens: [{ t: "Viagens futuras", h: "painel-viagens.html", i: "aviao" }] },
+    { g: "Viagens", itens: [{ t: "Viagens", h: "painel-viagens.html", i: "aviao" }] },
     { g: "Financeiro", itens: [
       { t: "Financeiro", h: "painel-conselho.html?sec=financeiro", i: "moeda", c: "fin" },
       { t: "Factures (€)", h: "factures.html", i: "doc" },

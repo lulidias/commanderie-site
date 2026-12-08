@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viagens futuras — Commanderie de Bordeaux</title>
+<meta name="description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Commanderie de Bordeaux do Brasil">
+<meta property="og:title" content="Viagens futuras — Commanderie de Bordeaux">
+<meta property="og:description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
+<meta property="og:url" content="https://commanderiedebordeaux.com.br/painel-viagens.html">
+<meta property="og:image" content="https://commanderiedebordeaux.com.br/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://commanderiedebordeaux.com.br/img/og-card.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png?v=3"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#1e2a56"><meta name="apple-mobile-web-app-title" content="Commanderie">
+<style>
+:root{--parch:#f3ecd9;--cream:#f8f3e6;--navy:#1e2a56;--gold:#b08a3a;--red:#8f1d24;--ink:#2a2620;--line:#ddd0ad;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);}
+.dtop{display:flex;align-items:center;gap:12px;padding:12px 22px;background:#fffdf7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.dtop img{width:34px;}.dtop b{font-family:Georgia,serif;color:var(--navy);font-weight:normal;}
+.dtop .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);background:#fffdf7;border:1px solid var(--gold);border-radius:20px;padding:7px 15px;text-decoration:none;}
+.dhead{text-align:center;padding:34px 20px 4px;}
+.dhead .k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.dhead h1{font-family:Georgia,serif;font-weight:normal;color:var(--navy);font-size:32px;margin:6px 0 2px;}
+.dhead p{font-size:13.5px;color:#8a8270;margin:4px 0 0;}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 60px;}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 18px;}
+.tab{font-family:Georgia,serif;font-size:15px;color:var(--navy);background:#fffdf7;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.tab.add{border-style:dashed;border-color:var(--gold);color:#8a6a1f;}
+.proj{background:#fffdf7;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:20px 22px;box-shadow:0 6px 18px rgba(40,30,10,.06);}
+.proj h2{font-family:Georgia,serif;font-weight:normal;color:var(--navy);font-size:26px;margin:0;}
+.proj .sub{font-size:13.5px;color:#8a8270;margin-top:3px;font-style:italic;font-family:Georgia,serif;}
+.ph{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;}
+.ph .ed{margin-left:auto;display:flex;gap:12px;font-size:12px;}
+.ph .ed a{color:#8a6a1f;cursor:pointer;}.ph .ed a.r{color:var(--red);}
+.grp{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:bold;margin:20px 0 10px;}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.vid{background:#0f1530;border-radius:12px;overflow:hidden;}
+.vid video{width:100%;display:block;aspect-ratio:16/9;background:#000;}
+.vid .t{display:flex;gap:8px;align-items:center;padding:9px 12px;color:#efe6cf;font-family:Georgia,serif;font-size:14.5px;}
+.vid .t .x{margin-left:auto;display:flex;gap:10px;font-family:Arial,sans-serif;font-size:11.5px;}
+.vid .t a{color:#c9a85f;cursor:pointer;text-decoration:none;}
+.doc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;background:#fff;}
+.doc .ic{flex:none;width:42px;height:42px;border-radius:10px;background:var(--navy);color:#f3e3bd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;letter-spacing:.5px;}
+.doc .ic.h{background:#8f1d24;}
+.doc .n{flex:1;min-width:0;}.doc .n b{display:block;font-family:Georgia,serif;font-weight:normal;color:var(--navy);font-size:15.5px;}
+.doc .n span{font-size:11.5px;color:#8a8270;}
+.doc .x{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.b{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:9px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none;}
+.b.s{background:var(--navy);color:#fff;}.b.g{background:transparent;color:var(--navy);border:1px solid var(--gold);}
+.lk{font-size:11.5px;color:#8a8270;cursor:pointer;}.lk.r{color:var(--red);}
+.vazio{text-align:center;color:#8a8270;font-size:13.5px;padding:18px 10px;border:1px dashed var(--line);border-radius:12px;}
+.up{margin-top:20px;border:1.5px dashed var(--gold);border-radius:14px;padding:16px;text-align:center;}
+.up label.btn{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;cursor:pointer;font-family:Georgia,serif;}
+.up .hint{font-size:12px;color:#8a8270;margin-top:8px;}
+.bar{height:6px;background:#eee3c6;border-radius:4px;overflow:hidden;margin-top:10px;display:none;}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s;}
+#viewer{position:fixed;inset:0;background:#0b1020;z-index:80;display:none;flex-direction:column;}
+#viewer .vb{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#121a30;color:#efe6cf;font-family:Georgia,serif;}
+#viewer .vb button{margin-left:auto;background:transparent;color:#efe6cf;border:1px solid #c9a85f;border-radius:20px;padding:6px 14px;cursor:pointer;font-family:inherit;}
+#viewer iframe{flex:1;border:0;width:100%;background:#0b1020;}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2f6b3a;color:#fff;padding:11px 20px;border-radius:9px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:90;max-width:90vw;text-align:center;}
+.state{text-align:center;padding:40px 20px;color:#6a634f;}
+@media(max-width:560px){.doc{flex-wrap:wrap;}.doc .x{width:100%;justify-content:flex-start;padding-left:54px;}.proj{padding:18px 14px;}}
+</style></head><body>
+<div class="dtop"><a href="painel-conselho.html" style="display:inline-flex;align-items:center;" title="Painel do Conselho"><img src="img/brasao.png" alt="Brasão"></a><b>Viagens futuras</b><a class="back" href="painel-conselho.html">&#8592; Voltar</a></div>
+<div class="dhead"><div class="k">Conselho Diretor</div><h1>Viagens futuras</h1><p>Projetos de viagem: vídeos e documentos.</p></div>
+<div class="wrap"><div id="app"><div class="state">Carregando…</div></div></div>
+<div id="viewer"><div class="vb"><span id="vT"></span><button onclick="fecharViewer()">&#10005; Fechar</button></div><iframe id="vF" title="Documento"></iframe></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var sb=window.supabase.createClient("https://yvdkaycwtulqjnvlpgvy.supabase.co","sb_publishable_v3QZOo0NYLpOAk9p5JBNjQ_r0vb-Zjd");
+var BK="viagens-projetos",PROJ=[],ARQ=[],URLS={},ATUAL=null,MAXMB=50;
+function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function toast(t,c){var e=document.getElementById("toast");e.style.background=c||"#2f6b3a";e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0;},4200);}
+function mb(n){return n?(n/1048576).toLocaleString("pt-BR",{maximumFractionDigits:1})+" MB":"";}
+function tipoDe(f){var n=(f.name||"").toLowerCase(),t=f.type||"";if(/^video\//.test(t)||/\.(mp4|mov|m4v|webm)$/.test(n))return "video";if(t==="application/pdf"||/\.pdf$/.test(n))return "pdf";if(t==="text/html"||/\.html?$/.test(n))return "html";if(/^image\//.test(t))return "imagem";return "outro";}
+function limpo(n){return n.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9._-]+/g,"-");}
+function tituloDe(n){return n.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").replace(/\s+/g," ").trim();}
+function st(h){document.getElementById("app").innerHTML=h;}
+async function init(){var u=(await sb.auth.getUser()).data.user;if(!u){st("<div class=\"state\">Entre com o seu login para ver esta página. <a href=\"login.html\">Entrar</a></div>");return;}
+  var ic=await sb.rpc("is_conselho");if(ic.error||!ic.data){st("<div class=\"state\">Página restrita ao Conselho.</div>");return;}
+  await carregar();}
+async function carregar(){var p=await sb.from("viagem_projetos").select("*").order("ordem").order("created_at");
+  if(p.error){st("<div class=\"state\">Falta rodar no Supabase o SQL <b>viagens_futuras.sql</b>.<br><span style=\"font-size:12px;color:#9a937f;\">"+esc(p.error.message)+"</span></div>");return;}
+  PROJ=p.data||[];var a=await sb.from("viagem_arquivos").select("*").order("ordem").order("created_at");ARQ=a.data||[];
+  var paths=ARQ.map(function(x){return x.path;});URLS={};
+  if(paths.length){var s=await sb.storage.from(BK).createSignedUrls(paths,6*3600);(s.data||[]).forEach(function(r){if(r.signedUrl)URLS[r.path]=r.signedUrl;});}
+  var q=new URLSearchParams(location.search).get("p");if(!ATUAL||!PROJ.some(function(x){return x.id===ATUAL;}))ATUAL=(q&&PROJ.some(function(x){return x.id===q;}))?q:(PROJ[0]&&PROJ[0].id);
+  render();}
+function render(){var tabs="<div class=\"tabs\">"+PROJ.map(function(p){return "<button class=\"tab"+(p.id===ATUAL?" on":"")+"\" onclick=\"aba('"+p.id+"')\">"+esc(p.titulo)+"</button>";}).join("")+"<button class=\"tab add\" onclick=\"novoProj()\">+ Novo projeto</button></div>";
+  var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p){st(tabs+"<div class=\"vazio\">Nenhum projeto ainda.</div>");return;}
+  var fs=ARQ.filter(function(x){return x.projeto_id===p.id;}),vs=fs.filter(function(x){return x.tipo==="video";}),ds=fs.filter(function(x){return x.tipo!=="video";});
+  var h="<div class=\"proj\"><div class=\"ph\"><div><h2>"+esc(p.titulo)+"</h2>"+(p.subtitulo?"<div class=\"sub\">"+esc(p.subtitulo)+"</div>":"")+"</div><div class=\"ed\"><a onclick=\"editarProj()\">editar nome</a><a class=\"r\" onclick=\"removerProj()\">remover projeto</a></div></div>";
+  h+="<div class=\"grp\">Vídeos</div>"+(vs.length?"<div class=\"vids\">"+vs.map(function(v){return "<div class=\"vid\"><video controls playsinline preload=\"metadata\" src=\""+esc(URLS[v.path]||"")+"#t=0.1\"></video><div class=\"t\">"+esc(v.titulo)+"<span class=\"x\"><a href=\""+esc(URLS[v.path]||"#")+"\" download target=\"_blank\" rel=\"noopener\">baixar</a><a onclick=\"renomear('"+v.id+"')\">renomear</a><a onclick=\"remover('"+v.id+"')\" style=\"color:#e6a0a5;\">remover</a></span></div></div>";}).join("")+"</div>":"<div class=\"vazio\">Nenhum vídeo ainda.</div>");
+  h+="<div class=\"grp\">Documentos</div>"+(ds.length?ds.map(function(d){var lab={pdf:"PDF",html:"HTML",imagem:"IMG"}[d.tipo]||"ARQ";return "<div class=\"doc\"><div class=\"ic"+(d.tipo==="html"?" h":"")+"\">"+lab+"</div><div class=\"n\"><b>"+esc(d.titulo)+"</b><span>"+(d.tipo==="html"?"página interativa · ":"")+mb(d.tamanho)+"</span><div><a class=\"lk\" onclick=\"renomear('"+d.id+"')\">renomear</a> &middot; <a class=\"lk r\" onclick=\"remover('"+d.id+"')\">remover</a></div></div><div class=\"x\"><button class=\"b s\" onclick=\"abrir('"+d.id+"')\">Abrir</button><a class=\"b g\" href=\""+esc(URLS[d.path]||"#")+"\" download target=\"_blank\" rel=\"noopener\">Baixar</a></div></div>";}).join(""):"<div class=\"vazio\">Nenhum documento ainda.</div>");
+  h+="<div class=\"up\"><label class=\"btn\">+ Adicionar vídeo ou documento<input type=\"file\" multiple accept=\"video/*,application/pdf,.pdf,.html,.htm,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx\" style=\"display:none\" onchange=\"enviar(this)\"></label><div class=\"hint\">Vídeos (MP4, MOV), PDF, páginas HTML, imagens, Word, Excel e PowerPoint · até "+MAXMB+" MB por arquivo</div><div class=\"bar\" id=\"bar\"><i></i></div><div class=\"hint\" id=\"upMsg\"></div></div></div>";
+  st(tabs+h);}
+function aba(id){ATUAL=id;try{history.replaceState(null,"","?p="+id);}catch(e){}render();}
+async function enviar(inp){var fs=Array.prototype.slice.call(inp.files||[]);inp.value="";if(!fs.length)return;var m=document.getElementById("upMsg"),bar=document.getElementById("bar");
+  var grandes=fs.filter(function(f){return f.size>MAXMB*1048576;});if(grandes.length){m.style.color="#8f1d24";m.textContent="Arquivo maior que "+MAXMB+" MB: "+grandes.map(function(f){return f.name+" ("+mb(f.size)+")";}).join(", ")+". Reduza o tamanho e envie de novo.";fs=fs.filter(function(f){return f.size<=MAXMB*1048576;});if(!fs.length)return;}
+  bar.style.display="block";var base=ARQ.filter(function(x){return x.projeto_id===ATUAL;}).length;
+  for(var i=0;i<fs.length;i++){var f=fs[i];m.style.color="#5b5446";m.textContent="Enviando "+(i+1)+" de "+fs.length+": "+f.name+" ("+mb(f.size)+")… não feche a página.";bar.firstChild.style.width=Math.round(i/fs.length*100+5)+"%";
+    var tp=tipoDe(f),path=ATUAL+"/"+Date.now()+"_"+limpo(f.name);
+    var up=await sb.storage.from(BK).upload(path,f,{contentType:f.type||(tp==="html"?"text/html":"application/octet-stream"),upsert:false});
+    if(up.error){m.style.color="#8f1d24";m.textContent="Erro ao enviar "+f.name+": "+up.error.message+(/size|large|exceed/i.test(up.error.message)?" (arquivo grande demais)":"");bar.style.display="none";await carregar();return;}
+    var r=await sb.from("viagem_arquivos").insert({projeto_id:ATUAL,titulo:tituloDe(f.name),tipo:tp,path:path,mime:f.type||null,tamanho:f.size,ordem:(base+i+1)*10});
+    if(r.error){m.style.color="#8f1d24";m.textContent="Erro: "+r.error.message;bar.style.display="none";return;}}
+  bar.firstChild.style.width="100%";await carregar();toast("✔ "+(fs.length>1?fs.length+" arquivos enviados":"Arquivo enviado"));}
+async function abrir(id){var d=ARQ.filter(function(x){return x.id===id;})[0];if(!d)return;var u=URLS[d.path];if(!u){toast("Não consegui abrir o arquivo.","#8f1d24");return;}
+  if(d.tipo==="html"){toast("Abrindo…","#1e2a56");try{var t=await (await fetch(u)).text();var bl=URL.createObjectURL(new Blob([t],{type:"text/html"}));document.getElementById("vT").textContent=d.titulo;document.getElementById("vF").src=bl;document.getElementById("viewer").style.display="flex";document.getElementById("toast").style.opacity=0;document.body.style.overflow="hidden";}catch(e){toast("Não consegui abrir: "+e.message,"#8f1d24");}return;}
+  window.open(u,"_blank","noopener");}
+function fecharViewer(){var f=document.getElementById("vF");try{URL.revokeObjectURL(f.src);}catch(e){}f.src="about:blank";document.getElementById("viewer").style.display="none";document.body.style.overflow="";}
+async function renomear(id){var d=ARQ.filter(function(x){return x.id===id;})[0];if(!d)return;var t=prompt("Título:",d.titulo);if(t==null||!t.trim())return;var r=await sb.from("viagem_arquivos").update({titulo:t.trim()}).eq("id",id);if(r.error){alert(r.error.message);return;}await carregar();}
+async function remover(id){var d=ARQ.filter(function(x){return x.id===id;})[0];if(!d)return;if(!confirm("Remover \""+d.titulo+"\"?\n\nO arquivo é apagado e não dá para desfazer."))return;
+  var r=await sb.from("viagem_arquivos").delete().eq("id",id);if(r.error){alert(r.error.message);return;}try{await sb.storage.from(BK).remove([d.path]);}catch(e){}await carregar();toast("Removido");}
+async function novoProj(){var t=prompt("Nome do novo projeto de viagem (ex.: Setembro 2029 · Champagne):");if(t==null||!t.trim())return;var s=prompt("Subtítulo (opcional):","");
+  var r=await sb.from("viagem_projetos").insert({titulo:t.trim(),subtitulo:(s||"").trim()||null,ordem:(PROJ.length+1)*10}).select().single();if(r.error){alert(r.error.message);return;}ATUAL=r.data.id;await carregar();}
+async function editarProj(){var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p)return;var t=prompt("Nome do projeto:",p.titulo);if(t==null||!t.trim())return;var s=prompt("Subtítulo (opcional):",p.subtitulo||"");if(s==null)s=p.subtitulo||"";
+  var r=await sb.from("viagem_projetos").update({titulo:t.trim(),subtitulo:s.trim()||null}).eq("id",p.id);if(r.error){alert(r.error.message);return;}await carregar();}
+async function removerProj(){var p=PROJ.filter(function(x){return x.id===ATUAL;})[0];if(!p)return;var n=ARQ.filter(function(x){return x.projeto_id===p.id;});
+  if(n.length){alert("Este projeto ainda tem "+n.length+" arquivo(s). Remova os arquivos antes de remover o projeto.");return;}
+  if(!confirm("Remover o projeto \""+p.titulo+"\"?"))return;var r=await sb.from("viagem_projetos").delete().eq("id",p.id);if(r.error){alert(r.error.message);return;}ATUAL=null;await carregar();}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fecharViewer();});
+init();
+</script>
+<script src="js/painel-shell.js?v=20261031" data-esconder=".dtop,.dhead"></script>
+<script src="/js/redes-rodape.js?v=4" defer></script>
+</body></html>

@@ -29,6 +29,7 @@
     email: '<path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/>',
     tela: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
     pincel: '<path d="M14 4l6 6-9 9H5v-6z"/>',
+    aviao: '<path d="M2.5 19h19"/><path d="M3.5 13.5l3 1.2 4-1.6-3.4-5 2-.8 5.6 4.1 4.6-1.9c1 -.4 2 .1 2.2.9.2.8-.3 1.5-1.2 1.9L8.6 17.4c-.9.4-1.9.3-2.6-.2z"/>',
     lamp: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
   };
   var NAV = [
@@ -42,6 +43,7 @@
       { t: "Membro do Ano", h: "painel-membro-ano.html", i: "selo" },
       { t: "Disciple & Compagnon", h: "disciples-compagnons.html", i: "doc" }] },
     { g: "Eventos", itens: [{ t: "Eventos e Capítulos", h: "painel-conselho.html?sec=eventos", i: "cal", c: "ev" }] },
+    { g: "Viagens", itens: [{ t: "Viagens futuras", h: "painel-viagens.html", i: "aviao" }] },
     { g: "Financeiro", itens: [
       { t: "Financeiro", h: "painel-conselho.html?sec=financeiro", i: "moeda", c: "fin" },
       { t: "Factures (€)", h: "factures.html", i: "doc" },

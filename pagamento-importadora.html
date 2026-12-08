@@ -112,7 +112,7 @@ h1{text-align:center;font-weight:normal;color:var(--navy);font-size:34px;line-he
   <div class="foot"><img src="/img/brasao-alta.png" alt=""></div>
   <div class="lema">« Bordeaux, toujours Bordeaux »</div>
 </div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 var EUR={Ouro:1800,Prata:900};
 var MARGEM=0;            // % acrescentado ao cambio comercial do dia (0 = sem acrescimo)
@@ -124,6 +124,7 @@ async function cotacao(){
   try{var r=await fetch("https://economia.awesomeapi.com.br/json/last/EUR-BRL",{cache:"no-store"});var j=await r.json();var b=parseFloat(j.EURBRL.bid);if(b>0){COT=b;var d=(j.EURBRL.create_date||"").replace(" ","T");var dt=new Date(d);COT_HORA=isNaN(dt)?"":dt.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}}catch(e){}
   if(!COT){try{var r2=await fetch("https://open.er-api.com/v6/latest/EUR");var j2=await r2.json();if(j2&&j2.rates&&j2.rates.BRL){COT=j2.rates.BRL;COT_HORA=new Date().toLocaleString("pt-BR");}}catch(e){}}
   return COT;}
+function desenhaQR(el,txt,px){var q=qrcode(0,"M");q.addData(txt);q.make();var n=q.getModuleCount()+8,c=Math.max(2,Math.ceil(px*2/n));el.innerHTML=q.createImgTag(c,4*c,"QR Code PIX");var i=el.querySelector("img");if(i){i.style.width=px+"px";i.style.height=px+"px";i.style.display="block";i.style.imageRendering="pixelated";}}
 function tlv(id,v){v=""+v;return id+(v.length<10?"0":"")+v.length+v;}
 function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var k=0;k<8;k++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF;}return ("0000"+c.toString(16).toUpperCase()).slice(-4);}
 function pixPayload(valor,txid){var mai=tlv("00","BR.GOV.BCB.PIX")+tlv("01",PIX_CHAVE);var p=tlv("00","01")+tlv("26",mai)+tlv("52","0000")+tlv("53","986")+(valor?tlv("54",valor.toFixed(2)):"")+tlv("58","BR")+tlv("59",PIX_NOME)+tlv("60",PIX_CIDADE)+tlv("62",tlv("05",txid||"***"))+"6304";return p+crc16(p);}
@@ -141,7 +142,7 @@ async function iniciar(){
   if(v&&BRLV){document.getElementById("pBrl").textContent=brl(v);document.getElementById("pCalc").textContent="Valor fixo em reais (teste) — sem câmbio.";PIX=pixPayload(v,txid);}
   else if(v){document.getElementById("pBrl").textContent=brl(v);document.getElementById("pCalc").innerHTML="€ "+EURV.toLocaleString("pt-BR")+" × câmbio "+COT.toLocaleString("pt-BR",{minimumFractionDigits:4,maximumFractionDigits:4})+(MARGEM?(" + "+MARGEM+"%"):"")+(COT_HORA?("<br>cotação de "+COT_HORA):"");PIX=pixPayload(v,txid);}
   else{document.getElementById("pBrl").textContent="€ "+EURV.toLocaleString("pt-BR");document.getElementById("pCalc").textContent="Não foi possível obter o câmbio agora. Atualize a página em instantes; a chave PIX abaixo já pode ser usada.";PIX=pixPayload(0,txid);}
-  var q=document.getElementById("qr");q.innerHTML="";try{new QRCode(q,{text:PIX,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});}catch(e){q.style.display="none";}
+  var q=document.getElementById("qr");q.innerHTML="";try{desenhaQR(q,PIX,200);}catch(e){q.style.display="none";}
   document.getElementById("pComp").href="mailto:sac@commanderiedebordeaux.com.br?subject="+encodeURIComponent("Comprovante PIX — Anuidade importadora "+NOME+(ANO?(" "+ANO):"")+" — cota "+PLANO)+"&body="+encodeURIComponent("Segue o comprovante do PIX da anuidade"+(ANO?(" "+ANO):"")+" (cota "+PLANO+(v?(", "+brl(v)):"")+") da importadora "+NOME+".");}
 iniciar();
 </script>

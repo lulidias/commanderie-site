@@ -173,7 +173,7 @@ h1{text-align:center;font-weight:normal;color:var(--navy);font-size:34px;line-he
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 var sb=window.supabase.createClient("https://yvdkaycwtulqjnvlpgvy.supabase.co","sb_publishable_v3QZOo0NYLpOAk9p5JBNjQ_r0vb-Zjd");
 var PLANO="Ouro",EMAIL_INSC="",VALOR_BRL=0;
@@ -208,6 +208,7 @@ async function cotacao(){
   ["Ouro","Prata"].forEach(function(k){var el=document.getElementById("brl"+k);if(el)el.textContent=COT?("≈ "+brl(valorBrl(EUR[k]))+" hoje, por PIX"):"";});
   return COT;}
 cotacao();
+function desenhaQR(el,txt,px){var q=qrcode(0,"M");q.addData(txt);q.make();var n=q.getModuleCount()+8,c=Math.max(2,Math.ceil(px*2/n));el.innerHTML=q.createImgTag(c,4*c,"QR Code PIX");var i=el.querySelector("img");if(i){i.style.width=px+"px";i.style.height=px+"px";i.style.display="block";i.style.imageRendering="pixelated";}}
 function tlv(id,v){v=""+v;return id+(v.length<10?"0":"")+v.length+v;}
 function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var k=0;k<8;k++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF;}return ("0000"+c.toString(16).toUpperCase()).slice(-4);}
 function pixPayload(valor,txid){var mai=tlv("00","BR.GOV.BCB.PIX")+tlv("01",PIX_CHAVE);var p=tlv("00","01")+tlv("26",mai)+tlv("52","0000")+tlv("53","986")+(valor?tlv("54",valor.toFixed(2)):"")+tlv("58","BR")+tlv("59",PIX_NOME)+tlv("60",PIX_CIDADE)+tlv("62",tlv("05",txid||"***"))+"6304";return p+crc16(p);}
@@ -218,7 +219,7 @@ function mostrarPagamento(nome){var eur=EUR[PLANO];var v=TESTE?1:valorBrl(eur);d
   if(v&&TESTE){document.getElementById("pBrl").textContent=brl(v);document.getElementById("pCalc").innerHTML="<b style='color:#8f1d24;'>Valor de teste</b> — a cota real seria € "+eur.toLocaleString("pt-BR");PIX=pixPayload(v,txid);}
   else if(v){document.getElementById("pBrl").textContent=brl(v);document.getElementById("pCalc").innerHTML="€ "+eur.toLocaleString("pt-BR")+" × câmbio "+COT.toLocaleString("pt-BR",{minimumFractionDigits:4,maximumFractionDigits:4})+(MARGEM?(" + "+MARGEM+"%"):"")+(COT_HORA?("<br>cotação de "+COT_HORA):"");PIX=pixPayload(v,txid);}
   else{document.getElementById("pBrl").textContent="€ "+eur.toLocaleString("pt-BR");document.getElementById("pCalc").textContent="Não foi possível obter o câmbio agora. O Conselho enviará o valor em reais; a chave PIX abaixo já pode ser usada.";PIX=pixPayload(0,txid);}
-  var q=document.getElementById("qr");q.innerHTML="";try{new QRCode(q,{text:PIX,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});}catch(e){q.style.display="none";}
+  var q=document.getElementById("qr");q.innerHTML="";try{desenhaQR(q,PIX,200);}catch(e){q.style.display="none";}
   document.getElementById("pComp").href="mailto:sac@commanderiedebordeaux.com.br?subject="+encodeURIComponent("Comprovante PIX — Importadora "+(nome||"")+" — cota "+PLANO)+"&body="+encodeURIComponent("Segue o comprovante do PIX da anuidade (cota "+PLANO+(v?(", "+brl(v)):"")+") da importadora "+(nome||"")+".");
 document.getElementById("form").style.display="none";document.getElementById("pay").style.display="block";window.scrollTo({top:0,behavior:"smooth"});}
 function voltar(){if(document.referrer&&document.referrer.indexOf(location.host)>=0&&history.length>1){history.back();return false;}return true;}

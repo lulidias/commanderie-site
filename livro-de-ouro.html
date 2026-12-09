@@ -35,13 +35,13 @@ nav button.esc{background:#b08a3a;border-color:#b08a3a;color:#fff}
 .capa .fr2{border-color:#cfa955;inset:5%}.capa .fr{border-color:#cfa955;inset:6.4%}
 .ctr{position:absolute;left:0;right:0;text-align:center}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px}.orn i{width:56px;height:1px;background:#c4a35a}.orn b{width:6px;height:6px;background:#c4a35a;transform:rotate(45deg)}
-.dep .txt{position:absolute;left:11%;right:11%;top:15%;bottom:27%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.5;color:#1f2a4d}
+.dep .txt{position:absolute;left:11%;right:11%;top:15%;bottom:27%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-weight:400;line-height:1.55;color:#1f2a4d}
 .dep .topo{position:absolute;left:0;right:0;top:8.5%}
 .dep .quote{display:none}
 .dep .ass{position:absolute;left:11%;right:11%;bottom:9.5%;text-align:right}
-.dep .ass b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(22px,4.1vh,36px);line-height:1.1;color:#1f2a4d}
-.dep .ass i{display:block;font-family:Cinzel,Georgia,serif;font-style:normal;font-size:clamp(8px,1.2vh,10.5px);letter-spacing:.26em;text-transform:uppercase;color:#9c7c38;margin-top:2px}
-.dep .ass span{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(10px,1.55vh,13.5px);letter-spacing:.01em;color:#8a7d60;margin-top:6px;line-height:1.35}
+.dep .ass b{display:block;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-weight:400;font-size:clamp(22px,4.2vh,36px);line-height:1.1;color:#1f2a4d}
+.dep .ass i{display:block;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-style:normal;font-size:clamp(8px,1.2vh,10.5px);letter-spacing:.26em;text-transform:uppercase;color:#9c7c38;margin-top:2px}
+.dep .ass span{display:block;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-style:italic;font-size:clamp(10px,1.5vh,13px);letter-spacing:.01em;color:#8a7d60;margin-top:6px;line-height:1.35}
 .dep .mod{position:absolute;left:7%;bottom:2%;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.08em;color:#a0957c;z-index:3;opacity:.55}.dep .mod:hover{opacity:1}
 .dep .mod a{color:#8a7d60;cursor:pointer;margin-right:10px;text-decoration:none;border-bottom:1px dotted #b9ab88}
 .oc{position:absolute;right:9%;top:6%;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.14em;color:#8f1d24;border:1px solid #e6c4c6;background:#fbeaea;border-radius:10px;padding:2px 8px}
@@ -98,7 +98,7 @@ function paginas(){
    +"<div class=\"ctr\" style=\"top:42%;padding:0 13%;font-size:clamp(11px,2vh,17px);line-height:1.55;color:#3d372c\">Este livro guarda as palavras dos Comendadores da Commanderie de Bordeaux au Brésil — a lembrança de uma grande mesa, de uma garrafa inesquecível e da amizade que nos une em torno de Bordeaux.<br><br><i>Escreva com o coração.</i></div>"
    +"<div class=\"ctr\" style=\"bottom:9%;font-style:italic;font-size:clamp(12px,2.2vh,19px);color:#9c7c38\">Bordeaux, toujours Bordeaux.</div></div>");
   DEPS.forEach(function(d,i){
-    var tx=(d.texto||"").trim().replace(/^["“”«»\u201e']+|["“”«»']+$/g,"").trim();var n=tx.length,fs=n<180?36:n<280?31:n<480?27:n<800?23:n<1100?20:18;
+    var tx=(d.texto||"").trim().replace(/^["“”«»\u201e']+|["“”«»']+$/g,"").trim();var n=tx.length,fs=n<180?34:n<380?29:n<700?25:n<1000?22:19;
     var meta=[d.nucleo,d.evento,dataBR(d.created_at)].filter(Boolean).map(esc).join(" · ");
     var mod="";
     P.push("<div class=\"page dep\"><div class=\"fr\"></div><img class=\"wm\" src=\"img/brasao.png\" alt=\"\">"+(d.oculto?"<div class=\"oc\">OCULTA</div>":"")

@@ -65,6 +65,7 @@ body.gerandoPdf .in{padding:30px 38px 28px!important;}body.gerandoPdf .top{flex-
 </head>
 <body>
 <div class="wrap">
+  <div class="noprint" style="display:flex;justify-content:flex-start;margin-bottom:10px"><button class="btn o keep" onclick="voltar()" style="padding:8px 16px">&#8592; Voltar</button></div>
   <div class="ctrl noprint">
     <h2>Recibo</h2>
     <div class="grid">
@@ -95,7 +96,7 @@ body.gerandoPdf .in{padding:30px 38px 28px!important;}body.gerandoPdf .top{flex-
       <button class="btn g" onclick="enviarEmail()">&#9993; Enviar por e-mail</button>
       <button class="btn" style="background:#8f1d24" onclick="whatsReciboPdf()">&#128196; WhatsApp (PDF)</button>
       <button class="btn keep" onclick="window.print()">Imprimir / Salvar em PDF</button>
-      <button class="btn o keep" onclick="history.length>1?history.back():window.close()">Voltar</button>
+      <button class="btn o keep" onclick="voltar()">&#8592; Voltar</button>
     </div>
     <div id="envMsg" style="font-size:13px;margin-top:10px;min-height:16px;"></div>
   </div>
@@ -125,6 +126,7 @@ body.gerandoPdf .in{padding:30px 38px 28px!important;}body.gerandoPdf .top{flex-
     <div class="lema">Bordeaux, toujours Bordeaux</div>
   </div></div>
 </div>
+<script>function voltar(){if(history.length>1&&document.referrer){history.back();return;}try{window.close();}catch(e){}setTimeout(function(){location.href=/importadora/.test(location.search)?"painel-importadoras.html":"painel-conselho.html?sec=financeiro";},300);}</script>
 <script>
 'use strict';
 var TIPOS={anuidade:{t:"Contribuição associativa",f:"a título de contribuição associativa anual (anuidade) de associado da Associação."},

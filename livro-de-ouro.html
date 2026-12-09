@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#121a30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1e2a56;--gold:#c9a85f;--gold2:#b08a3a;--ink:#3d372c;--parch:#faf6ea}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,14 +35,14 @@ nav button.esc{background:#b08a3a;border-color:#b08a3a;color:#fff}
 .capa .fr2{border-color:#cfa955;inset:5%}.capa .fr{border-color:#cfa955;inset:6.4%}
 .ctr{position:absolute;left:0;right:0;text-align:center}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px}.orn i{width:56px;height:1px;background:#c4a35a}.orn b{width:6px;height:6px;background:#c4a35a;transform:rotate(45deg)}
-.dep .txt{position:absolute;left:11%;right:11%;top:14%;bottom:30%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-weight:400;line-height:1.55;color:#1f2a4d}
+.dep .txt{position:absolute;left:11%;right:11%;top:14%;bottom:30%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.55;color:#1f2a4d}
 .dep .topo{position:absolute;left:0;right:0;top:8.5%}
 .dep .txt span{display:block}
 .dep .quote{display:none}
 .dep .ass{position:absolute;left:11%;right:11%;bottom:9.5%;text-align:right}
-.dep .ass b{display:block;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-weight:400;font-size:clamp(22px,4.2vh,36px);line-height:1.1;color:#1f2a4d}
-.dep .ass i{display:block;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-style:normal;font-size:clamp(8px,1.2vh,10.5px);letter-spacing:.26em;text-transform:uppercase;color:#9c7c38;margin-top:2px}
-.dep .ass span{display:block;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-style:italic;font-size:clamp(10px,1.5vh,13px);letter-spacing:.01em;color:#8a7d60;margin-top:6px;line-height:1.35}
+.dep .ass b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(22px,4.2vh,36px);line-height:1.1;color:#1f2a4d}
+.dep .ass i{display:block;font-family:"Playfair Display",Georgia,serif;font-style:normal;font-size:clamp(8px,1.2vh,10.5px);letter-spacing:.26em;text-transform:uppercase;color:#9c7c38;margin-top:2px}
+.dep .ass span{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(10px,1.5vh,13px);letter-spacing:.01em;color:#8a7d60;margin-top:6px;line-height:1.35}
 .dep .mod{position:absolute;left:7%;bottom:2%;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.08em;color:#a0957c;z-index:3;opacity:.55}.dep .mod:hover{opacity:1}
 .dep .mod a{color:#8a7d60;cursor:pointer;margin-right:10px;text-decoration:none;border-bottom:1px dotted #b9ab88}
 .oc{position:absolute;right:9%;top:6%;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.14em;color:#8f1d24;border:1px solid #e6c4c6;background:#fbeaea;border-radius:10px;padding:2px 8px}
@@ -62,7 +62,7 @@ nav button.esc{background:#b08a3a;border-color:#b08a3a;color:#fff}
 </style></head><body>
 <header><img src="img/brasao.png" alt="Brasão"><div class="t"><b>LIVRE D’OR</b><span>Livro de Depoimentos · Commanderie de Bordeaux au Brésil</span></div><a class="back" href="index.html?painel=1">&#8592; Painel do Comendador</a></header>
 <div id="stage"><div class="state">Abrindo o Livro de Ouro…</div></div>
-<nav id="nav" style="display:none"><button id="first" aria-label="Capa">&#10218;</button><button id="prev" aria-label="Página anterior">&#8249;</button><span id="pg">Capa</span><button id="next" aria-label="Próxima página">&#8250;</button><button id="last" aria-label="Última página">&#10219;</button><button class="esc" id="escBtn">&#9997; Escrever a minha página</button></nav>
+<nav id="nav" style="display:none"><button id="first" aria-label="Capa">&#10218;</button><button id="prev" aria-label="Página anterior">&#8249;</button><span id="pg">Capa</span><button id="next" aria-label="Próxima página">&#8250;</button><button id="last" aria-label="Última página">&#10219;</button><button class="esc" id="escBtn">&#9997; Escrever a minha página</button><button id="waBtn" style="background:#8f1d24;border-color:#8f1d24;color:#fff">Convidar pelo WhatsApp</button></nav>
 <div id="acoes" style="display:none;text-align:center;padding:0 16px 14px;font-family:Arial,sans-serif;font-size:12px;color:#9aa3bd"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
@@ -72,7 +72,7 @@ var EU=null,CONS=false,MEU_NOME="",DEPS=[],PF=null,ESC_IDX=0;
 function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function st(h){document.getElementById("stage").innerHTML="<div class=\"state\">"+h+"</div>";}
 var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-function dataBR(iso){var d=new Date(iso);return d.getDate()+" de "+MES[d.getMonth()]+" de "+d.getFullYear();}
+function dataBR(iso){var d=/^\d{4}-\d{2}-\d{2}$/.test(iso||"")?new Date(iso+"T12:00:00"):new Date(iso);return d.getDate()+" de "+MES[d.getMonth()]+" de "+d.getFullYear();}
 function orn(){return "<div class=\"orn\"><i></i><b></b><i></i></div>";}
 
 function paginas(){
@@ -100,7 +100,7 @@ function paginas(){
    +"<div class=\"ctr\" style=\"bottom:9%;font-style:italic;font-size:calc(var(--k,1)*19px);color:#9c7c38\">Bordeaux, toujours Bordeaux.</div></div>");
   DEPS.forEach(function(d,i){
     var tx=(d.texto||"").trim().replace(/^["“”«»\u201e']+|["“”«»']+$/g,"").trim();var n=tx.length,fs=n<180?34:n<380?29:n<700?25:n<1000?22:19;
-    var meta=[d.nucleo,d.evento,dataBR(d.created_at)].filter(Boolean).map(esc).join(" · ");
+    var meta=[d.nucleo,d.evento,dataBR(d.data_evento||d.created_at)].filter(Boolean).map(esc).join(" · ");
     var mod="";
     P.push("<div class=\"page dep\"><div class=\"fr\"></div><img class=\"wm\" src=\"img/brasao.png\" alt=\"\">"+(d.oculto?"<div class=\"oc\">OCULTA</div>":"")
      +"<div class=\"topo\">"+orn()+"</div><div class=\"txt\" data-fs=\""+fs+"\"><span>"+esc(tx).replace(/\n/g,"<br>")+"</span></div>"
@@ -110,7 +110,7 @@ function paginas(){
   P.push("<div class=\"page esc\"><div class=\"fr\"></div><div class=\"pin\">"
    +"<h3>A SUA PÁGINA</h3><h2>Escreva no Livro de Ouro</h2>"
    +"<textarea id=\"eTxt\" maxlength=\"1500\" placeholder=\"Uma lembrança, um vinho, uma mesa, um agradecimento…\"></textarea>"
-   +"<input id=\"eEv\" maxlength=\"120\" placeholder=\"Evento ou ocasião (opcional) — ex.: Capítulo X, jantar em Recife…\">"
+   +"<div class=\"sig\"><input id=\"eEv\" maxlength=\"120\" placeholder=\"Evento ou ocasião (opcional) — ex.: Capítulo X\" style=\"flex:2\"><input id=\"eData\" type=\"date\" title=\"Data do momento (opcional)\" style=\"flex:1;text-align:right\"></div>"
    +"<div class=\"lbl\">Assinatura · como quer que apareça</div><div class=\"sig\"><input id=\"eNome\" maxlength=\"80\" value=\""+esc(MEU_NOME)+"\" placeholder=\"Seu nome\"><input id=\"eTit\" maxlength=\"60\" placeholder=\"Título (opcional) — ex.: Grão-Mestre\"></div>"
    +"<div class=\"row\"><span class=\"cnt\" id=\"eCnt\">0 / 1500</span><button id=\"eSalvar\">Guardar no livro</button></div>"
    +"<div class=\"msg\" id=\"eMsg\"></div></div></div>");
@@ -144,8 +144,8 @@ var PW=480;
 /* tamanho do texto proporcional à página, e encolhe até caber */
 function ajustar(){var k=PW/480;var bk=document.getElementById("book");if(bk)bk.style.setProperty("--k",(PW/570).toFixed(3));document.querySelectorAll(".dep").forEach(function(pg){
   var t=pg.querySelector(".txt"),sp=t&&t.firstChild,a=pg.querySelector(".ass");if(!t||!sp)return;
-  a.querySelector("b").style.fontSize=Math.round(30*k)+"px";var i=a.querySelector("i");if(i)i.style.fontSize=Math.max(8,9.5*k).toFixed(1)+"px";a.querySelector("span").style.fontSize=Math.max(9.5,12*k).toFixed(1)+"px";
-  var f=Math.round(+t.getAttribute("data-fs")*k*0.92);t.style.fontSize=f+"px";
+  a.querySelector("b").style.fontSize=Math.round(27*k)+"px";var i=a.querySelector("i");if(i)i.style.fontSize=Math.max(8,9.5*k).toFixed(1)+"px";a.querySelector("span").style.fontSize=Math.max(9,10.8*k).toFixed(1)+"px";
+  var f=Math.round(+t.getAttribute("data-fs")*k*0.84);t.style.fontSize=f+"px";
   if(!t.clientHeight)return;var g=0;while(sp.offsetHeight>t.clientHeight-6&&f>10&&g<60){f-=1;t.style.fontSize=f+"px";g++;}});}
 function acoesVis(){var el=document.getElementById("acoes");if(!PF||!el)return;var i=PF.getCurrentPageIndex(),idx=[i];
   if(PF.getOrientation&&PF.getOrientation()==="landscape"&&i>0)idx=(i%2===1)?[i,i+1]:[i-1,i];
@@ -160,6 +160,7 @@ async function carregar(abrirEm){
   var q=await sb.from("livro_ouro").select("*").order("created_at",{ascending:true});
   if(q.error){st(/livro_ouro/.test(q.error.message)?"O Livro de Ouro ainda não está ativo (falta rodar o SQL <b>livro_de_ouro.sql</b>).":esc(q.error.message));return;}
   DEPS=q.data||[];montar(abrirEm);
+  if(abrirEm==null&&/[?&]escrever=1/.test(location.search))setTimeout(function(){PF.flip(ESC_IDX);setTimeout(function(){var t=document.getElementById("eTxt");if(t)t.focus();},1000);},700);
 }
 var EDITANDO=null;
 async function salvar(){
@@ -168,15 +169,15 @@ async function salvar(){
   if(t.length<10){m.style.color="#8f1d24";m.textContent="Escreva pelo menos algumas palavras.";return;}
   if(!nm){m.style.color="#8f1d24";m.textContent="Coloque o seu nome na assinatura.";return;}
   m.style.color="#5b5446";m.textContent="Guardando…";
-  var rec={texto:t,evento:ev||null,nome:nm,titulo:ti||null};
+  var dt=(document.getElementById("eData").value||"").trim();var rec={texto:t,evento:ev||null,nome:nm,titulo:ti||null,data_evento:dt||null};
   var r=EDITANDO?await sb.from("livro_ouro").update(rec).eq("id",EDITANDO):await sb.from("livro_ouro").insert(rec).select().single();
-  if(r.error){m.style.color="#8f1d24";m.textContent=/titulo/.test(r.error.message)?"Falta rodar no Supabase o SQL livro_de_ouro_assinatura.sql.":r.error.message;return;}
+  if(r.error){m.style.color="#8f1d24";m.textContent=/titulo|data_evento/.test(r.error.message)?"Falta rodar no Supabase o SQL livro_de_ouro_data.sql.":r.error.message;return;}
   var idx=EDITANDO?(2+DEPS.findIndex(function(x){return x.id===EDITANDO;})+1):(2+DEPS.length+1);EDITANDO=null;
   await carregar(idx);
 }
 async function acao(act,id){
   if(act==="ed"){var e=DEPS.filter(function(x){return x.id===id;})[0];if(!e)return;EDITANDO=id;PF.flip(ESC_IDX);
-    setTimeout(function(){document.getElementById("eTxt").value=e.texto||"";document.getElementById("eEv").value=e.evento||"";document.getElementById("eNome").value=e.nome||"";document.getElementById("eTit").value=e.titulo||"";document.getElementById("eCnt").textContent=(e.texto||"").length+" / 1500";document.getElementById("eSalvar").textContent="Guardar a alteração";},300);return;}
+    setTimeout(function(){document.getElementById("eTxt").value=e.texto||"";document.getElementById("eEv").value=e.evento||"";document.getElementById("eData").value=e.data_evento||"";document.getElementById("eNome").value=e.nome||"";document.getElementById("eTit").value=e.titulo||"";document.getElementById("eCnt").textContent=(e.texto||"").length+" / 1500";document.getElementById("eSalvar").textContent="Guardar a alteração";},300);return;}
   if(act==="del"){if(!confirm("Apagar a sua página do Livro de Ouro?"))return;var r=await sb.from("livro_ouro").delete().eq("id",id);if(r.error){alert(r.error.message);return;}}
   if(act==="oc"){var d=DEPS.filter(function(x){return x.id===id;})[0];var r2=await sb.from("livro_ouro").update({oculto:!d.oculto}).eq("id",id);if(r2.error){alert(r2.error.message);return;}}
   var at=PF?PF.getCurrentPageIndex():null;await carregar(at);
@@ -185,12 +186,16 @@ document.getElementById("first").onclick=function(){PF&&PF.turnToPage(0);PF&&doc
 document.getElementById("prev").onclick=function(){PF&&PF.flipPrev();};
 document.getElementById("next").onclick=function(){PF&&PF.flipNext();};
 document.getElementById("last").onclick=function(){PF&&PF.flip(PF.getPageCount()-1);};
+var LINK="https://commanderiedebordeaux.com.br/livro-de-ouro.html?escrever=1";
+document.getElementById("waBtn").onclick=function(){var t="Caro Comendador,\n\nO Livro de Ouro da Commanderie de Bordeaux au Brésil está aberto, e há uma página reservada para você. Deixe o seu depoimento — uma lembrança, um vinho, uma mesa:\n\n"+LINK+"\n\n(Entre com o seu login de Comendador.)\n\nBordeaux, toujours Bordeaux.";
+  if(navigator.share&&/iPhone|iPad|Android/i.test(navigator.userAgent)){navigator.share({text:t}).catch(function(){});return;}
+  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");};
 document.getElementById("escBtn").onclick=function(){if(PF){PF.flip(ESC_IDX);setTimeout(function(){var t=document.getElementById("eTxt");if(t)t.focus();},950);}};
 document.addEventListener("keydown",function(e){if(!PF)return;var t=e.target&&e.target.tagName;if(t==="TEXTAREA"||t==="INPUT")return;if(e.key==="ArrowRight")PF.flipNext();if(e.key==="ArrowLeft")PF.flipPrev();});
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(PF){var i=PF.getCurrentPageIndex();try{PF.destroy();}catch(e){}montar(i);}},400);});
 (async function(){
   var u=(await sb.auth.getUser()).data.user;
-  if(!u){st("O Livro de Ouro é dos Comendadores.<br><br><a href=\"index.html?painel=1\">Entre no Painel do Comendador</a> e volte para esta página.");return;}
+  if(!u){st("O Livro de Ouro é escrito pelos Comendadores.<br><br><a href=\"index.html?painel=1\" style=\"display:inline-block;background:#b08a3a;color:#fff;text-decoration:none;border-radius:22px;padding:10px 22px;font-size:18px\">Entrar no Painel do Comendador</a><br><br><span style=\"font-size:16px;color:#9aa3bd\">Depois de entrar, toque em <b style=\"color:#d6b468\">Livro de Depoimentos</b>, o primeiro quadro do painel.</span>");return;}
   EU=u;try{var c=await sb.rpc("is_conselho");CONS=!c.error&&!!c.data;}catch(e){}
   try{var m=await sb.from("membros").select("nome").eq("user_id",u.id).maybeSingle();MEU_NOME=(m.data&&m.data.nome)||"";}catch(e){}
   carregar();

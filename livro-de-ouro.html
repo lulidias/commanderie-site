@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Livro de Depoimentos — Commanderie de Bordeaux</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#121a30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e2a56;--gold:#c9a85f;--gold2:#b08a3a;--ink:#3d372c;--parch:#faf6ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#121a30;color:#efe6cf;font-family:"Cormorant Garamond",Georgia,serif;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:14px max(4vw,16px);flex-wrap:wrap}
+header img{height:42px}
+header .t b{display:block;font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.16em;font-size:18px;color:#d6b468}
+header .t span{font-size:14px;font-style:italic;color:#9aa3bd}
+header a.back{margin-left:auto;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#efe6cf;text-decoration:none;border:1px solid rgba(201,168,95,.55);border-radius:20px;padding:8px 14px}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 10px;min-height:0}
+#book{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+nav button{font:600 15px "Cormorant Garamond",Georgia,serif;color:#efe6cf;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,95,.55);border-radius:22px;min-width:42px;height:40px;padding:0 15px;cursor:pointer}
+nav button:hover{background:rgba(201,168,95,.18)}
+nav button.esc{background:#b08a3a;border-color:#b08a3a;color:#fff}
+#pg{min-width:96px;text-align:center;color:var(--gold);font-size:16px}
+.state{margin:auto;text-align:center;font-size:20px;color:#cfc6ad;padding:40px 20px}
+.state a{color:#d6b468}
+/* ---- páginas ---- */
+.page{background:var(--parch);color:var(--ink);overflow:hidden}
+.pin{position:absolute;inset:0;padding:7% 9%}
+.fr{position:absolute;inset:4.5%;border:1px solid #d9c48f;pointer-events:none}
+.fr2{position:absolute;inset:3.6%;border:2px solid #c4a35a;pointer-events:none}
+.wm{position:absolute;left:50%;top:50%;width:52%;transform:translate(-50%,-46%);opacity:.06;pointer-events:none;filter:grayscale(1)}
+.cz{font-family:Cinzel,Georgia,serif}
+.capa{background:#1b2650 url(img/livro-couro.jpg) center/cover;color:#d6b468}
+.capa .fr2{border-color:#cfa955;inset:5%}.capa .fr{border-color:#cfa955;inset:6.4%}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px}.orn i{width:56px;height:1px;background:#c4a35a}.orn b{width:6px;height:6px;background:#c4a35a;transform:rotate(45deg)}
+.dep .txt{position:absolute;left:12%;right:12%;top:16%;bottom:24%;display:flex;align-items:center;justify-content:center;text-align:center;font-style:italic;line-height:1.5;color:#2f2a21}
+.dep .quote{position:absolute;left:10%;top:9%;font-size:64px;line-height:1;color:#c9b27a;font-family:"Cormorant Garamond",serif}
+.dep .ass{position:absolute;left:12%;right:12%;bottom:9%;text-align:right}
+.dep .ass b{display:block;font-weight:600;font-size:19px;color:var(--navy)}
+.dep .ass span{display:block;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9c7c38;margin-top:4px}
+.dep .mod{position:absolute;left:9%;bottom:4.6%;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.1em;color:#a0957c;z-index:3}
+.dep .mod a{color:#8f1d24;cursor:pointer;margin-right:10px;text-decoration:underline}
+.oc{position:absolute;right:9%;top:6%;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.14em;color:#8f1d24;border:1px solid #e6c4c6;background:#fbeaea;border-radius:10px;padding:2px 8px}
+.pn{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.3em;color:#c9b27a}
+/* página de escrever */
+.esc .pin{display:flex;flex-direction:column;padding:11% 11% 9%}
+.esc h3{font-family:Cinzel,Georgia,serif;font-weight:400;letter-spacing:.2em;font-size:14px;color:#9c7c38;text-align:center}
+.esc h2{font-weight:500;font-size:27px;color:var(--navy);text-align:center;margin-top:6px}
+.esc textarea{flex:1;margin-top:16px;width:100%;resize:none;border:none;background:repeating-linear-gradient(transparent 0 33px,#e3d6b2 33px 34px);font:italic 21px/34px "Cormorant Garamond",Georgia,serif;color:#2f2a21;outline:none;padding:2px 4px}
+.esc input{margin-top:10px;width:100%;border:none;border-bottom:1px solid #d9c48f;background:transparent;font:16px "Cormorant Garamond",Georgia,serif;color:#2f2a21;padding:6px 2px;outline:none}
+.esc .who{margin-top:10px;text-align:right;font-size:17px;color:var(--navy)}
+.esc .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.esc .cnt{font-family:Arial,sans-serif;font-size:10px;color:#a0957c}
+.esc button{font:600 16px "Cormorant Garamond",Georgia,serif;background:#1e2a56;color:#fff;border:none;border-radius:22px;padding:9px 22px;cursor:pointer}
+.esc .msg{font-family:Arial,sans-serif;font-size:11.5px;margin-top:8px;min-height:15px;text-align:center}
+</style></head><body>
+<header><img src="img/brasao.png" alt="Brasão"><div class="t"><b>LIVRE D’OR</b><span>Livro de Depoimentos · Commanderie de Bordeaux au Brésil</span></div><a class="back" href="index.html?painel=1">&#8592; Painel do Comendador</a></header>
+<div id="stage"><div class="state">Abrindo o Livro de Ouro…</div></div>
+<nav id="nav" style="display:none"><button id="first" aria-label="Capa">&#10218;</button><button id="prev" aria-label="Página anterior">&#8249;</button><span id="pg">Capa</span><button id="next" aria-label="Próxima página">&#8250;</button><button id="last" aria-label="Última página">&#10219;</button><button class="esc" id="escBtn">&#9997; Escrever a minha página</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+var sb=window.supabase.createClient("https://yvdkaycwtulqjnvlpgvy.supabase.co","sb_publishable_v3QZOo0NYLpOAk9p5JBNjQ_r0vb-Zjd");
+var EU=null,CONS=false,MEU_NOME="",DEPS=[],PF=null,ESC_IDX=0;
+function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function st(h){document.getElementById("stage").innerHTML="<div class=\"state\">"+h+"</div>";}
+var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function dataBR(iso){var d=new Date(iso);return d.getDate()+" de "+MES[d.getMonth()]+" de "+d.getFullYear();}
+function orn(){return "<div class=\"orn\"><i></i><b></b><i></i></div>";}
+
+function paginas(){
+  var P=[];
+  P.push("<div class=\"page capa\" data-density=\"hard\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
+   +"<div class=\"ctr cz\" style=\"top:11%;font-size:clamp(7px,1.5vh,12px);letter-spacing:.38em\">COMMANDERIE DE BORDEAUX AU BRÉSIL</div>"
+   +"<div class=\"ctr\" style=\"top:17%\"><img src=\"img/brasao-ouro.png\" alt=\"\" style=\"width:48%\"></div>"
+   +"<div class=\"ctr cz\" style=\"top:57%;font-weight:600;font-size:clamp(20px,5.4vh,46px);letter-spacing:.14em;color:#d6b468;text-shadow:0 1px 2px rgba(0,0,0,.5)\">Livre d’Or</div>"
+   +"<div class=\"ctr\" style=\"top:66%\">"+orn()+"</div>"
+   +"<div class=\"ctr\" style=\"top:69%;font-style:italic;font-size:clamp(13px,2.8vh,24px);color:#d6b468\">Livro de Ouro</div>"
+   +"<div class=\"ctr cz\" style=\"bottom:11%;font-size:clamp(6px,1.1vh,10px);letter-spacing:.45em\">BORDEAUX · TOUJOURS · BORDEAUX</div></div>");
+  P.push("<div class=\"page\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
+   +"<div class=\"ctr cz\" style=\"top:14%;font-size:clamp(7px,1.3vh,11px);letter-spacing:.38em;color:#9c7c38\">COMMANDERIE DE BORDEAUX AU BRÉSIL</div>"
+   +"<div class=\"ctr\" style=\"top:20%\"><img src=\"img/brasao.png\" alt=\"\" style=\"width:34%\"></div>"
+   +"<div class=\"ctr cz\" style=\"top:49%;font-weight:600;font-size:clamp(16px,4vh,34px);letter-spacing:.14em;color:#1e2a56\">Livre d’Or</div>"
+   +"<div class=\"ctr\" style=\"top:57%\">"+orn()+"</div>"
+   +"<div class=\"ctr\" style=\"top:60%;font-style:italic;font-size:clamp(12px,2.3vh,20px);color:#5b5446\">Livro de Ouro</div>"
+   +"<div class=\"ctr cz\" style=\"top:74%;font-size:clamp(6px,1.05vh,9px);letter-spacing:.28em;color:#9c7c38\">RECONNUE PAR LE GRAND CONSEIL DU VIN DE BORDEAUX</div></div>");
+  P.push("<div class=\"page\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
+   +"<div class=\"ctr\" style=\"top:9%\"><img src=\"img/brasao.png\" alt=\"\" style=\"width:15%\"></div>"
+   +"<div class=\"ctr cz\" style=\"top:22%;font-size:clamp(7px,1.2vh,10px);letter-spacing:.38em;color:#9c7c38\">AO LEITOR DESTE LIVRO</div>"
+   +"<div class=\"ctr\" style=\"top:26%;padding:0 14%;font-size:clamp(15px,3.1vh,27px);color:#1e2a56;line-height:1.15\">Um livro para guardar os nossos momentos</div>"
+   +"<div class=\"ctr\" style=\"top:37%\">"+orn()+"</div>"
+   +"<div class=\"ctr\" style=\"top:42%;padding:0 13%;font-size:clamp(11px,2vh,17px);line-height:1.55;color:#3d372c\">Este livro guarda as palavras dos Comendadores da Commanderie de Bordeaux au Brésil — a lembrança de uma grande mesa, de uma garrafa inesquecível e da amizade que nos une em torno de Bordeaux.<br><br><i>Escreva com o coração.</i></div>"
+   +"<div class=\"ctr\" style=\"bottom:9%;font-style:italic;font-size:clamp(12px,2.2vh,19px);color:#9c7c38\">Bordeaux, toujours Bordeaux.</div></div>");
+  DEPS.forEach(function(d,i){
+    var n=(d.texto||"").length,fs=n<180?26:n<380?22:n<700?19:n<1000?17:15;
+    var meta=[d.nucleo,d.evento,dataBR(d.created_at)].filter(Boolean).map(esc).join(" · ");
+    var mod="";if(CONS||(EU&&d.user_id===EU.id)){mod="<div class=\"mod\">"+(CONS?"<a data-act=\"oc\" data-id=\""+d.id+"\">"+(d.oculto?"mostrar":"ocultar")+"</a>":"")+((EU&&d.user_id===EU.id)?"<a data-act=\"del\" data-id=\""+d.id+"\">apagar a minha página</a>":"")+"</div>";}
+    P.push("<div class=\"page dep\"><div class=\"fr\"></div><img class=\"wm\" src=\"img/brasao.png\" alt=\"\">"+(d.oculto?"<div class=\"oc\">OCULTA</div>":"")
+     +"<div class=\"quote\">“</div><div class=\"txt\" style=\"font-size:clamp(12px,"+(fs/8.4).toFixed(2)+"vh,"+fs+"px)\">"+esc(d.texto).replace(/\n/g,"<br>")+"</div>"
+     +"<div class=\"ass\"><b>— "+esc(d.nome||"Comendador")+"</b><span>"+meta+"</span></div>"+mod+"<div class=\"pn\">"+(i+1)+"</div></div>");
+  });
+  ESC_IDX=P.length;
+  P.push("<div class=\"page esc\"><div class=\"fr\"></div><div class=\"pin\">"
+   +"<h3>A SUA PÁGINA</h3><h2>Escreva no Livro de Ouro</h2>"
+   +"<textarea id=\"eTxt\" maxlength=\"1500\" placeholder=\"Uma lembrança, um vinho, uma mesa, um agradecimento…\"></textarea>"
+   +"<input id=\"eEv\" maxlength=\"120\" placeholder=\"Evento ou ocasião (opcional) — ex.: Capítulo X, jantar em Recife…\">"
+   +"<div class=\"who\">— "+esc(MEU_NOME||"Comendador")+"</div>"
+   +"<div class=\"row\"><span class=\"cnt\" id=\"eCnt\">0 / 1500</span><button id=\"eSalvar\">Guardar no livro</button></div>"
+   +"<div class=\"msg\" id=\"eMsg\"></div></div></div>");
+  if(P.length%2===1)P.push("<div class=\"page\"><div class=\"fr\"></div><img class=\"wm\" src=\"img/brasao.png\" alt=\"\"></div>");
+  P.push("<div class=\"page capa\" data-density=\"hard\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
+   +"<div class=\"ctr\" style=\"top:36%\"><img src=\"img/brasao-ouro.png\" alt=\"\" style=\"width:24%\"></div>"
+   +"<div class=\"ctr\" style=\"top:56%;font-style:italic;font-size:clamp(12px,2.4vh,20px);color:#d6b468\">Bordeaux, toujours Bordeaux.</div></div>");
+  return P;
+}
+function rotulo(i,n){if(i===0)return "Capa";if(i>=n-1)return "Contracapa";if(i===ESC_IDX)return "A sua página";var d=i-2;return (d>=1&&d<=DEPS.length)?("Página "+d+" de "+DEPS.length):"Abertura";}
+function montar(abrirEm){
+  var stage=document.getElementById("stage");stage.innerHTML="<div id=\"book\"></div>";
+  var bk=document.getElementById("book");bk.innerHTML=paginas().join("");
+  var vw=Math.min(window.innerWidth,1400),vh=window.innerHeight-170;
+  var h=Math.max(380,Math.min(760,vh)),w=Math.round(h*0.75);
+  if(window.innerWidth<700){w=Math.min(window.innerWidth-24,520);h=Math.round(w/0.75);}
+  PF=new St.PageFlip(bk,{width:w,height:h,size:"fixed",showCover:true,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:850,clickEventForward:true});
+  PF.loadFromHTML(bk.querySelectorAll(".page"));
+  var n=PF.getPageCount();
+  function upd(){document.getElementById("pg").textContent=rotulo(PF.getCurrentPageIndex(),n);}
+  PF.on("flip",upd);upd();
+  if(abrirEm!=null)setTimeout(function(){PF.turnToPage(Math.min(abrirEm,n-1));upd();},50);
+  // o formulário não vira a página ao clicar/arrastar
+  bk.querySelectorAll(".esc textarea,.esc input,.esc button,.dep .mod a").forEach(function(el){["mousedown","touchstart","pointerdown"].forEach(function(ev){el.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});});
+  var ta=document.getElementById("eTxt");if(ta)ta.addEventListener("input",function(){document.getElementById("eCnt").textContent=ta.value.length+" / 1500";});
+  var bs=document.getElementById("eSalvar");if(bs)bs.addEventListener("click",salvar);
+  bk.querySelectorAll(".dep .mod a").forEach(function(a){a.addEventListener("click",function(e){e.stopPropagation();acao(a.getAttribute("data-act"),a.getAttribute("data-id"));});});
+  document.getElementById("nav").style.display="flex";
+}
+async function carregar(abrirEm){
+  var q=await sb.from("livro_ouro").select("*").order("created_at",{ascending:true});
+  if(q.error){st(/livro_ouro/.test(q.error.message)?"O Livro de Ouro ainda não está ativo (falta rodar o SQL <b>livro_de_ouro.sql</b>).":esc(q.error.message));return;}
+  DEPS=q.data||[];montar(abrirEm);
+}
+async function salvar(){
+  var t=(document.getElementById("eTxt").value||"").trim(),ev=(document.getElementById("eEv").value||"").trim(),m=document.getElementById("eMsg");
+  if(t.length<10){m.style.color="#8f1d24";m.textContent="Escreva pelo menos algumas palavras.";return;}
+  m.style.color="#5b5446";m.textContent="Guardando…";
+  var r=await sb.from("livro_ouro").insert({texto:t,evento:ev||null}).select().single();
+  if(r.error){m.style.color="#8f1d24";m.textContent=r.error.message;return;}
+  await carregar(2+DEPS.length+1);
+}
+async function acao(act,id){
+  if(act==="del"){if(!confirm("Apagar a sua página do Livro de Ouro?"))return;var r=await sb.from("livro_ouro").delete().eq("id",id);if(r.error){alert(r.error.message);return;}}
+  if(act==="oc"){var d=DEPS.filter(function(x){return x.id===id;})[0];var r2=await sb.from("livro_ouro").update({oculto:!d.oculto}).eq("id",id);if(r2.error){alert(r2.error.message);return;}}
+  var at=PF?PF.getCurrentPageIndex():null;await carregar(at);
+}
+document.getElementById("first").onclick=function(){PF&&PF.turnToPage(0);PF&&document.getElementById("pg")&&(document.getElementById("pg").textContent="Capa");};
+document.getElementById("prev").onclick=function(){PF&&PF.flipPrev();};
+document.getElementById("next").onclick=function(){PF&&PF.flipNext();};
+document.getElementById("last").onclick=function(){PF&&PF.flip(PF.getPageCount()-1);};
+document.getElementById("escBtn").onclick=function(){if(PF){PF.flip(ESC_IDX);setTimeout(function(){var t=document.getElementById("eTxt");if(t)t.focus();},950);}};
+document.addEventListener("keydown",function(e){if(!PF)return;var t=e.target&&e.target.tagName;if(t==="TEXTAREA"||t==="INPUT")return;if(e.key==="ArrowRight")PF.flipNext();if(e.key==="ArrowLeft")PF.flipPrev();});
+var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(PF){var i=PF.getCurrentPageIndex();try{PF.destroy();}catch(e){}montar(i);}},400);});
+(async function(){
+  var u=(await sb.auth.getUser()).data.user;
+  if(!u){st("O Livro de Ouro é dos Comendadores.<br><br><a href=\"index.html?painel=1\">Entre no Painel do Comendador</a> e volte para esta página.");return;}
+  EU=u;try{var c=await sb.rpc("is_conselho");CONS=!c.error&&!!c.data;}catch(e){}
+  try{var m=await sb.from("membros").select("nome").eq("user_id",u.id).maybeSingle();MEU_NOME=(m.data&&m.data.nome)||"";}catch(e){}
+  carregar();
+})();
+</script></body></html>

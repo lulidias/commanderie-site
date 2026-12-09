@@ -38,12 +38,13 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 <button class="btn" onclick="window.print()">&#128424; Imprimir / PDF</button>
 <button class="btn ghost" onclick="copiarTudo()">&#128203; Copiar texto</button>
 <a class="back" href="painel-conselho.html?sec=indicacoes">&#8592; Voltar</a></div>
-<div class="dica">A carta é montada com a ficha de entronização que cada indicado preencheu: biografia, profissão, ligação com Bordeaux, vinhos e padrinhos. <b>Clique em qualquer texto para ajustar</b> antes de imprimir. Os ajustes não ficam salvos: imprima ou copie no fim.</div>
+<div class="dica">A carta é montada com <b>o texto da indicação</b> (a apresentação escrita pelo padrinho) e com a ficha de entronização que cada indicado preencheu: biografia, profissão, ligação com Bordeaux, vinhos e padrinhos. <b>Clique em qualquer texto para ajustar</b> antes de imprimir. Os ajustes não ficam salvos: imprima ou copie no fim.</div>
 <div class="doc" id="doc"><div class="state">Carregando…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var sb=window.supabase.createClient("https://yvdkaycwtulqjnvlpgvy.supabase.co","sb_publishable_v3QZOo0NYLpOAk9p5JBNjQ_r0vb-Zjd");
-var CAPS=[],MEMB=[];
+var CAPS=[],MEMB=[],IND={};
+function indDe(m){return IND[(""+(m.email||"")).toLowerCase().trim()]||null;}
 function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function limpa(t){return (""+(t||"")).trim().replace(/\s+\./g,".");}
 function ponto(t){t=limpa(t);if(!t)return "";return /[.!?…]$/.test(t)?t:(t+".");}
@@ -55,16 +56,17 @@ function texto(m){var f=m.ficha||{},F=fem(f),nome=nomeDe(m),pn=nome.split(" ")[0
   var abre=(f.tratamento?(limpa(f.tratamento)+" "):"")+nome;
   var quem=[];if(f.profissao){var pr=limpa(f.profissao);quem.push(/^[A-ZÀ-Ý][a-zà-ÿ]/.test(pr)&&!/^[A-Z]{2}/.test(pr)?pr.charAt(0).toLowerCase()+pr.slice(1):pr);}if(f.cidade)quem.push((F?"radicada em ":"radicado em ")+limpa(f.cidade));if(f.nacionalidade&&!/brasil/i.test(f.nacionalidade))quem.push("de nacionalidade "+limpa(f.nacionalidade).toLowerCase());
   P.push("Apresentamos "+abre+(quem.length?(", "+quem.join(", ")):"")+".");
-  if(f.biografia)P.push(ponto(f.biografia));else falta.push("biografia");
+  var ind=indDe(m);if(ind&&ind.apresentacao)P.push(ponto(ind.apresentacao));
+  if(f.biografia)P.push(ponto(f.biografia));else if(!(ind&&ind.apresentacao))falta.push("biografia");
   if(f.atividades)P.push(ponto(f.atividades));
   if(f.honrarias)P.push("Entre as suas distinções: "+ponto(f.honrarias).replace(/^./,function(c){return c.toLowerCase();}));
   if(f.ligacao_bordeaux)P.push("A sua ligação com Bordeaux: "+ponto(f.ligacao_bordeaux).replace(/^./,function(c){return c.toLowerCase();}));else falta.push("ligação com Bordeaux");
   var v=[];if(f.primeiro_bordeaux)v.push("o primeiro Bordeaux que marcou a sua história foi "+limpa(f.primeiro_bordeaux).replace(/\.$/,""));if(f.bordeaux_preferido)v.push((v.length?"e ":"")+"o seu Bordeaux preferido é "+limpa(f.bordeaux_preferido).replace(/\.$/,""));
   if(v.length){var s=v.join(", ");P.push(s.charAt(0).toUpperCase()+s.slice(1)+".");}
   if(f.experiencia)P.push("Uma experiência memorável: "+ponto(f.experiencia).replace(/^./,function(c){return c.toLowerCase();}));
-  var pad=[f.padrinho1,f.padrinho2].map(limpa).filter(Boolean);if(pad.length)P.push((F?"Apadrinhada":"Apadrinhado")+" por "+pad.join(" e ")+".");
+  var pad=[f.padrinho1,f.padrinho2].map(limpa).filter(Boolean);if(!pad.length&&ind&&ind.indicado_por_nome)pad=[limpa(ind.indicado_por_nome)];if(pad.length)P.push((F?"Apadrinhada":"Apadrinhado")+" por "+pad.join(" e ")+".");
   P.push('<span class="fala">'+esc(pn)+', pelos poderes que nos são conferidos, '+(F?"nós a recebemos":"nós o recebemos")+' como '+(F?"Comendadora":"Comendador")+' da Commanderie de Bordeaux do Brasil. Bordeaux, toujours Bordeaux!</span>');
-  return {nome:nome,html:P.map(function(p){return "<p>"+(p.indexOf('<span class="fala">')===0?p:esc(p))+"</p>";}).join(""),falta:falta,temFicha:!!m.ficha};}
+  return {nome:nome,html:P.map(function(p){return "<p>"+(p.indexOf('<span class="fala">')===0?p:esc(p))+"</p>";}).join(""),falta:falta,temFicha:!!m.ficha,temInd:!!(ind&&ind.apresentacao)};}
 async function init(){
   var u=(await sb.auth.getUser()).data.user;if(!u){document.getElementById("doc").innerHTML='<div class="state">Entre na sua conta do Conselho. <a href="index.html?login=1">Entrar</a></div>';return;}
   var q=await sb.from("eventos").select("id,tipo,numero,titulo,data,local,cidade,nucleo").ilike("tipo","cap%").order("data",{ascending:false});
@@ -72,6 +74,7 @@ async function init(){
   var mq=await sb.from("membros").select("id,nome,email,nucleo,grau,eleito,data_intronizacao,ficha,foto_url").not("data_intronizacao","is",null);
   if(mq.error){document.getElementById("doc").innerHTML='<div class="state">Sem acesso: '+esc(mq.error.message)+'</div>';return;}
   MEMB=mq.data||[];
+  try{var iq=await sb.from("indicacoes").select("email,apresentacao,indicado_por_nome,created_at").order("created_at",{ascending:true});(iq.data||[]).forEach(function(r){var k=(""+(r.email||"")).toLowerCase().trim();if(k&&r.apresentacao)IND[k]=r;});}catch(e){}
   var cont={};MEMB.forEach(function(m){cont[m.data_intronizacao]=(cont[m.data_intronizacao]||0)+1;});
   CAPS=CAPS.filter(function(c){return cont[c.data];});
   var sel=document.getElementById("cap");
@@ -83,7 +86,7 @@ async function init(){
 function trocar(){var c=CAPS.find(function(x){return x.id===document.getElementById("cap").value;});if(!c)return;
   var L=MEMB.filter(function(m){return m.data_intronizacao===c.data;}).sort(function(a,b){return nomeDe(a).localeCompare(nomeDe(b),"pt");});
   var h='<div class="capa"><img src="img/brasao.png" alt=""><div class="k">Commanderie de Bordeaux do Brasil</div><h1>Cerimônia de Entronização</h1><div class="s">'+esc(capNome(c))+'<br>'+esc(fData(c.data))+(c.local?(" · "+esc(c.local)):"")+(c.cidade?(" · "+esc(c.cidade)):"")+'</div><div class="s" style="margin-top:10px;">'+L.length+' '+(L.length>1?"novos Comendadores":"novo Comendador")+'</div></div>';
-  L.forEach(function(m,i){var t=texto(m);h+='<div class="pess"><div class="n">'+(i+1)+' de '+L.length+(m.nucleo?(" · Núcleo "+esc(m.nucleo)):"")+'</div><h2>'+esc(t.nome)+'</h2><div class="t" contenteditable="true">'+t.html+'</div>'+(!t.temFicha?'<div class="falta noprint">&#9888; Ficha de entronização ainda não preenchida — o texto ficou curto.</div>':(t.falta.length?'<div class="falta noprint">&#9888; Não preencheu: '+t.falta.join(", ")+'.</div>':''))+'</div>';});
+  L.forEach(function(m,i){var t=texto(m);h+='<div class="pess"><div class="n">'+(i+1)+' de '+L.length+(m.nucleo?(" · Núcleo "+esc(m.nucleo)):"")+'</div><h2>'+esc(t.nome)+'</h2><div class="t" contenteditable="true">'+t.html+'</div>'+(!t.temFicha?'<div class="falta noprint">&#9888; Ficha de entronização ainda não preenchida'+(t.temInd?' — o texto usa a apresentação da indicação.':' — o texto ficou curto.')+'</div>':(t.falta.length?'<div class="falta noprint">&#9888; Não preencheu: '+t.falta.join(", ")+'.</div>':''))+'</div>';});
   h+='<div class="lema">Bordeaux, toujours Bordeaux.</div>';
   document.getElementById("doc").innerHTML=h;}
 function copiarTudo(){var t=Array.prototype.map.call(document.querySelectorAll(".capa,.pess"),function(e){var c=e.cloneNode(true);c.querySelectorAll(".noprint,img").forEach(function(x){x.remove();});document.body.appendChild(c);var r=c.innerText;c.remove();return r.replace(/\n{3,}/g,"\n\n").trim();}).join("\n\n—\n\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert("Texto copiado! Cole no Word, Pages ou e-mail.");}).catch(function(){prompt("Copie o texto:",t);});}

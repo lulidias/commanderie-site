@@ -35,8 +35,9 @@ nav button.esc{background:#b08a3a;border-color:#b08a3a;color:#fff}
 .capa .fr2{border-color:#cfa955;inset:5%}.capa .fr{border-color:#cfa955;inset:6.4%}
 .ctr{position:absolute;left:0;right:0;text-align:center}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px}.orn i{width:56px;height:1px;background:#c4a35a}.orn b{width:6px;height:6px;background:#c4a35a;transform:rotate(45deg)}
-.dep .txt{position:absolute;left:11%;right:11%;top:15%;bottom:27%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-weight:400;line-height:1.55;color:#1f2a4d}
+.dep .txt{position:absolute;left:11%;right:11%;top:14%;bottom:30%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-weight:400;line-height:1.55;color:#1f2a4d}
 .dep .topo{position:absolute;left:0;right:0;top:8.5%}
+.dep .txt span{display:block}
 .dep .quote{display:none}
 .dep .ass{position:absolute;left:11%;right:11%;bottom:9.5%;text-align:right}
 .dep .ass b{display:block;font-family:"Times New Roman",Times,"Liberation Serif",Georgia,serif;font-weight:400;font-size:clamp(22px,4.2vh,36px);line-height:1.1;color:#1f2a4d}
@@ -77,32 +78,32 @@ function orn(){return "<div class=\"orn\"><i></i><b></b><i></i></div>";}
 function paginas(){
   var P=[];
   P.push("<div class=\"page capa\" data-density=\"hard\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
-   +"<div class=\"ctr cz\" style=\"top:11%;font-size:clamp(7px,1.5vh,12px);letter-spacing:.38em\">COMMANDERIE DE BORDEAUX AU BRÉSIL</div>"
+   +"<div class=\"ctr cz\" style=\"top:11%;font-size:calc(var(--k,1)*12px);letter-spacing:.38em\">COMMANDERIE DE BORDEAUX AU BRÉSIL</div>"
    +"<div class=\"ctr\" style=\"top:17%\"><img src=\"img/brasao-ouro.png\" alt=\"\" style=\"width:48%\"></div>"
-   +"<div class=\"ctr cz\" style=\"top:57%;font-weight:600;font-size:clamp(20px,5.4vh,46px);letter-spacing:.14em;color:#d6b468;text-shadow:0 1px 2px rgba(0,0,0,.5)\">Livre d’Or</div>"
+   +"<div class=\"ctr cz\" style=\"top:57%;font-weight:600;font-size:calc(var(--k,1)*46px);letter-spacing:.14em;color:#d6b468;text-shadow:0 1px 2px rgba(0,0,0,.5)\">Livre d’Or</div>"
    +"<div class=\"ctr\" style=\"top:66%\">"+orn()+"</div>"
-   +"<div class=\"ctr\" style=\"top:69%;font-style:italic;font-size:clamp(13px,2.8vh,24px);color:#d6b468\">Livro de Ouro</div>"
-   +"<div class=\"ctr cz\" style=\"bottom:11%;font-size:clamp(6px,1.1vh,10px);letter-spacing:.45em\">BORDEAUX · TOUJOURS · BORDEAUX</div></div>");
+   +"<div class=\"ctr\" style=\"top:69%;font-style:italic;font-size:calc(var(--k,1)*24px);color:#d6b468\">Livro de Ouro</div>"
+   +"<div class=\"ctr cz\" style=\"bottom:11%;font-size:calc(var(--k,1)*10px);letter-spacing:.45em\">BORDEAUX · TOUJOURS · BORDEAUX</div></div>");
   P.push("<div class=\"page\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
-   +"<div class=\"ctr cz\" style=\"top:14%;font-size:clamp(7px,1.3vh,11px);letter-spacing:.38em;color:#9c7c38\">COMMANDERIE DE BORDEAUX AU BRÉSIL</div>"
+   +"<div class=\"ctr cz\" style=\"top:14%;font-size:calc(var(--k,1)*11px);letter-spacing:.38em;color:#9c7c38\">COMMANDERIE DE BORDEAUX AU BRÉSIL</div>"
    +"<div class=\"ctr\" style=\"top:20%\"><img src=\"img/brasao.png\" alt=\"\" style=\"width:34%\"></div>"
-   +"<div class=\"ctr cz\" style=\"top:49%;font-weight:600;font-size:clamp(16px,4vh,34px);letter-spacing:.14em;color:#1e2a56\">Livre d’Or</div>"
+   +"<div class=\"ctr cz\" style=\"top:49%;font-weight:600;font-size:calc(var(--k,1)*34px);letter-spacing:.14em;color:#1e2a56\">Livre d’Or</div>"
    +"<div class=\"ctr\" style=\"top:57%\">"+orn()+"</div>"
-   +"<div class=\"ctr\" style=\"top:60%;font-style:italic;font-size:clamp(12px,2.3vh,20px);color:#5b5446\">Livro de Ouro</div>"
-   +"<div class=\"ctr cz\" style=\"top:74%;font-size:clamp(6px,1.05vh,9px);letter-spacing:.28em;color:#9c7c38\">RECONNUE PAR LE GRAND CONSEIL DU VIN DE BORDEAUX</div></div>");
+   +"<div class=\"ctr\" style=\"top:60%;font-style:italic;font-size:calc(var(--k,1)*20px);color:#5b5446\">Livro de Ouro</div>"
+   +"<div class=\"ctr cz\" style=\"top:74%;font-size:calc(var(--k,1)*9px);letter-spacing:.28em;color:#9c7c38\">RECONNUE PAR LE GRAND CONSEIL DU VIN DE BORDEAUX</div></div>");
   P.push("<div class=\"page\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
    +"<div class=\"ctr\" style=\"top:9%\"><img src=\"img/brasao.png\" alt=\"\" style=\"width:15%\"></div>"
-   +"<div class=\"ctr cz\" style=\"top:22%;font-size:clamp(7px,1.2vh,10px);letter-spacing:.38em;color:#9c7c38\">AO LEITOR DESTE LIVRO</div>"
-   +"<div class=\"ctr\" style=\"top:26%;padding:0 14%;font-size:clamp(15px,3.1vh,27px);color:#1e2a56;line-height:1.15\">Um livro para guardar os nossos momentos</div>"
+   +"<div class=\"ctr cz\" style=\"top:22%;font-size:calc(var(--k,1)*10px);letter-spacing:.38em;color:#9c7c38\">AO LEITOR DESTE LIVRO</div>"
+   +"<div class=\"ctr\" style=\"top:26%;padding:0 14%;font-size:calc(var(--k,1)*27px);color:#1e2a56;line-height:1.15\">Um livro para guardar os nossos momentos</div>"
    +"<div class=\"ctr\" style=\"top:37%\">"+orn()+"</div>"
-   +"<div class=\"ctr\" style=\"top:42%;padding:0 13%;font-size:clamp(11px,2vh,17px);line-height:1.55;color:#3d372c\">Este livro guarda as palavras dos Comendadores da Commanderie de Bordeaux au Brésil — a lembrança de uma grande mesa, de uma garrafa inesquecível e da amizade que nos une em torno de Bordeaux.<br><br><i>Escreva com o coração.</i></div>"
-   +"<div class=\"ctr\" style=\"bottom:9%;font-style:italic;font-size:clamp(12px,2.2vh,19px);color:#9c7c38\">Bordeaux, toujours Bordeaux.</div></div>");
+   +"<div class=\"ctr\" style=\"top:42%;padding:0 13%;font-size:calc(var(--k,1)*17px);line-height:1.55;color:#3d372c\">Este livro guarda as palavras dos Comendadores da Commanderie de Bordeaux au Brésil — a lembrança de uma grande mesa, de uma garrafa inesquecível e da amizade que nos une em torno de Bordeaux.<br><br><i>Escreva com o coração.</i></div>"
+   +"<div class=\"ctr\" style=\"bottom:9%;font-style:italic;font-size:calc(var(--k,1)*19px);color:#9c7c38\">Bordeaux, toujours Bordeaux.</div></div>");
   DEPS.forEach(function(d,i){
     var tx=(d.texto||"").trim().replace(/^["“”«»\u201e']+|["“”«»']+$/g,"").trim();var n=tx.length,fs=n<180?34:n<380?29:n<700?25:n<1000?22:19;
     var meta=[d.nucleo,d.evento,dataBR(d.created_at)].filter(Boolean).map(esc).join(" · ");
     var mod="";
     P.push("<div class=\"page dep\"><div class=\"fr\"></div><img class=\"wm\" src=\"img/brasao.png\" alt=\"\">"+(d.oculto?"<div class=\"oc\">OCULTA</div>":"")
-     +"<div class=\"topo\">"+orn()+"</div><div class=\"txt\" style=\"font-size:clamp(15px,"+(fs/8.2).toFixed(2)+"vh,"+fs+"px)\">"+esc(tx).replace(/\n/g,"<br>")+"</div>"
+     +"<div class=\"topo\">"+orn()+"</div><div class=\"txt\" data-fs=\""+fs+"\"><span>"+esc(tx).replace(/\n/g,"<br>")+"</span></div>"
      +"<div class=\"ass\"><b>— "+esc(d.nome||"Comendador")+"</b>"+(d.titulo?"<i>"+esc(d.titulo)+"</i>":"")+"<span>"+meta+"</span></div>"+mod+"<div class=\"pn\">"+(i+1)+"</div></div>");
   });
   ESC_IDX=P.length;
@@ -116,7 +117,7 @@ function paginas(){
   if(P.length%2===1)P.push("<div class=\"page\"><div class=\"fr\"></div><img class=\"wm\" src=\"img/brasao.png\" alt=\"\"></div>");
   P.push("<div class=\"page capa\" data-density=\"hard\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
    +"<div class=\"ctr\" style=\"top:36%\"><img src=\"img/brasao-ouro.png\" alt=\"\" style=\"width:24%\"></div>"
-   +"<div class=\"ctr\" style=\"top:56%;font-style:italic;font-size:clamp(12px,2.4vh,20px);color:#d6b468\">Bordeaux, toujours Bordeaux.</div></div>");
+   +"<div class=\"ctr\" style=\"top:56%;font-style:italic;font-size:calc(var(--k,1)*20px);color:#d6b468\">Bordeaux, toujours Bordeaux.</div></div>");
   return P;
 }
 function rotulo(i,n){if(i===0)return "Capa";if(i>=n-1)return "Contracapa";if(i===ESC_IDX)return "A sua página";var d=i-2;return (d>=1&&d<=DEPS.length)?("Página "+d+" de "+DEPS.length):"Abertura";}
@@ -130,7 +131,7 @@ function montar(abrirEm){
   PF.loadFromHTML(bk.querySelectorAll(".page"));
   var n=PF.getPageCount();
   function upd(){document.getElementById("pg").textContent=rotulo(PF.getCurrentPageIndex(),n);}
-  PF.on("flip",function(){upd();acoesVis();});PF.on("changeOrientation",acoesVis);upd();acoesVis();
+  PW=w;PF.on("flip",function(){upd();acoesVis();ajustar();});PF.on("changeState",ajustar);PF.on("changeOrientation",function(){acoesVis();ajustar();});upd();acoesVis();ajustar();setTimeout(ajustar,400);
   if(abrirEm!=null)setTimeout(function(){PF.turnToPage(Math.min(abrirEm,n-1));upd();},50);
   // o formulário não vira a página ao clicar/arrastar
   bk.querySelectorAll(".esc textarea,.esc input,.esc button,.dep .mod a").forEach(function(el){["mousedown","touchstart","pointerdown"].forEach(function(ev){el.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});});
@@ -139,6 +140,13 @@ function montar(abrirEm){
   bk.querySelectorAll(".dep .mod a").forEach(function(a){a.addEventListener("click",function(e){e.stopPropagation();acao(a.getAttribute("data-act"),a.getAttribute("data-id"));});});
   document.getElementById("nav").style.display="flex";
 }
+var PW=480;
+/* tamanho do texto proporcional à página, e encolhe até caber */
+function ajustar(){var k=PW/480;var bk=document.getElementById("book");if(bk)bk.style.setProperty("--k",(PW/570).toFixed(3));document.querySelectorAll(".dep").forEach(function(pg){
+  var t=pg.querySelector(".txt"),sp=t&&t.firstChild,a=pg.querySelector(".ass");if(!t||!sp)return;
+  a.querySelector("b").style.fontSize=Math.round(30*k)+"px";var i=a.querySelector("i");if(i)i.style.fontSize=Math.max(8,9.5*k).toFixed(1)+"px";a.querySelector("span").style.fontSize=Math.max(9.5,12*k).toFixed(1)+"px";
+  var f=Math.round(+t.getAttribute("data-fs")*k*0.92);t.style.fontSize=f+"px";
+  if(!t.clientHeight)return;var g=0;while(sp.offsetHeight>t.clientHeight-6&&f>10&&g<60){f-=1;t.style.fontSize=f+"px";g++;}});}
 function acoesVis(){var el=document.getElementById("acoes");if(!PF||!el)return;var i=PF.getCurrentPageIndex(),idx=[i];
   if(PF.getOrientation&&PF.getOrientation()==="landscape"&&i>0)idx=(i%2===1)?[i,i+1]:[i-1,i];
   var h=[];idx.forEach(function(k){var d=DEPS[k-3];if(!d)return;var meu=EU&&d.user_id===EU.id;if(!meu&&!CONS)return;

@@ -107,13 +107,18 @@ function paginas(){
      +"<div class=\"ass\"><b>— "+esc(d.nome||"Comendador")+"</b>"+(d.titulo?"<i>"+esc(d.titulo)+"</i>":"")+"<span>"+meta+"</span></div>"+mod+"<div class=\"pn\">"+(i+1)+"</div></div>");
   });
   ESC_IDX=P.length;
+  if(!EU){P.push("<div class=\"page esc\"><div class=\"fr\"></div><div class=\"pin\" style=\"justify-content:center;text-align:center\"><h3>A SUA PÁGINA</h3><h2>Escreva no Livro de Ouro</h2>"
+   +"<p style=\"font-size:18px;line-height:1.5;color:#3d372c;margin:22px 0\">Para deixar o seu depoimento, entre com o seu login de Comendador.</p>"
+   +"<div><a href=\"index.html?painel=1\" style=\"display:inline-block;background:#1e2a56;color:#fff;text-decoration:none;border-radius:22px;padding:10px 24px;font-size:17px\">Entrar no Painel do Comendador</a></div>"
+   +"<p style=\"font-size:15px;color:#8a7d60;margin-top:18px;font-style:italic\">Depois, toque em “Livro de Depoimentos”, o primeiro quadro do painel.</p></div></div>");}
+  else{
   P.push("<div class=\"page esc\"><div class=\"fr\"></div><div class=\"pin\">"
    +"<h3>A SUA PÁGINA</h3><h2>Escreva no Livro de Ouro</h2>"
    +"<textarea id=\"eTxt\" maxlength=\"1500\" placeholder=\"Uma lembrança, um vinho, uma mesa, um agradecimento…\"></textarea>"
    +"<div class=\"sig\"><input id=\"eEv\" maxlength=\"120\" placeholder=\"Evento ou ocasião (opcional) — ex.: Capítulo X\" style=\"flex:2\"><input id=\"eData\" type=\"date\" title=\"Data do momento (opcional)\" style=\"flex:1;text-align:right\"></div>"
    +"<div class=\"lbl\">Assinatura · como quer que apareça</div><div class=\"sig\"><input id=\"eNome\" maxlength=\"80\" value=\""+esc(MEU_NOME)+"\" placeholder=\"Seu nome\"><input id=\"eTit\" maxlength=\"60\" placeholder=\"Título (opcional) — ex.: Grão-Mestre\"></div>"
    +"<div class=\"row\"><span class=\"cnt\" id=\"eCnt\">0 / 1500</span><button id=\"eSalvar\">Guardar no livro</button></div>"
-   +"<div class=\"msg\" id=\"eMsg\"></div></div></div>");
+   +"<div class=\"msg\" id=\"eMsg\"></div></div></div>");}
   if(P.length%2===1)P.push("<div class=\"page\"><div class=\"fr\"></div><img class=\"wm\" src=\"img/brasao.png\" alt=\"\"></div>");
   P.push("<div class=\"page capa\" data-density=\"hard\"><div class=\"fr2\"></div><div class=\"fr\"></div>"
    +"<div class=\"ctr\" style=\"top:36%\"><img src=\"img/brasao-ouro.png\" alt=\"\" style=\"width:24%\"></div>"
@@ -186,8 +191,8 @@ document.getElementById("first").onclick=function(){PF&&PF.turnToPage(0);PF&&doc
 document.getElementById("prev").onclick=function(){PF&&PF.flipPrev();};
 document.getElementById("next").onclick=function(){PF&&PF.flipNext();};
 document.getElementById("last").onclick=function(){PF&&PF.flip(PF.getPageCount()-1);};
-var LINK="https://commanderiedebordeaux.com.br/livro-de-ouro.html?escrever=1";
-document.getElementById("waBtn").onclick=function(){var t="Caro Comendador,\n\nO Livro de Ouro da Commanderie de Bordeaux au Brésil está aberto, e há uma página reservada para você. Deixe o seu depoimento — uma lembrança, um vinho, uma mesa:\n\n"+LINK+"\n\n(Entre com o seu login de Comendador.)\n\nBordeaux, toujours Bordeaux.";
+var LINK="https://commanderiedebordeaux.com.br/livro-de-ouro.html";
+document.getElementById("waBtn").onclick=function(){var t="Caro Comendador,\n\nO Livro de Ouro da Commanderie de Bordeaux au Brésil está aberto, e há uma página reservada para você. Deixe o seu depoimento — uma lembrança, um vinho, uma mesa:\n\n"+LINK+"\n\n(Para escrever a sua página, entre com o seu login de Comendador.)\n\nBordeaux, toujours Bordeaux.";
   if(navigator.share&&/iPhone|iPad|Android/i.test(navigator.userAgent)){navigator.share({text:t}).catch(function(){});return;}
   window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");};
 document.getElementById("escBtn").onclick=function(){if(PF){PF.flip(ESC_IDX);setTimeout(function(){var t=document.getElementById("eTxt");if(t)t.focus();},950);}};
@@ -195,7 +200,7 @@ document.addEventListener("keydown",function(e){if(!PF)return;var t=e.target&&e.
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(PF){var i=PF.getCurrentPageIndex();try{PF.destroy();}catch(e){}montar(i);}},400);});
 (async function(){
   var u=(await sb.auth.getUser()).data.user;
-  if(!u){st("O Livro de Ouro é escrito pelos Comendadores.<br><br><a href=\"index.html?painel=1\" style=\"display:inline-block;background:#b08a3a;color:#fff;text-decoration:none;border-radius:22px;padding:10px 22px;font-size:18px\">Entrar no Painel do Comendador</a><br><br><span style=\"font-size:16px;color:#9aa3bd\">Depois de entrar, toque em <b style=\"color:#d6b468\">Livro de Depoimentos</b>, o primeiro quadro do painel.</span>");return;}
+  if(!u){carregar();return;}
   EU=u;try{var c=await sb.rpc("is_conselho");CONS=!c.error&&!!c.data;}catch(e){}
   try{var m=await sb.from("membros").select("nome").eq("user_id",u.id).maybeSingle();MEU_NOME=(m.data&&m.data.nome)||"";}catch(e){}
   carregar();

@@ -145,7 +145,7 @@ var PW=480;
 function ajustar(){var k=PW/480;var bk=document.getElementById("book");if(bk)bk.style.setProperty("--k",(PW/570).toFixed(3));document.querySelectorAll(".dep").forEach(function(pg){
   var t=pg.querySelector(".txt"),sp=t&&t.firstChild,a=pg.querySelector(".ass");if(!t||!sp)return;
   a.querySelector("b").style.fontSize=Math.round(27*k)+"px";var i=a.querySelector("i");if(i)i.style.fontSize=Math.max(8,9.5*k).toFixed(1)+"px";a.querySelector("span").style.fontSize=Math.max(9,10.8*k).toFixed(1)+"px";
-  var f=Math.round(+t.getAttribute("data-fs")*k*0.84);t.style.fontSize=f+"px";
+  var f=Math.round(PW*0.05);t.style.fontSize=f+"px";
   if(!t.clientHeight)return;var g=0;while(sp.offsetHeight>t.clientHeight-6&&f>10&&g<60){f-=1;t.style.fontSize=f+"px";g++;}});}
 function acoesVis(){var el=document.getElementById("acoes");if(!PF||!el)return;var i=PF.getCurrentPageIndex(),idx=[i];
   if(PF.getOrientation&&PF.getOrientation()==="landscape"&&i>0)idx=(i%2===1)?[i,i+1]:[i-1,i];

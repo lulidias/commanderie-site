@@ -59,8 +59,9 @@ nav button.esc{background:#b08a3a;border-color:#b08a3a;color:#fff}
 .esc .cnt{font-family:Arial,sans-serif;font-size:10px;color:#a0957c}
 .esc button{font:600 16px "Cormorant Garamond",Georgia,serif;background:#1e2a56;color:#fff;border:none;border-radius:22px;padding:9px 22px;cursor:pointer}
 .esc .msg{font-family:Arial,sans-serif;font-size:11.5px;margin-top:8px;min-height:15px;text-align:center}
+body.embed{min-height:0;background:transparent}body.embed header{display:none}body.embed #stage{padding:4px 6px 0}body.embed nav{padding:8px 8px 10px;gap:8px}body.embed #first,body.embed #last,body.embed #waBtn{display:none}body.embed nav button{height:36px;font-size:14px;padding:0 12px}body.embed #pg{min-width:70px;font-size:14px}
 </style></head><body>
-<header><img src="img/brasao.png" alt="Brasão"><div class="t"><b>LIVRE D’OR</b><span>Livro de Depoimentos · Commanderie de Bordeaux au Brésil</span></div><a class="back" href="index.html?painel=1">&#8592; Painel do Comendador</a></header>
+<script>var EMBED=/[?&]embed=1/.test(location.search);if(EMBED)document.body.classList.add("embed");</script><header><img src="img/brasao.png" alt="Brasão"><div class="t"><b>LIVRE D’OR</b><span>Livro de Depoimentos · Commanderie de Bordeaux au Brésil</span></div><a class="back" href="index.html?painel=1">&#8592; Painel do Comendador</a></header>
 <div id="stage"><div class="state">Abrindo o Livro de Ouro…</div></div>
 <nav id="nav" style="display:none"><button id="first" aria-label="Capa">&#10218;</button><button id="prev" aria-label="Página anterior">&#8249;</button><span id="pg">Capa</span><button id="next" aria-label="Próxima página">&#8250;</button><button id="last" aria-label="Última página">&#10219;</button><button class="esc" id="escBtn">&#9997; Escrever a minha página</button><button id="waBtn" style="background:#8f1d24;border-color:#8f1d24;color:#fff">Convidar pelo WhatsApp</button></nav>
 <div id="acoes" style="display:none;text-align:center;padding:0 16px 14px;font-family:Arial,sans-serif;font-size:12px;color:#9aa3bd"></div>
@@ -109,7 +110,7 @@ function paginas(){
   ESC_IDX=P.length;
   if(!EU){P.push("<div class=\"page esc\"><div class=\"fr\"></div><div class=\"pin\" style=\"justify-content:center;text-align:center\"><h3>A SUA PÁGINA</h3><h2>Escreva no Livro de Ouro</h2>"
    +"<p style=\"font-size:18px;line-height:1.5;color:#3d372c;margin:22px 0\">Para deixar o seu depoimento, entre com o seu login de Comendador.</p>"
-   +"<div><a href=\"index.html?painel=1\" style=\"display:inline-block;background:#1e2a56;color:#fff;text-decoration:none;border-radius:22px;padding:10px 24px;font-size:17px\">Entrar no Painel do Comendador</a></div>"
+   +"<div><a href=\"index.html?painel=1\" target=\"_top\" style=\"display:inline-block;background:#1e2a56;color:#fff;text-decoration:none;border-radius:22px;padding:10px 24px;font-size:17px\">Entrar no Painel do Comendador</a></div>"
    +"<p style=\"font-size:15px;color:#8a7d60;margin-top:18px;font-style:italic\">Depois, toque em “Livro de Depoimentos”, o primeiro quadro do painel.</p></div></div>");}
   else{
   P.push("<div class=\"page esc\"><div class=\"fr\"></div><div class=\"pin\">"
@@ -126,24 +127,28 @@ function paginas(){
   return P;
 }
 function rotulo(i,n){if(i===0)return "Capa";if(i>=n-1)return "Contracapa";if(i===ESC_IDX)return "A sua página";var d=i-2;return (d>=1&&d<=DEPS.length)?("Página "+d+" de "+DEPS.length):"Abertura";}
+function altura(){if(!EMBED)return;setTimeout(function(){try{var el=document.getElementById("acoes"),nv=document.getElementById("nav"),b=Math.max(el&&el.offsetParent?el.getBoundingClientRect().bottom:0,nv?nv.getBoundingClientRect().bottom:0);parent.postMessage({livroOuroH:Math.ceil(b+window.scrollY+10)},"*");}catch(e){}},60);}
+addEventListener("load",altura);addEventListener("resize",altura);
 function montar(abrirEm){
   var stage=document.getElementById("stage");stage.innerHTML="<div id=\"book\"></div>";
   var bk=document.getElementById("book");bk.innerHTML=paginas().join("");
   var vw=Math.min(window.innerWidth,1400),vh=window.innerHeight-170;
   var h=Math.max(380,Math.min(760,vh)),w=Math.round(h*0.75);
   if(window.innerWidth<700){w=Math.min(window.innerWidth-24,520);h=Math.round(w/0.75);}
+  if(EMBED){w=Math.max(240,Math.min(window.innerWidth-20,420));h=Math.round(w/0.75);}
+  if(EMBED){stage.style.maxWidth=(w+12)+"px";stage.style.margin="0 auto";stage.style.width="100%";}
   PF=new St.PageFlip(bk,{width:w,height:h,size:"fixed",showCover:true,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:850,clickEventForward:true});
   PF.loadFromHTML(bk.querySelectorAll(".page"));
   var n=PF.getPageCount();
   function upd(){document.getElementById("pg").textContent=rotulo(PF.getCurrentPageIndex(),n);}
-  PW=w;PF.on("flip",function(){upd();acoesVis();ajustar();});PF.on("changeState",ajustar);PF.on("changeOrientation",function(){acoesVis();ajustar();});upd();acoesVis();ajustar();setTimeout(ajustar,400);
+  PW=w;PF.on("flip",function(){upd();acoesVis();ajustar();altura();});PF.on("changeState",ajustar);PF.on("changeOrientation",function(){acoesVis();ajustar();});upd();acoesVis();ajustar();setTimeout(ajustar,400);
   if(abrirEm!=null)setTimeout(function(){PF.turnToPage(Math.min(abrirEm,n-1));upd();},50);
   // o formulário não vira a página ao clicar/arrastar
   bk.querySelectorAll(".esc textarea,.esc input,.esc button,.dep .mod a").forEach(function(el){["mousedown","touchstart","pointerdown"].forEach(function(ev){el.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});});
   var ta=document.getElementById("eTxt");if(ta)ta.addEventListener("input",function(){document.getElementById("eCnt").textContent=ta.value.length+" / 1500";});
   var bs=document.getElementById("eSalvar");if(bs)bs.addEventListener("click",salvar);
   bk.querySelectorAll(".dep .mod a").forEach(function(a){a.addEventListener("click",function(e){e.stopPropagation();acao(a.getAttribute("data-act"),a.getAttribute("data-id"));});});
-  document.getElementById("nav").style.display="flex";
+  document.getElementById("nav").style.display="flex";altura();
 }
 var PW=480;
 /* tamanho do texto proporcional à página, e encolhe até caber */
@@ -195,7 +200,7 @@ var LINK="https://commanderiedebordeaux.com.br/livro-de-ouro.html";
 document.getElementById("waBtn").onclick=function(){var t="Caro Comendador,\n\nO Livro de Ouro da Commanderie de Bordeaux au Brésil está aberto, e há uma página reservada para você. Deixe o seu depoimento — uma lembrança, um vinho, uma mesa:\n\n"+LINK+"\n\n(Para escrever a sua página, entre com o seu login de Comendador.)\n\nBordeaux, toujours Bordeaux.";
   if(navigator.share&&/iPhone|iPad|Android/i.test(navigator.userAgent)){navigator.share({text:t}).catch(function(){});return;}
   window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");};
-document.getElementById("escBtn").onclick=function(){if(PF){PF.flip(ESC_IDX);setTimeout(function(){var t=document.getElementById("eTxt");if(t)t.focus();},950);}};
+document.getElementById("escBtn").onclick=function(){if(PF){PF.flip(ESC_IDX);setTimeout(function(){if(PF.getCurrentPageIndex()!==ESC_IDX&&PF.getCurrentPageIndex()+1!==ESC_IDX){PF.turnToPage(ESC_IDX);document.getElementById("pg").textContent=rotulo(PF.getCurrentPageIndex(),PF.getPageCount());acoesVis();ajustar();altura();}var t=document.getElementById("eTxt");if(t)t.focus({preventScroll:true});},1000);}};
 document.addEventListener("keydown",function(e){if(!PF)return;var t=e.target&&e.target.tagName;if(t==="TEXTAREA"||t==="INPUT")return;if(e.key==="ArrowRight")PF.flipNext();if(e.key==="ArrowLeft")PF.flipPrev();});
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(PF){var i=PF.getCurrentPageIndex();try{PF.destroy();}catch(e){}montar(i);}},400);});
 (async function(){

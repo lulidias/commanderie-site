@@ -135,7 +135,7 @@ function montar(abrirEm){
   var vw=Math.min(window.innerWidth,1400),vh=window.innerHeight-170;
   var h=Math.max(380,Math.min(760,vh)),w=Math.round(h*0.75);
   if(window.innerWidth<700){w=Math.min(window.innerWidth-24,520);h=Math.round(w/0.75);}
-  if(EMBED){w=Math.max(240,Math.min(window.innerWidth-20,420));h=Math.round(w/0.75);}
+  if(EMBED){w=Math.max(240,Math.min(window.innerWidth-20,420));h=Math.round(w/0.75);var nvh=(window.innerWidth<480?110:64);if(h>window.innerHeight-nvh){h=Math.max(300,window.innerHeight-nvh);w=Math.round(h*0.75);}}
   if(EMBED){stage.style.maxWidth=(w+12)+"px";stage.style.margin="0 auto";stage.style.width="100%";}
   PF=new St.PageFlip(bk,{width:w,height:h,size:"fixed",showCover:true,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:850,clickEventForward:true});
   PF.loadFromHTML(bk.querySelectorAll(".page"));

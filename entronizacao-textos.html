@@ -31,7 +31,44 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 .falta{font-size:12px;color:#b0402f;margin-top:8px;}
 .lema{text-align:center;font-family:Georgia,serif;font-style:italic;color:var(--gold);margin:22px 0;}
 .state{text-align:center;padding:60px 20px;color:#6a634f;}
-@media print{.bar,.dica,.noprint{display:none!important;}body{background:#fff;}.doc{margin:0 auto;}.pess,.capa{border-color:#ccc;}.pess .t:focus{background:none;box-shadow:none;}}
+.so-print{display:none;}
+@page{size:A4;margin:0;}
+@media print{
+html,body{background:#f7f1e1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.bar,.dica,.noprint,.lema,.rr-bar,.falta{display:none!important;}
+.doc{max-width:none;margin:0;padding:0;}
+.so-print{display:block;}
+.capa,.pess{position:relative;width:210mm;min-height:296mm;margin:0;border:0!important;border-radius:0;background:#f7f1e1;box-shadow:none;break-after:page;page-break-after:always;overflow:hidden;}
+.pess:last-of-type{break-after:auto;page-break-after:auto;}
+.moldura{position:absolute;inset:9mm;border:1.3pt solid #b08a3a;pointer-events:none;}
+.moldura::after{content:"";position:absolute;inset:2.3mm;border:.5pt solid #c9a85c;}
+.canto{position:absolute;width:5mm;height:5mm;background:#b08a3a;transform:rotate(45deg);}
+.canto.a{top:7.6mm;left:7.6mm}.canto.b{top:7.6mm;right:7.6mm}.canto.c{bottom:7.6mm;left:7.6mm}.canto.d{bottom:7.6mm;right:7.6mm}
+.capa{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30mm 26mm;}
+.capa img.br{width:46mm;}
+.capa .k{font-size:9pt;letter-spacing:5pt;margin-top:8mm;color:#9c7c38;}
+.capa h1{font-size:30pt;margin:6mm 0 3mm;letter-spacing:.5pt;}
+.capa .orn{margin:4mm auto 5mm;}
+.capa .s{font-family:Georgia,serif;font-size:13pt;color:#3d372c;line-height:1.6;}
+.capa .qt{font-family:Georgia,serif;font-style:italic;color:#8f1d24;font-size:12pt;margin-top:6mm;}
+.capa .nomes{font-family:Georgia,serif;color:#1e2a56;font-size:12.5pt;line-height:1.9;margin-top:5mm;}
+.capa .lemac{position:absolute;left:0;right:0;bottom:22mm;font-family:Georgia,serif;font-style:italic;color:#9c7c38;font-size:12pt;}
+.pess{padding:24mm 25mm 26mm;}
+.pess .cab{text-align:center;margin-bottom:5mm;}
+.pess .cab img{width:15mm;}
+.pess .cab div{font-size:7.5pt;letter-spacing:3.5pt;text-transform:uppercase;color:#9c7c38;margin-top:2mm;}
+.pess .n{text-align:center;font-size:8pt;letter-spacing:2.5pt;color:#8f1d24;}
+.pess h2{text-align:center;font-size:24pt;margin:2mm 0 0;}
+.pess .foto{display:block;width:30mm;height:30mm;border-radius:50%;object-fit:cover;margin:0 auto 4mm;border:1.2pt solid #b08a3a;}
+.pess .orn{margin:3.5mm auto 6mm;}
+.pess .t{font-size:12pt;line-height:1.7;text-align:justify;margin:0;padding:0;color:#2a2620;}
+.pess .t p{margin:0 0 3.2mm;}
+.pess .t p:last-child{margin-top:7mm;padding-top:5mm;border-top:.6pt solid #c9a85c;text-align:center;}
+.pess .fala{font-size:12.5pt;line-height:1.6;color:#1e2a56;}
+.pess .rod{position:absolute;left:0;right:0;bottom:15mm;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:8.5pt;color:#9c7c38;}
+}
+.orn{display:flex;align-items:center;justify-content:center;gap:3mm;}.orn i{display:block;width:16mm;height:.6pt;background:#b08a3a;}.orn b{display:block;width:1.8mm;height:1.8mm;background:#b08a3a;transform:rotate(45deg);}
+
 </style></head><body>
 <div class="bar"><a href="painel-conselho.html?sec=indicacoes"><img src="img/brasao.png" alt=""></a><b>Textos da Entronização</b>
 <select id="cap" onchange="trocar()"></select>
@@ -83,13 +120,15 @@ async function init(){
   var pre=new URLSearchParams(location.search).get("ev");var hoje=new Date().toISOString().slice(0,10);
   var alvo=CAPS.find(function(c){return c.id===pre;})||CAPS.slice().reverse().find(function(c){return c.data>=hoje;})||CAPS[0];
   sel.value=alvo.id;trocar();}
+var FR='<div class="so-print moldura"></div><i class="so-print canto a"></i><i class="so-print canto b"></i><i class="so-print canto c"></i><i class="so-print canto d"></i>';
 function trocar(){var c=CAPS.find(function(x){return x.id===document.getElementById("cap").value;});if(!c)return;
   var L=MEMB.filter(function(m){return m.data_intronizacao===c.data;}).sort(function(a,b){return nomeDe(a).localeCompare(nomeDe(b),"pt");});
-  var h='<div class="capa"><img src="img/brasao.png" alt=""><div class="k">Commanderie de Bordeaux do Brasil</div><h1>Cerimônia de Entronização</h1><div class="s">'+esc(capNome(c))+'<br>'+esc(fData(c.data))+(c.local?(" · "+esc(c.local)):"")+(c.cidade?(" · "+esc(c.cidade)):"")+'</div><div class="s" style="margin-top:10px;">'+L.length+' '+(L.length>1?"novos Comendadores":"novo Comendador")+'</div></div>';
-  L.forEach(function(m,i){var t=texto(m);h+='<div class="pess"><div class="n">'+(i+1)+' de '+L.length+(m.nucleo?(" · Núcleo "+esc(m.nucleo)):"")+'</div><h2>'+esc(t.nome)+'</h2><div class="t" contenteditable="true">'+t.html+'</div>'+(!t.temFicha?'<div class="falta noprint">&#9888; Ficha de entronização ainda não preenchida'+(t.temInd?' — o texto usa a apresentação da indicação.':' — o texto ficou curto.')+'</div>':(t.falta.length?'<div class="falta noprint">&#9888; Não preencheu: '+t.falta.join(", ")+'.</div>':''))+'</div>';});
+  var NOMES=L.map(function(m){return esc(nomeDe(m));});var ROD=esc(capNome(c))+" · "+esc(fData(c.data));
+  var h='<div class="capa">'+FR+'<img class="br" src="img/brasao.png" alt=""><div class="k">Commanderie de Bordeaux au Brésil</div><h1>Cerimônia de Entronização</h1><div class="so-print orn"><i></i><b></b><i></i></div><div class="s">'+esc(capNome(c))+'<br>'+esc(fData(c.data))+(c.local?(" · "+esc(c.local)):"")+(c.cidade?(" · "+esc(c.cidade)):"")+'</div><div class="s qt" style="margin-top:10px;">'+L.length+' '+(L.length>1?"novos Comendadores":"novo Comendador")+'</div><div class="so-print nomes">'+NOMES.join("<br>")+'</div><div class="so-print lemac">Bordeaux, toujours Bordeaux</div></div>';
+  L.forEach(function(m,i){var t=texto(m);h+='<div class="pess">'+FR+'<div class="so-print cab"><img src="img/brasao.png" alt=""><div>Commanderie de Bordeaux au Brésil</div></div>'+(m.foto_url?'<img class="so-print foto" src="'+esc(m.foto_url)+'" alt="">':'')+'<div class="n">'+(i+1)+' de '+L.length+(m.nucleo?(" · Núcleo "+esc(m.nucleo)):"")+'</div><h2>'+esc(t.nome)+'</h2><div class="so-print orn"><i></i><b></b><i></i></div><div class="t" contenteditable="true">'+t.html+'</div>'+(!t.temFicha?'<div class="falta noprint">&#9888; Ficha de entronização ainda não preenchida'+(t.temInd?' — o texto usa a apresentação da indicação.':' — o texto ficou curto.')+'</div>':(t.falta.length?'<div class="falta noprint">&#9888; Não preencheu: '+t.falta.join(", ")+'.</div>':''))+'<div class="so-print rod">Cerimônia de Entronização · '+ROD+'</div></div>';});
   h+='<div class="lema">Bordeaux, toujours Bordeaux.</div>';
   document.getElementById("doc").innerHTML=h;}
-function copiarTudo(){var t=Array.prototype.map.call(document.querySelectorAll(".capa,.pess"),function(e){var c=e.cloneNode(true);c.querySelectorAll(".noprint,img").forEach(function(x){x.remove();});document.body.appendChild(c);var r=c.innerText;c.remove();return r.replace(/\n{3,}/g,"\n\n").trim();}).join("\n\n—\n\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert("Texto copiado! Cole no Word, Pages ou e-mail.");}).catch(function(){prompt("Copie o texto:",t);});}
+function copiarTudo(){var t=Array.prototype.map.call(document.querySelectorAll(".capa,.pess"),function(e){var c=e.cloneNode(true);c.querySelectorAll(".noprint,img,.so-print").forEach(function(x){x.remove();});document.body.appendChild(c);var r=c.innerText;c.remove();return r.replace(/\n{3,}/g,"\n\n").trim();}).join("\n\n—\n\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert("Texto copiado! Cole no Word, Pages ou e-mail.");}).catch(function(){prompt("Copie o texto:",t);});}
 document.addEventListener("DOMContentLoaded",init);
 </script><script src="/js/redes-rodape.js?v=4" defer></script>
 </body></html>

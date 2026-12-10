@@ -41,8 +41,8 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
 .vid{background:#0f1530;border-radius:12px;overflow:hidden;}
 .vid video{width:100%;display:block;aspect-ratio:16/9;background:#000;}
-.vid .t{display:flex;gap:8px;align-items:center;padding:9px 12px;color:#efe6cf;font-family:Georgia,serif;font-size:14.5px;}
-.vid .t .x{margin-left:auto;display:flex;gap:10px;font-family:Arial,sans-serif;font-size:11.5px;}
+.vid .t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 12px;color:#efe6cf;font-family:Georgia,serif;font-size:14.5px;}
+.vid .t .x{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 10px;font-family:Arial,sans-serif;font-size:11.5px;}
 .vid .t a{color:#c9a85f;cursor:pointer;text-decoration:none;}
 .doc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;background:#fff;}
 .doc .ic{flex:none;width:42px;height:42px;border-radius:10px;background:var(--navy);color:#f3e3bd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;letter-spacing:.5px;}
@@ -54,8 +54,8 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 .b.s{background:var(--navy);color:#fff;}.b.wa{background:#8f1d24;color:#fff;}.b.g{background:transparent;color:var(--navy);border:1px solid var(--gold);}
 .lk{font-size:11.5px;color:#8a8270;cursor:pointer;}.lk.r{color:var(--red);}
 .emb{border-radius:12px;overflow:hidden;background:#0b1020;}.emb iframe{display:block;width:100%;height:min(78vh,640px);border:0;}
-.seta{cursor:pointer;font-weight:bold;font-size:15px;line-height:1;padding:0 4px;text-decoration:none;}.vid .seta{color:#fff;}.doc .seta{color:#8a6a1f;margin-right:6px;}
-.embx{display:flex;gap:14px;justify-content:flex-end;font-size:12px;margin-top:6px;}.embx a{color:#8a6a1f;cursor:pointer;text-decoration:none;}.embx a.r{color:var(--red);}
+.embx a,.vid .t .x a{white-space:nowrap;}.seta{cursor:pointer;font-weight:bold;font-size:15px;line-height:1;padding:0 4px;text-decoration:none;}.vid .seta{color:#fff;}.doc .seta{color:#8a6a1f;margin-right:6px;}
+.embx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-content:flex-end;font-size:12px;margin-top:6px;}.embx a{color:#8a6a1f;cursor:pointer;text-decoration:none;}.embx a.r{color:var(--red);}
 .flip{background:radial-gradient(120% 90% at 50% 40%,#1d2747 0%,#121a30 60%,#0b1020 100%);border-radius:12px;padding:16px 12px 10px;}
 .fl-stage{position:relative;margin:0 auto;perspective:2200px;max-width:100%;background:#f5efe2;box-shadow:0 14px 28px rgba(0,0,0,.45);}
 .fl-stage img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;}
@@ -79,7 +79,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 #viewer iframe{flex:1;border:0;width:100%;background:#0b1020;}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2f6b3a;color:#fff;padding:11px 20px;border-radius:9px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:90;max-width:90vw;text-align:center;}
 .state{text-align:center;padding:40px 20px;color:#6a634f;}
-@media(max-width:560px){.doc{flex-wrap:wrap;}.doc .x{width:100%;justify-content:flex-start;padding-left:54px;}.proj{padding:18px 14px;}}
+@media(max-width:560px){.embx{justify-content:flex-start;gap:8px 12px;}.doc{flex-wrap:wrap;}.doc .x{width:100%;justify-content:flex-start;padding-left:54px;}.proj{padding:18px 14px;}}
 </style></head><body>
 <div class="dtop"><a href="painel-conselho.html" style="display:inline-flex;align-items:center;" title="Painel do Conselho"><img src="img/brasao.png" alt="Brasão"></a><b>Viagens</b><a class="back" href="painel-conselho.html">&#8592; Voltar</a></div>
 <div class="dhead"><div class="k">Conselho Diretor</div><h1>Viagens</h1><p>Viagens futuras e passadas: vídeos e documentos.</p></div>

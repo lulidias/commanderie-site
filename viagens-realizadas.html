@@ -87,6 +87,12 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
 .flip.cheio{position:fixed;inset:0;z-index:9000;background:radial-gradient(120% 90% at 50% 40%,#1d2747 0%,#121a30 55%,#0b1020 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:52px 10px calc(10px + env(safe-area-inset-bottom,0px));border-radius:0;margin:0;}
 .flip.cheio .fl-x{display:block;position:absolute;top:10px;right:12px;font:12px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#efe6cf;background:rgba(18,26,48,.85);border:1px solid rgba(201,168,95,.6);border-radius:20px;padding:8px 14px;cursor:pointer;}
 .flip.cheio .fl-nav{flex-wrap:wrap;}
+.flip.cheio .fl-vp{flex:1;min-height:0;width:100%;overflow:auto;display:flex;-webkit-overflow-scrolling:touch;}
+.flip.cheio .fl-vp .fl-stage{margin:auto;flex:none;max-width:none;}
+.flip.zoom .fl-hit{display:none;}.flip.zoom .fl-vp{cursor:grab;}.flip.zoom .fl-vp.arr{cursor:grabbing;}
+.fl-zg{display:inline-flex;align-items:center;gap:6px;margin-left:6px;}
+.flip .fl-nav .fl-zb{font-size:17px!important;min-width:60px;}
+.fl-zl{min-width:48px;text-align:center;color:#c9a85f;font:bold 15px Arial,sans-serif;}
 #flZoom{position:fixed;inset:0;z-index:9500;background:#0b1020;overflow:auto;display:none;-webkit-overflow-scrolling:touch;}
 #flZoom .zi{padding:56px 10px 40px;}#flZoom img{display:block;width:max(100%,1100px);max-width:none;margin:0 auto;box-shadow:0 14px 40px rgba(0,0,0,.5);}
 @media(max-width:700px){#flZoom img{width:190%;}}
@@ -101,6 +107,6 @@ body.leitura .seta,body.leitura a[onclick^="renomear"],body.leitura a[onclick^="
 <div id="viewer"><div class="vb"><span id="vT"></span><button onclick="fecharViewer()">&#10005; Fechar</button></div><iframe id="vF" title="Documento"></iframe></div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.VIAGENS_LEITURA=true;document.body.classList.add("leitura");</script><script src="js/viagens.js?v=20261210b"></script>
+<script>window.VIAGENS_LEITURA=true;document.body.classList.add("leitura");</script><script src="js/viagens.js?v=20261211"></script>
 <script src="/js/redes-rodape.js?v=4" defer></script>
 </body></html>

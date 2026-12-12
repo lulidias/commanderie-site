@@ -41,6 +41,7 @@
       { t: "Embaixadas", h: "painel-embaixadas.html", i: "predio" },
       { t: "Núcleos (Mestres e aberturas)", h: "nucleos.html?conselho=1", i: "mapa" },
       { t: "Membro do Ano", h: "painel-membro-ano.html", i: "selo" },
+      { t: "Livro de Ouro", h: "painel-conselho.html?sec=livro", i: "doc" },
       { t: "Disciple & Compagnon", h: "disciples-compagnons.html", i: "doc" }] },
     { g: "Eventos", itens: [{ t: "Eventos e Capítulos", h: "painel-conselho.html?sec=eventos", i: "cal", c: "ev" }] },
     { g: "Viagens", itens: [{ t: "Viagens", h: "painel-viagens.html", i: "aviao" }] },

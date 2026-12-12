@@ -68,6 +68,7 @@ tfoot td{background:#f6efdc;font-weight:bold;}
     <button class="btn v" onclick="abrirSaida()">&#127863; Nova saída para evento</button>
     <button class="btn" onclick="novaCompraNota()">&#128196; Nova compra pela nota</button> <button class="btn g" onclick="abrirVinho()">+ Adicionar vinho / compra</button>
     <button class="btn g" onclick="imprimirEstoque()">&#128424; Imprimir estoque</button>
+    <button class="btn g" onclick="baixarBackup(this,'Adega',[{aba:'Vinhos',tabela:'adega_vinhos'},{aba:'Compras',tabela:'adega_compras'},{aba:'Saídas',tabela:'adega_saidas'},{aba:'Itens das saídas',tabela:'adega_saida_itens'}])">&#11015; Baixar backup</button>
     <select class="inp" id="lote" onchange="render()" style="display:none;"></select>
     <input class="inp" id="busca" placeholder="Buscar vinho, safra, região…" oninput="render()" style="flex:1;min-width:170px;">
   </div>
@@ -379,4 +380,5 @@ function imprimirEstoque(){var S=saidasOrd();var tA=0,tS=0;
   abrirImp(cab()+"<div class='ct'><h2>Estoque de Vinhos</h2><div class='p'>Posição em "+new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})+" · saídas: "+S.map(function(s){return esc(curto(s.titulo));}).join(", ")+"</div></div><table class='tb mi'><thead><tr><th>Nº</th><th>VINHO</th><th>SAFRA</th><th>ADQ.</th>"+S.map(function(s){return "<th class='q'>"+esc(curto(s.titulo))+"</th>";}).join("")+"<th class='q'>SAÍDAS</th><th class='q'>ESTOQUE</th></tr></thead><tbody>"+rows+"<tr class='tot'><td></td><td>TOTAL · "+VIN.length+" vinhos</td><td></td><td class='q'>"+tA+"</td>"+S.map(function(s){var t=0;ITE.forEach(function(i){if(i.saida_id===s.id)t+=i.qtd;});return "<td class='q'>"+t+"</td>";}).join("")+"<td class='q'>"+tS+"</td><td class='q'>"+(tA-tS)+"</td></tr></tbody></table>"+ass(),"Estoque de Vinhos");}
 document.addEventListener("DOMContentLoaded",init);
 </script><script src="js/painel-shell.js?v=20261031" data-esconder=".dtop"></script><script src="/js/redes-rodape.js?v=4" defer></script>
+<script src="js/backup-xlsx.js?v=20261212"></script>
 </body></html>

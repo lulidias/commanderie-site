@@ -68,7 +68,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background
   <div class="dhead"><div class="k">Conselho</div><h1>Membros</h1><div class="sub" style="font-size:13px;color:#8a8270;" id="resumo"></div></div>
   <div class="wrap">
     <div class="anuc" id="anuChips"></div>
-    <div class="tools"><input class="inp" id="busca" placeholder="Buscar por nome, e-mail, código…" oninput="render()" style="flex:1;min-width:200px;"><select class="inp" id="fNucleo" onchange="render()"><option value="">Todos os núcleos</option><option>Brasil</option><option>São Paulo</option><option>Rio de Janeiro</option><option>Porto Alegre</option><option>Curitiba</option><option>Recife</option></select></div>
+    <div class="tools"><input class="inp" id="busca" placeholder="Buscar por nome, e-mail, código…" oninput="render()" style="flex:1;min-width:200px;"><select class="inp" id="fNucleo" onchange="render()"><option value="">Todos os núcleos</option><option>Brasil</option><option>São Paulo</option><option>Rio de Janeiro</option><option>Porto Alegre</option><option>Curitiba</option><option>Recife</option></select><button style="background:transparent;color:var(--navy);border:1.5px solid var(--gold);border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer;white-space:nowrap;" onclick="baixarBackup(this,'Membros',[{aba:'Membros',tabela:'membros',ordem:'codigo'},{aba:'Membro do Ano',tabela:'membro_ano',ordem:'ano'}])">&#11015; Baixar backup dos membros</button></div>
     <div id="lista"></div>
   </div>
 </div>
@@ -203,4 +203,5 @@ async function init(){
 document.addEventListener("DOMContentLoaded",init);
 </script><script src="js/painel-shell.js?v=20261031" data-esconder=".dtop,.dhead"></script>
 <script src="/js/redes-rodape.js?v=4" defer></script>
+<script src="js/backup-xlsx.js?v=20261212"></script>
 </body></html>

@@ -45,7 +45,7 @@ h1 .ou{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:i
 .sig .esc{display:block;font-family:"Mrs Saint Delafield",cursive;font-size:40px;line-height:1;color:#e7cf8f;margin:0 0 -2px;white-space:nowrap;text-shadow:0 1px 6px rgba(210,178,106,.25)}
 .sig.gm{margin-bottom:18px}.sig.gm b{font-size:18px}
 .mes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 8px;padding-top:16px;border-top:1px solid rgba(210,178,106,.3)}
-.mes .sig{flex:0 0 31%;min-width:150px}.mes .sig b{font-size:14px}.mes .sig .esc{font-size:36px}.mes .sig span{font-size:14.5px}
+.mes .sig{flex:0 0 31%;min-width:150px}.mes.q4 .sig{flex:0 0 42%}.mes .sig b{font-size:14px}.mes .sig .esc{font-size:36px}.mes .sig span{font-size:14.5px}
 .lema{font-family:Cinzel,Georgia,serif;font-size:15px;letter-spacing:.3em;color:#e7cf8f;margin-top:26px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 1px 10px rgba(210,178,106,.3)}.lema i{width:34px;height:1px;background:var(--gold);flex:0 0 auto}
 .deco{position:absolute;opacity:.85;pointer-events:none}
 .deco.ramo{top:4px;left:2px;width:124px}
@@ -59,6 +59,13 @@ body.og{overflow:hidden}body.og .wrap{width:1200px;height:630px;min-height:0;pad
 body.og .card{max-width:none;width:1200px;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:none;opacity:1;transform:none;border-radius:0}
 body.og .brasao{width:150px}body.og h1{font-size:62px}body.og .lang,body.og .sep,body.og .ass{display:none}body.og .og-sub{display:block}
 .og-sub{display:none;font-size:30px;font-style:italic;color:#e9dfc6;margin-top:6px}
+
+/* assinaturas animadas: aparecem como se estivessem sendo escritas */
+.sig .rub,.sig .esc{clip-path:inset(-30% 100% -30% -4%);-webkit-clip-path:inset(-30% 100% -30% -4%)}
+.ass.assina .sig .rub,.ass.assina .sig .esc{animation:escreve 1.9s cubic-bezier(.55,.1,.45,.95) forwards}
+@keyframes escreve{to{clip-path:inset(-30% -4% -30% -4%);-webkit-clip-path:inset(-30% -4% -30% -4%)}}
+@media (prefers-reduced-motion:reduce){.sig .rub,.sig .esc{clip-path:none;-webkit-clip-path:none}.ass.assina .sig .rub,.ass.assina .sig .esc{animation:none}}
+body.og .sig .rub,body.og .sig .esc{clip-path:none;-webkit-clip-path:none}
 </style></head><body>
 <canvas id="neve" aria-hidden="true"></canvas>
 <div class="wrap"><div class="card" role="article" aria-label="Cartão de Boas Festas">
@@ -81,7 +88,7 @@ body.og .brasao{width:150px}body.og h1{font-size:62px}body.og .lang,body.og .sep
     <p class="txt">En cette fin d’année, nous levons nos verres à vous et aux vôtres. Que Noël vous apporte la joie des tables partagées et que 2027 soit un grand millésime&nbsp;: riche en rencontres, en amitié et en beaux vins de Bordeaux.</p>
     <div class="voto">Joyeux Noël et très belle année&nbsp;2027&nbsp;!</div>
   </div>
-  <div class="ass"><div class="sig gm"><img class="rub" src="img/assinatura-manu-ouro.png" alt="Assinatura de Manu Brandão"><b>Manu Brandão</b><span>Grão-Mestre · Grand Maître</span></div><div class="mes"><div class="sig"><span class="esc" aria-hidden="true">Luli D.</span><b>Luli Dias</b><span>Mestre · Maître</span><em>São Paulo</em></div><div class="sig"><span class="esc" aria-hidden="true">Leandro A.</span><b>Leandro Almeida</b><span>Mestre · Maître</span><em>Rio de Janeiro</em></div><div class="sig"><span class="esc" aria-hidden="true">Tito D.</span><b>Tito Dias</b><span>Mestre · Maître</span><em>Recife</em></div><div class="sig"><span class="esc" aria-hidden="true">Abner A.</span><b>Abner Almeida</b><span>Mestre · Maître</span><em>Curitiba</em></div><div class="sig"><span class="esc" aria-hidden="true">Jadir E.</span><b>Jadir Engers</b><span>Mestre · Maître</span><em>Porto Alegre</em></div></div></div>
+  <div class="ass"><div class="sig gm"><img class="rub" src="img/assinatura-manu-ouro.png" alt="Assinatura de Manu Brandão"><b>Manu Brandão</b><span>Grão-Mestre</span></div><div class="mes" id="mes"><div class="sig"><span class="esc" aria-hidden="true">Luli D.</span><b>Luli Dias</b><span>Mestre</span><em>São Paulo</em></div><div class="sig"><span class="esc" aria-hidden="true">Leandro A.</span><b>Leandro Almeida</b><span>Mestre</span><em>Rio de Janeiro</em></div><div class="sig"><span class="esc" aria-hidden="true">Tito D.</span><b>Tito Dias</b><span>Mestre</span><em>Recife</em></div><div class="sig"><span class="esc" aria-hidden="true">Abner A.</span><b>Abner Almeida</b><span>Mestre</span><em>Curitiba</em></div><div class="sig"><span class="esc" aria-hidden="true">Jadir E.</span><b>Jadir Engers</b><span>Mestre</span><em>Porto Alegre</em></div></div></div>
   <div class="lema"><i></i>Bordeaux, toujours Bordeaux<i></i></div>
 </div></div>
 <div class="rod"><a href="https://commanderiedebordeaux.com.br">commanderiedebordeaux.com.br</a></div>
@@ -96,6 +103,10 @@ body.og .brasao{width:150px}body.og h1{font-size:62px}body.og .lang,body.og .sep
   else{pt=(f?"Cara":"Caro");fr=(f?"Chère":"Cher");if(!n){pt=(f?"Cara amiga":"Caro amigo");fr=(f?"Chère amie":"Cher ami");}}
   document.getElementById("sauPT").textContent=pt+(n?" "+n:"")+",";
   document.getElementById("sauFR").textContent=fr+(n?" "+n:"")+",";
+  var sk=parseInt(q.get("s"),10),ms=document.querySelectorAll("#mes .sig");if(sk>=0&&ms[sk]){ms[sk].remove();document.getElementById("mes").classList.add("q4");}
+  (function(){var A=document.querySelector(".ass");if(!A)return;var L=A.querySelectorAll(".sig .rub,.sig .esc");for(var i=0;i<L.length;i++)L[i].style.animationDelay=(i===0?0:1.7+(i-1)*1.05)+"s";
+    function vai(){A.classList.add("assina");}
+    if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){vai();io.disconnect();}},{threshold:.35});io.observe(A);}else vai();})();
   if(n)document.title="Boas Festas, "+n+" · Commanderie de Bordeaux";
   /* brilhos dourados caindo */
   var c=document.getElementById("neve"),x=c.getContext("2d"),W,H,P=[],red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mails — Administração — Commanderie de Bordeaux</title>
+<meta name="description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Commanderie de Bordeaux do Brasil">
+<meta property="og:title" content="E-mails — Administração — Commanderie de Bordeaux">
+<meta property="og:description" content="Commanderie de Bordeaux do Brasil — a voz oficial dos vinhos de Bordeaux. Bordeaux, toujours Bordeaux.">
+<meta property="og:url" content="https://commanderiedebordeaux.com.br/painel-emails.html">
+<meta property="og:image" content="https://commanderiedebordeaux.com.br/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://commanderiedebordeaux.com.br/img/og-card.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png?v=3"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#1e2a56"><meta name="apple-mobile-web-app-title" content="Commanderie">
+<style>
+:root{--parch:#f3ecd9;--parch2:#ece3cd;--cream:#f8f3e6;--navy:#1e2a56;--gold:#b08a3a;--gold-l:#c9a85c;--red:#8f1d24;--ink:#2a2620;--line:#ddd0ad;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);}
+.dtop{display:flex;align-items:center;gap:12px;padding:12px 22px;background:#fffdf7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.dtop img{width:34px;}
+.dtop b{font-family:Georgia,serif;color:var(--navy);font-weight:normal;}
+.dtop .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);background:#fffdf7;border:1px solid var(--gold);border-radius:20px;padding:7px 15px;text-decoration:none;cursor:pointer;transition:all .15s ease;}.dtop .back:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.dhead{text-align:center;padding:34px 20px 4px;}
+.dhead .k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.dhead h1{font-family:Georgia,serif;font-weight:normal;color:var(--navy);font-size:34px;margin:6px 0 2px;}
+.wrap{max-width:760px;margin:0 auto;padding:14px 20px 60px;}
+.card{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.lab{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#8a8270;margin:8px 0 3px;display:block;}
+.inp{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;font-family:inherit;}
+.note{background:#faf6ea;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:#5b5446;line-height:1.6;margin-bottom:18px;}
+.note code{background:#efe7d0;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#5a2d86;}
+.btn-s{background:transparent;color:var(--navy);border:1.5px solid var(--gold);border-radius:9px;padding:7px 16px;font-size:13px;cursor:pointer;}
+.btn-t{background:var(--navy);color:#fff;border:none;border-radius:9px;padding:7px 16px;font-size:13px;cursor:pointer;}
+.ehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.ename{font-family:Georgia,serif;color:var(--navy);font-size:17px;}
+.when{font-size:12.5px;color:#8a6a1f;margin-top:4px;display:flex;align-items:flex-start;gap:5px;line-height:1.45;}
+.subj{font-size:12.5px;color:#5b5446;margin:12px 0 8px;}
+.editor{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;}
+.state{text-align:center;padding:70px 20px;color:#6a634f;}
+.state h2{font-family:Georgia,serif;color:var(--navy);font-weight:normal;}
+.btn{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;border-radius:11px;padding:11px 22px;font-size:15px;}
+</style></head><body>
+<div class="dtop"><a href="painel-conselho.html" style="display:inline-flex;align-items:center;" title="Painel do Conselho"><img src="img/brasao.png" alt="Brasão"></a><b>Modelos de E-mail</b><a class="back" href="painel-conselho.html">&#8592; Voltar</a></div>
+<div id="needLogin" class="state" style="display:none;"><h2>Acesso restrito</h2><p>Entre na sua conta para acessar.</p><a class="btn" href="index.html">Entrar</a></div>
+<div id="notAllowed" class="state" style="display:none;"><h2>Apenas o Conselho</h2><p>Esta página é exclusiva para Mestres e Grão-Mestre.</p><a class="btn" href="index.html">Voltar</a></div>
+<div id="loading" class="state">Carregando…</div>
+<div id="panel" style="display:none;">
+  <div class="dhead"><div class="k">Conselho Diretor</div><h1>Modelos de E-mail</h1></div>
+  <div class="wrap">
+    <div class="card" id="reenvioCard">
+      <div class="ename">Reenviar / enviar e-mail a um membro</div>
+      <p style="font-size:12.5px;color:#8a8270;margin:4px 0 10px;">Escolha o membro. Você pode <b>enviar um modelo agora</b> (ex.: um membro que não recebeu) ou <b>reenviar</b> um e-mail que já foi disparado a ele.</p>
+      <label class="lab">Membro</label>
+      <select class="inp" id="rvMembro" onchange="rvCarregar()"><option value="">Carregando…</option></select>
+      <div id="rvArea" style="display:none;margin-top:12px;">
+        <label class="lab">Enviar um modelo agora</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select class="inp" id="rvModelo" style="flex:1;min-width:200px;"></select>
+          <button class="btn-t" onclick="rvEnviar()">Enviar</button>
+        </div>
+        <div id="rvMsg" style="font-size:13px;margin-top:8px;"></div>
+        <label class="lab" style="margin-top:14px;">E-mails já enviados a este membro</label>
+        <div id="rvHist" style="font-size:13px;color:#8a8270;">—</div>
+      </div>
+    </div>
+    <div class="note">Cada cartão mostra <b>quando o e-mail é enviado</b> e uma <b>prévia</b> de como o membro recebe (com o brasão). Clique em <b>Editar</b> para abrir os campos e mudar o texto; em <b>Enviar teste</b> para receber no seu e-mail.</div>
+    <div id="lista"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var sb=window.supabase.createClient("https://yvdkaycwtulqjnvlpgvy.supabase.co","sb_publishable_v3QZOo0NYLpOAk9p5JBNjQ_r0vb-Zjd");
+function state(s){["needLogin","notAllowed","loading","panel"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=(id===s)?"block":"none";});}
+function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function esca(s){return esc(s).replace(/"/g,"&quot;");}
+var MODELOS={};
+function quandoDesc(m){var s=((m.nome||"")+" "+(m.chave||"")).toLowerCase();
+  if(/reserva|pr[eé]/.test(s))return "Assim que o membro faz a pré-reserva de um evento (confirmação de interesse).";
+  if(/pagamento|pago|confirma|inscri/.test(s))return "Quando o Conselho confirma o pagamento da inscrição no evento.";
+  if(/semana|lembr/.test(s))return "Automático, 1 semana antes do evento.";
+  if(/dia do evento|hoje|v[eé]spera|manh/.test(s))return "Automático, na manhã do dia do evento.";
+  if(/foto/.test(s))return "Quando o Conselho publica as fotos do evento, com agradecimento por ter participado.";
+  if(/acolh|introniza|eleito|comendador eleito/.test(s))return "Quando o Conselho aprova um novo Comendador eleito.";
+  if(/indicad|candidat/.test(s))return "Enviado ao indicado quando a indicação é registrada.";
+  if(/indicador|padrinho/.test(s))return "Enviado a quem indicou, confirmando o registro da indicação.";
+  if(/convite|acesso|ativa|boas|vindo/.test(s))return "Quando um novo membro é criado — leva o link de primeiro acesso.";
+  return "Enviado automaticamente pelo sistema, conforme o fluxo da Commanderie.";}
+function subPrev(t){var v={nome:"Luiz",evento:"Capítulo VI",quando:"12/09/2026, 20h",onde:"Le Petit Bordeaux — São Paulo",indicado:"João Silva",indicador:"Maria Souza",codigo:"0042",data:"02/11/2026",link:"#"};return (""+(t==null?"":t)).replace(/\{(\w+)\}/g,function(_,k){return v[k]!=null?v[k]:("{"+k+"}");});}
+// Reproduz EXATAMENTE o email_layout/email_montar (o que sera enviado)
+function previewHtml(m){var titulo=subPrev(m.titulo),corpo=subPrev(m.corpo),cta=subPrev(m.cta_label||"");
+  var ctaHtml=cta?('<div style="text-align:center;margin:20px 0 2px;"><a href="#" style="background:#1e2a56;color:#fff;text-decoration:none;border-radius:10px;padding:11px 22px;font-size:14px;display:inline-block;">'+cta+'</a></div>'):'';
+  var email='<div style="background:#f3ecd9;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;">'
+   +'<div style="max-width:520px;margin:0 auto;background:#fffdf7;border:1px solid #ddd0ad;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(40,30,10,.08);">'
+   +'<div style="background:linear-gradient(160deg,#243161,#161f3f);padding:24px 22px 20px;text-align:center;">'
+   +'<img src="img/brasao.png" width="78" alt="Commanderie de Bordeaux" style="display:inline-block;background:#faf6ea;border:1px solid #c9a85c;border-radius:14px;padding:8px;">'
+   +'<div style="font-family:Georgia,serif;color:#c9a85c;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-top:12px;">Commanderie de Bordeaux</div>'
+   +'<div style="font-family:Georgia,serif;color:#f3ecd9;font-size:21px;margin-top:6px;">'+titulo+'</div></div>'
+   +'<div style="padding:24px;color:#2a2620;font-size:15px;line-height:1.65;">'+corpo+ctaHtml+'</div>'
+   +'<div style="padding:14px 24px;border-top:1px solid #ece0c2;color:#8a6a1f;font-family:Georgia,serif;font-style:italic;font-size:13px;text-align:center;">Bordeaux, toujours Bordeaux</div>'
+   +'</div></div>';
+  return '<div class="subj"><b>Assunto:</b> '+esc(subPrev(m.assunto))+'</div>'+email;}
+async function carregarModelos(){
+  var el=document.getElementById("lista");
+  var q=await sb.from("email_modelos").select("*").order("ordem",{ascending:true});
+  if(q.error){el.innerHTML="<p style=\"color:#9a937f;font-size:13px;\">(rode o SQL da central de e-mails) "+esc(q.error.message)+"</p>";return;}
+  var rows=q.data||[];MODELOS={};
+  el.innerHTML=rows.map(function(m){MODELOS[m.chave]=m;
+    return "<div class=\"card\"><div class=\"ehead\"><div><div class=\"ename\">"+esc(m.nome||m.chave)+"</div><div class=\"when\"><span>&#9201;</span><span>"+esc(quandoDesc(m))+"</span></div></div><button class=\"btn-s\" id=\"tg_"+m.chave+"\" onclick=\"toggleEdit('"+m.chave+"')\">Editar</button></div>"
+      +"<div id=\"pv_"+m.chave+"\" style=\"margin-top:12px;\">"+previewHtml(m)+"</div>"
+      +"<div class=\"editor\" id=\"ed_"+m.chave+"\" style=\"display:none;\">"
+      +"<label class=\"lab\">Assunto</label><input class=\"inp\" id=\"as_"+m.chave+"\" value=\""+esca(m.assunto||"")+"\" oninput=\"atualizarPrev('"+m.chave+"')\">"
+      +"<label class=\"lab\">Título (cabeçalho)</label><input class=\"inp\" id=\"ti_"+m.chave+"\" value=\""+esca(m.titulo||"")+"\" oninput=\"atualizarPrev('"+m.chave+"')\">"
+      +"<label class=\"lab\">Corpo (HTML)</label><textarea class=\"inp\" id=\"co_"+m.chave+"\" rows=\"6\" oninput=\"atualizarPrev('"+m.chave+"')\">"+esc(m.corpo||"")+"</textarea>"
+      +"<label class=\"lab\">Texto do botão</label><input class=\"inp\" id=\"ct_"+m.chave+"\" value=\""+esca(m.cta_label||"")+"\" oninput=\"atualizarPrev('"+m.chave+"')\">"
+      +"<div style=\"font-size:11.5px;color:#9a937f;margin-top:8px;line-height:1.5;\">Variáveis: <code>{nome}</code> <code>{evento}</code> <code>{quando}</code> <code>{onde}</code> <code>{link}</code> — o sistema preenche sozinho. Acentos no corpo: use códigos HTML (ex.: <code>&amp;aacute;</code>=á).</div>"
+      +"<div style=\"margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;\"><button class=\"btn-s\" onclick=\"salvarModelo('"+m.chave+"')\">Salvar</button><button class=\"btn-t\" onclick=\"testarModelo('"+m.chave+"')\">Enviar teste para mim</button><span id=\"msg_"+m.chave+"\" style=\"font-size:13px;align-self:center;\"></span></div></div></div>";
+  }).join("");
+}
+function camposModelo(chave){var b=MODELOS[chave]||{};var v=function(p){var e=document.getElementById(p+"_"+chave);return e?e.value:"";};return {nome:b.nome,chave:chave,assunto:v("as"),titulo:v("ti"),corpo:v("co"),cta_label:v("ct")};}
+function atualizarPrev(chave){var pv=document.getElementById("pv_"+chave);if(pv)pv.innerHTML=previewHtml(camposModelo(chave));}
+function toggleEdit(chave){var ed=document.getElementById("ed_"+chave);var tg=document.getElementById("tg_"+chave);if(!ed)return;var open=ed.style.display!=="none";ed.style.display=open?"none":"block";if(tg)tg.textContent=open?"Editar":"Fechar edição";}
+async function salvarModelo(chave){
+  var g=function(p){var e=document.getElementById(p+"_"+chave);return e?e.value:null;};
+  var msg=document.getElementById("msg_"+chave);
+  var r=await sb.from("email_modelos").update({assunto:g("as"),titulo:g("ti"),corpo:g("co"),cta_label:g("ct"),updated_at:new Date().toISOString()}).eq("chave",chave);
+  if(r.error){msg.style.color="#8f1d24";msg.textContent="Erro: "+r.error.message;return;}
+  var nm=camposModelo(chave);if(MODELOS[chave]){MODELOS[chave].assunto=nm.assunto;MODELOS[chave].titulo=nm.titulo;MODELOS[chave].corpo=nm.corpo;MODELOS[chave].cta_label=nm.cta_label;}atualizarPrev(chave);
+  msg.style.color="#2f6b3a";msg.textContent="Salvo!";setTimeout(function(){msg.textContent="";},1800);
+}
+async function testarModelo(chave){
+  var msg=document.getElementById("msg_"+chave);msg.style.color="#5b5446";msg.textContent="Enviando...";
+  var r=await sb.rpc("email_teste",{p_chave:chave});
+  if(r.error){msg.style.color="#8f1d24";msg.textContent="Erro: "+r.error.message;return;}
+  msg.style.color="#2f6b3a";msg.textContent=""+r.data;setTimeout(function(){msg.textContent="";},4000);
+}
+var MEMBROS=[];
+async function rvInit(){
+  var sel=document.getElementById("rvMembro");
+  var r=await sb.rpc("membros_completo");
+  if(r.error||!r.data){sel.innerHTML='<option value="">(indisponível)</option>';return;}
+  MEMBROS=r.data;
+  sel.innerHTML='<option value="">Selecione um membro…</option>'+MEMBROS.map(function(m){return '<option value="'+m.id+'">'+esc(m.nome)+(m.nucleo?(" · "+esc(m.nucleo)):"")+'</option>';}).join("");
+}
+function rvCarregar(){
+  var id=document.getElementById("rvMembro").value;
+  var area=document.getElementById("rvArea");
+  if(!id){area.style.display="none";return;}
+  area.style.display="block";
+  var ms=document.getElementById("rvModelo");
+  if(ms&&!ms.innerHTML){ms.innerHTML=Object.keys(MODELOS).map(function(k){return '<option value="'+k+'">'+esc(MODELOS[k].nome||k)+'</option>';}).join("");var nd=ms.querySelector('option[value="novidade_dicas"]');if(nd)ms.value="novidade_dicas";}
+  document.getElementById("rvMsg").textContent="";
+  rvHistorico(id);
+}
+async function rvHistorico(id){
+  var el=document.getElementById("rvHist");el.textContent="Carregando…";
+  var r=await sb.rpc("envios_do_membro",{p_membro:id});
+  if(r.error){el.textContent="(erro) "+r.error.message;return;}
+  var rows=r.data||[];
+  if(!rows.length){el.innerHTML="<span style=\"color:#9a937f;\">Nenhum e-mail registrado ainda — o histórico passa a guardar tudo a partir de agora.</span>";return;}
+  el.innerHTML=rows.map(function(e){var d=(""+e.criado_em).slice(0,16).replace("T"," ");return "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #f0e9d6;padding:7px 0;\"><div style=\"min-width:0;\"><b>"+esc(e.assunto||e.chave)+"</b><div style=\"font-size:11.5px;color:#9a937f;\">"+esc(d)+"</div></div><button class=\"btn-s\" onclick=\"rvReenviar("+e.id+",this)\">Reenviar</button></div>";}).join("");
+}
+async function rvEnviar(){
+  var id=document.getElementById("rvMembro").value, ch=document.getElementById("rvModelo").value;
+  var msg=document.getElementById("rvMsg");
+  if(!id||!ch){msg.style.color="#8f1d24";msg.textContent="Escolha o membro e o modelo.";return;}
+  msg.style.color="#5b5446";msg.textContent="Enviando…";
+  var r=await sb.rpc("enviar_email_membro",{p_membro:id,p_chave:ch});
+  if(r.error){msg.style.color="#8f1d24";msg.textContent="Erro: "+r.error.message;return;}
+  msg.style.color="#2f6b3a";msg.textContent="✔ Enviado!";rvHistorico(id);
+}
+async function rvReenviar(eid,btn){
+  if(btn){btn.disabled=true;btn.textContent="Reenviando…";}
+  var r=await sb.rpc("reenviar_email",{p_id:eid});
+  if(r.error){if(btn){btn.disabled=false;btn.textContent="Reenviar";}alert("Erro: "+r.error.message);return;}
+  if(btn){btn.textContent="✔ Reenviado";setTimeout(function(){btn.disabled=false;btn.textContent="Reenviar";},2500);}
+  rvHistorico(document.getElementById("rvMembro").value);
+}
+async function init(){var u=(await sb.auth.getUser()).data.user;if(!u){state("needLogin");return;}var ic=await sb.rpc("is_conselho");if(ic.error||!ic.data){state("notAllowed");return;}await carregarModelos();await rvInit();state("panel");}
+document.addEventListener("DOMContentLoaded",init);
+</script><script src="js/painel-shell.js?v=20261212" data-esconder=".dtop,.dhead"></script>
+<script src="/js/redes-rodape.js?v=4" defer></script>
+</body></html>

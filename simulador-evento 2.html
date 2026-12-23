@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simular custo de evento — Commanderie de Bordeaux</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><meta name="theme-color" content="#1e2a56">
+<style>
+:root{--navy:#1e2a56;--gold:#b08a3a;--cream:#f8f3e6;--line:#ddd0ad;--ink:#2a2620;--red:#8f1d24;--green:#2f6b3a;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);}
+.dtop{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fffdf7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.dtop img{width:34px;}.dtop b{font-family:Georgia,serif;color:var(--navy);font-weight:normal;}
+.back{margin-left:auto;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);border:1px solid var(--gold);border-radius:20px;padding:7px 14px;text-decoration:none;white-space:nowrap;}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 70px;}
+h1{font-family:Georgia,serif;font-weight:normal;color:var(--navy);font-size:28px;margin:8px 0 2px;text-align:center;}
+.sub{text-align:center;color:#8a8270;font-size:13px;margin-bottom:14px;}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 15px;font-size:13.5px;cursor:pointer;font-family:inherit;}
+.btn.g{background:transparent;color:var(--navy);border:1.5px solid var(--gold);}
+.btn.v{background:var(--green);}
+.btn.r{background:transparent;color:var(--red);border:1px solid #e3c4c4;}
+.inp{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start;}
+@media(max-width:900px){.grid{grid-template-columns:1fr;}.side{position:static!important;}}
+.sec{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.sec h2{font-family:Georgia,serif;font-weight:normal;color:var(--navy);font-size:19px;margin:0 0 2px;display:flex;align-items:center;gap:8px;}
+.sec h2 i{font-style:normal;display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#f3e3bd;font-size:13px;align-items:center;justify-content:center;font-family:Arial;flex:none;}
+.sec .d{font-size:12.5px;color:#8a8270;margin:0 0 10px 34px;}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;}
+label.l span{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#8a8270;margin-bottom:3px;}
+label.l .inp{width:100%;}
+.pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.pc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;}
+.pc.pg{border-left:4px solid var(--green);}.pc.co{border-left:4px solid var(--gold);}
+.pc b{display:block;font-size:13.5px;color:var(--navy);}
+.pc small{display:block;font-size:11.5px;color:#8a8270;margin-bottom:6px;}
+.st{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;}
+.st button{border:none;background:#f6efdc;color:var(--navy);width:34px;height:36px;font-size:19px;cursor:pointer;font-family:inherit;}
+.st button:active{background:#eadfbf;}
+.st input{width:62px;border:none;text-align:center;font-size:16px;height:36px;font-family:inherit;color:var(--ink);}
+.st.sm button{width:28px;height:30px;font-size:16px;}.st.sm input{width:46px;height:30px;font-size:14px;}
+.arx{margin-top:8px;font-size:12px;color:#b06a1f;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+table{border-collapse:collapse;width:100%;font-size:13.5px;}
+th,td{padding:6px 6px;border-bottom:1px solid #ece0c2;text-align:left;vertical-align:middle;}
+th{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#8a8270;font-weight:normal;}
+td.n,th.n{text-align:right;white-space:nowrap;}
+.money{position:relative;display:inline-block;}
+.money:before{content:"R$";position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#9a937f;}
+.money input{padding-left:30px;width:130px;text-align:right;}
+.x{color:#b0402f;cursor:pointer;font-size:18px;padding:0 4px;border:none;background:none;}
+.add{color:var(--navy);cursor:pointer;font-size:13px;border:1.5px dashed var(--gold);border-radius:9px;padding:7px 12px;background:transparent;font-family:inherit;}
+.sub2{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:#5b5446;padding-top:8px;}
+.sub2 b{color:var(--navy);}
+.side{position:sticky;top:72px;}
+.res{background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px;}
+.res h3{margin:0 0 8px;font-family:Georgia,serif;font-weight:normal;font-size:18px;color:#f3e3bd;}
+.res .row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.res .row b{font-weight:normal;white-space:nowrap;}
+.res .tot{font-size:16px;border-bottom:none;padding-top:8px;}
+.res .tot b{font-family:Georgia,serif;font-size:22px;color:#fff;}
+.big{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.big .k{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#8a8270;}
+.big .v{font-family:Georgia,serif;font-size:26px;color:var(--navy);}
+.ok{color:var(--green)!important;}.bad{color:var(--red)!important;}
+.pill{display:inline-block;border-radius:20px;padding:4px 11px;font-size:12.5px;}
+.pill.ok{background:#eef6ef;border:1px solid #cfe6d3;}.pill.bad{background:#fbeeee;border:1px solid #ecc9c9;}
+.hint{font-size:12px;color:#8a8270;line-height:1.5;}
+.sens td,.sens th{padding:5px 6px;font-size:12.5px;}
+.sens tr.me td{background:#f6efdc;font-weight:bold;}
+.cat{font-size:11px;border-radius:8px;padding:2px 8px;white-space:nowrap;}
+.c-mp{background:#eef6ef;color:#2f6b3a;}.c-cp{background:#e8edf8;color:#1e2a56;}.c-mc{background:#f6efdc;color:#8a6a1f;}.c-cc{background:#f3e8e8;color:#8f1d24;}
+.modoS .mP,.modoP .mS{display:none!important;}
+.state{text-align:center;padding:70px 20px;color:#6a634f;}
+.tag{font-size:10.5px;color:#9a937f;}
+.seg{display:inline-flex;border:1.5px solid var(--gold);border-radius:10px;overflow:hidden;}
+.seg button{border:none;background:#fffdf7;color:var(--navy);padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;}
+.seg button.on{background:var(--navy);color:#fff;}
+.cons td,.cons th{font-size:13px;}
+.cons tr.t td{font-weight:bold;border-top:1.5px solid var(--navy);}
+.cons tr.f td{background:var(--navy);color:#fff;font-family:Georgia,serif;font-size:16px;}
+</style></head><body>
+<div class="dtop"><a href="painel-conselho.html?sec=eventos"><img src="img/brasao.png" alt=""></a><b>Simular custo de evento</b><a class="back" href="painel-conselho.html?sec=eventos">&#8592; Eventos</a></div>
+<div id="st" class="state">Carregando…</div>
+<div id="app" class="wrap" style="display:none;">
+  <h1 id="h1">Simulação de custo do evento</h1>
+  <div class="sub" id="h1s">Preencha os custos e as pessoas — o sistema calcula o rateio necessário para cobrir todas as despesas.</div>
+  <div style="margin:0 0 10px;"><a id="bVoltar" class="btn g" href="painel-conselho.html?sec=eventos&amp;tab=prestacao" style="text-decoration:none;display:inline-block;">&#8592; Voltar para Eventos</a></div>
+  <div class="bar">
+    <select class="inp" id="selSim" onchange="abrirSim(this.value)" style="flex:1;min-width:220px;"></select>
+    <button class="btn g mS" onclick="novaSim()">+ Nova simulação</button><button class="btn g mP" onclick="novaPrest()">+ Nova prestação de contas</button>
+    <button class="btn g mP" onclick="novoCons()">+ Relatório de vários eventos</button>
+    <button class="btn v" onclick="salvarSim()">&#128190; Salvar</button>
+    <button class="btn" id="btnLF" onclick="lancarFinanceiro()" style="display:none;">&#128228; Lançar no Financeiro</button>
+    <button class="btn g" onclick="duplicarSim()">Duplicar</button>
+    <button class="btn g" onclick="imprimir()">&#128424; Imprimir</button><button class="btn" onclick="imprimir('pdf')">&#128196; Baixar PDF</button>
+    <button class="btn r" onclick="excluirSim()">Excluir</button>
+    <span id="msg" style="font-size:12.5px;"></span>
+  </div>
+  <div class="grid">
+    <div id="form"></div>
+    <div class="side" id="side"></div>
+  </div>
+</div>
+<datalist id="dlMemb"></datalist>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/ev-pendentes.js?v=1"></script>
+<script>
+var sb=window.supabase.createClient("https://yvdkaycwtulqjnvlpgvy.supabase.co","sb_publishable_v3QZOo0NYLpOAk9p5JBNjQ_r0vb-Zjd");
+var MODO="P",SIMS=[],ADEGA=[],MEMB=[],CUR=null,S=null,SUJO=false;
+var CATS={mp:"Membro (paga)",cp:"Convidado (paga)",mc:"Membro / Conselho (não paga)",cc:"Convidado de cortesia (não paga)"};
+var CUSTOS_PADRAO=[["Gráfica (convites, menus, cartões)","fixo"],["Material de comunicação","fixo"],["Locação de material (taças, mesas, toalhas)","fixo"],["Flores e decoração","fixo"],["Músico","fixo"],["Fotógrafo","fixo"],["Transporte / frete dos vinhos","fixo"],["Taxa de rolha / serviço de sommelier","fixo"],["Brindes, medalhas e diplomas","fixo"]];
+function novoS(){return {kind:"evento",status:"simulacao",titulo:"",data:"",local:"",tipo:"Jantar",rest_modo:"pessoa",preco_pessoa:0,rest_total:0,servico_pct:10,p:{mp:20,cp:5,mc:4,cc:2},ar:{mp:0,cp:0},vinhos:[],custos:CUSTOS_PADRAO.map(function(c){return {nome:c[0],valor:0,modo:c[1]};}),imprevistos_pct:5,valor_membro:0,valor_convidado:0,arred:10,receitas:[],lista:[],obs:""};}
+function novoC(){return {kind:"consolidado",titulo:"",subtitulo:"",data:"",ids:[],ajustes:[],obs:""};}
+function isCons(){return S&&S.kind==="consolidado";}
+function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function num(v){if(typeof v==="number")return v;v=(""+(v||"")).trim();if(!v)return 0;var neg=/^[-−]/.test(v);v=v.replace(/^[-−+]\s*/,"");if(v.indexOf(",")>=0)v=v.replace(/\./g,"").replace(",",".");var n=Number(v)||0;return neg?-n:n;}
+function brl(n){return "R$ "+(Number(n)||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function v2(n){return (Number(n)||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function sbrl(n){n=Number(n)||0;return (n<0?"− ":(n>0?"+ ":""))+brl(Math.abs(n));}
+function brl0(n){return "R$ "+Math.round(Number(n)||0).toLocaleString("pt-BR");}
+function fv(n){n=Number(n)||0;return n?n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):"";}
+function fdat(d){return d?new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";}
+function cap1(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function arred(v,a){a=a||10;return Math.ceil((v-0.0001)/a)*a;}
+// ---------- cálculo ----------
+function evLig(X){return (X&&X.status==="realizado"&&window.EVPEND)?EVPEND.daPrest(X,X.data):null;}
+function calc(X){X=X||S;var EVL=evLig(X);if(EVL)X.ar={mp:EVL.mp,cp:EVL.cp};var p=X.p,ar=X.ar||{mp:0,cp:0};var mp=p.mp||0,cp=p.cp||0,P=mp+cp+(p.mc||0)+(p.cc||0),pag=mp+cp;
+  var fech=X.rest_modo==="fechado";var porPessoaRest=fech?0:num(X.preco_pessoa)*(1+num(X.servico_pct)/100);
+  var rest=fech?num(X.rest_total):porPessoaRest*P;
+  var vin=0,garr=0;(X.vinhos||[]).forEach(function(v){garr+=v.qtd||0;if(!v.pago)vin+=(v.qtd||0)*num(v.preco);});
+  var fixos=0,porPes=0;(X.custos||[]).forEach(function(c){if(c.modo==="pessoa")porPes+=num(c.valor);else fixos+=num(c.valor);});
+  var outros=fixos+porPes*P;
+  var sub=rest+vin+outros;var impr=sub*num(X.imprevistos_pct)/100;var total=sub+impr;
+  var f=1+num(X.imprevistos_pct)/100;var custoVar=(porPessoaRest+porPes)*f;var custoFixo=((fech?rest:0)+vin+fixos)*f;
+  var Ro=0,Ror=0;(X.receitas||[]).forEach(function(r){Ro+=num(r.valor);if(r.recebido)Ror+=num(r.valor);});
+  var vc=num(X.valor_convidado),vm=num(X.valor_membro),a=num(X.arred)||1;
+  var arm=Math.min(ar.mp||0,mp),arc=Math.min(ar.cp||0,cp);
+  var arrec=mp*vm+cp*vc+Ro;var arrecReal=(mp-arm)*vm+(cp-arc)*vc+Ror;
+  var igual=pag?(total-Ro)/pag:0;var nec=mp?(total-cp*vc-Ro)/mp:0;
+  var minM=null;if(vm>custoVar){minM=Math.max(0,Math.ceil((custoFixo+custoVar*(cp+(p.mc||0)+(p.cc||0))-cp*vc-Ro)/(vm-custoVar)));}
+  return {P:P,pag:pag,mp:mp,cp:cp,arm:arm,arc:arc,fech:fech,rest:rest,porPessoaRest:porPessoaRest,vin:vin,garr:garr,fixos:fixos,porPes:porPes,outros:outros,sub:sub,impr:impr,total:total,porPessoa:P?total/P:0,igual:igual,nec:nec,Ro:Ro,Ror:Ror,arrec:arrec,arrecReal:arrecReal,resultado:arrec-total,resultadoReal:arrecReal-total,minM:minM,custoVar:custoVar,ar:a,vm:vm,vc:vc,real:X.status==="realizado"};}
+// linhas de despesas / recebimentos (usadas na tela e na impressão)
+function linhasEvento(X){var C=calc(X),D=[],R=[],AR=[];
+  D.push([esc(X.tipo||"Restaurante")+(C.fech?"":(" ("+C.P+" × "+brl(C.porPessoaRest).replace("R$ ","R$ ")+")")),C.rest]);
+  var vs=(X.vinhos||[]).filter(function(v){return v.qtd&&!v.pago;});if(vs.length===1)D.push(["Vinhos · "+esc(vs[0].nome||"")+" ("+vs[0].qtd+" gf)",C.vin]);else if(vs.length)D.push(["Vinhos ("+vs.reduce(function(t,v){return t+v.qtd;},0)+" garrafas)",C.vin]);
+  (X.custos||[]).forEach(function(c){if(num(c.valor))D.push([esc(c.nome)+(c.modo==="pessoa"?(" ("+C.P+" × "+brl(num(c.valor))+")"):""),c.modo==="pessoa"?num(c.valor)*C.P:num(c.valor)]);});
+  if(C.impr)D.push(["Reserva para imprevistos ("+num(X.imprevistos_pct)+"%)",C.impr]);
+  if(C.real){if(C.mp-C.arm)R.push([esc(X.rot_m||"Membros")+" ("+(C.mp-C.arm)+" × "+brl(C.vm)+")",(C.mp-C.arm)*C.vm]);if(C.cp-C.arc)R.push(["Convidados ("+(C.cp-C.arc)+" × "+brl(C.vc)+")",(C.cp-C.arc)*C.vc]);
+    (X.receitas||[]).forEach(function(r){if(num(r.valor)&&r.recebido)R.push([esc(r.nome),num(r.valor)]);});
+    if(C.arm)AR.push(["A receber ("+esc((X.rot_m||"membro").toLowerCase().replace(/s$/,""))+""+(C.arm>1?(" · "+C.arm+" × "+brl(C.vm)):"")+")",C.arm*C.vm]);if(C.arc)AR.push(["A receber (convidado"+(C.arc>1?(" · "+C.arc+" × "+brl(C.vc)):"")+")",C.arc*C.vc]);
+    (X.receitas||[]).forEach(function(r){if(num(r.valor)&&!r.recebido)AR.push([esc(r.nome),num(r.valor)]);});}
+  else{if(C.mp)R.push([esc(X.rot_m||"Membros")+" ("+C.mp+" × "+brl(C.vm)+")",C.mp*C.vm]);if(C.cp)R.push(["Convidados ("+C.cp+" × "+brl(C.vc)+")",C.cp*C.vc]);(X.receitas||[]).forEach(function(r){if(num(r.valor))R.push([esc(r.nome),num(r.valor)]);});}
+  return {C:C,D:D,R:R,AR:AR};}
+// ---------- carregar ----------
+async function init(){var u=(await sb.auth.getUser()).data.user;if(!u){document.getElementById("st").innerHTML="Entre na sua conta do Conselho. <a href='index.html?login=1'>Entrar</a>";return;}
+  var q=await sb.from("evento_simulacoes").select("*").order("updated_at",{ascending:false});
+  if(q.error){document.getElementById("st").innerHTML="Rode o SQL <b>evento_simulacoes.sql</b> no Supabase. ("+esc(q.error.message)+")";return;}
+  SIMS=q.data||[];
+  try{await EVPEND.carregar(sb);}catch(e){}
+  var a=await sb.from("adega_vinhos").select("*").order("ordem",{ascending:true});var ai=await sb.from("adega_saida_itens").select("vinho_id,qtd");
+  if(!a.error){var sd={};(ai.data||[]).forEach(function(i){sd[i.vinho_id]=(sd[i.vinho_id]||0)+i.qtd;});ADEGA=(a.data||[]).map(function(v){v.est=(Number(v.adquirido)||0)-(sd[v.id]||0);return v;}).filter(function(v){return v.est>0;});}
+  var m=await sb.from("membros").select("nome").order("nome",{ascending:true});MEMB=(m.data||[]).map(function(x){return x.nome;}).filter(Boolean);
+  document.getElementById("dlMemb").innerHTML=MEMB.map(function(n){return "<option value=\""+esc(n)+"\">";}).join("");
+  document.getElementById("st").style.display="none";document.getElementById("app").style.display="block";
+  var qs=new URLSearchParams(location.search),id=qs.get("id"),tipo=qs.get("tipo");
+  if(id&&SIMS.some(function(x){return x.id===id;})){abrirSim(id);return;}
+  if(tipo==="simulacao")MODO="S";if(tipo==="realizado"){MODO="P";var R=SIMS.filter(function(x){var d=x.dados||{};return d.kind==="consolidado"||d.status==="realizado";});if(R.length){abrirSim(R[0].id);}else{novaPrest();}return;}
+  if(tipo==="simulacao"){var F=SIMS.filter(function(x){var d=x.dados||{};return d.kind!=="consolidado"&&d.status!=="realizado";});if(F.length)abrirSim(F[0].id);else novaSim(true);return;}
+  if(tipo==="nova-prestacao"){novaPrest();return;}if(tipo==="relatorio"){novoCons();return;}MODO="P";var R2=SIMS.filter(function(x){return modoDe(x)==="P";});if(R2.length)abrirSim(R2[0].id);else novaPrest();}
+function rotulo(x){var d=x.dados||{};var k=d.kind==="consolidado"?"📑 ":(d.status==="realizado"?"✔ ":"🧮 ");return k+(x.titulo||"Sem título")+(x.data?(" · "+new Date(x.data+"T12:00:00").toLocaleDateString("pt-BR")):"");}
+function setModo(m){MODO=m;var a=document.getElementById("app");a.classList.toggle("modoS",m==="S");a.classList.toggle("modoP",m==="P");var bv=document.getElementById("bVoltar");if(bv){bv.href="painel-conselho.html?sec=eventos"+(m==="P"?"&tab=prestacao":"");bv.innerHTML=m==="P"?"&#8592; Voltar para a Prestação de contas":"&#8592; Voltar para Eventos";}document.querySelectorAll(".dtop a").forEach(function(a){a.href="painel-conselho.html?sec=eventos"+(m==="P"?"&tab=prestacao":"");});var t=document.querySelector(".dtop b");if(t)t.textContent=m==="S"?"Simular novo evento":"Prestação de contas dos eventos";document.title=(m==="S"?"Simular novo evento":"Prestação de contas")+" — Commanderie de Bordeaux";
+  shellEv(m,0);}
+function shellEv(m,k){var tt=document.querySelector(".ps-tt");if(!tt){if(k<40)setTimeout(function(){shellEv(MODO,k+1);},150);return;}
+  tt.textContent=m==="S"?"Simular novo evento":"Prestação de contas dos eventos";var tk=document.querySelector(".ps-tk");if(tk)tk.textContent="Eventos";
+  document.querySelectorAll(".ps-side a.ps-i").forEach(function(a){if(/sec=eventos/.test(a.getAttribute("href")||""))a.classList.add("on");});}
+function modoDe(x){var d=(x&&x.dados)||x||{};return (d.kind==="consolidado"||d.status==="realizado")?"P":"S";}
+function listaSel(){var g=function(f,t){var L=SIMS.filter(f);return L.length?("<optgroup label='"+t+"'>"+L.map(function(x){return "<option value='"+x.id+"'"+(CUR===x.id?" selected":"")+">"+esc(rotulo(x))+"</option>";}).join("")+"</optgroup>"):"";};
+  setModo(MODO);
+  document.getElementById("selSim").innerHTML=(CUR?"":"<option value=''>— "+(isCons()?"Novo relatório":(MODO==="S"?"Nova simulação":"Nova prestação de contas"))+" (ainda não salvo) —</option>")
+   +(MODO==="S"?g(function(x){return modoDe(x)==="S";},"Simulações de novos eventos"):
+     (g(function(x){return (x.dados||{}).kind!=="consolidado"&&(x.dados||{}).status==="realizado";},"Prestação de contas dos eventos")
+     +g(function(x){return (x.dados||{}).kind==="consolidado";},"Relatórios de vários eventos")));}
+function abrirSim(id){if(!id)return;if(SUJO&&!confirm("Há alterações não salvas. Abrir outra mesmo assim?")){listaSel();return;}var x=SIMS.find(function(s){return s.id===id;});if(!x)return;CUR=id;MODO=modoDe(x);var d=JSON.parse(JSON.stringify(x.dados||{}));S=Object.assign(d.kind==="consolidado"?novoC():novoS(),d);S.titulo=x.titulo;S.data=x.data||"";if(!S.ar)S.ar={mp:0,cp:0};SUJO=false;listaSel();render();}
+function novaSim(silent){if(!silent&&SUJO&&!confirm("Há alterações não salvas. Começar uma nova mesmo assim?"))return;MODO="S";CUR=null;S=novoS();SUJO=false;listaSel();render();}
+function novaPrest(){if(SUJO&&!confirm("Há alterações não salvas. Começar uma nova mesmo assim?"))return;MODO="P";CUR=null;S=novoS();S.status="realizado";S.imprevistos_pct=0;S.p={mp:0,cp:0,mc:0,cc:0};SUJO=false;listaSel();render();}
+function novoCons(){if(SUJO&&!confirm("Há alterações não salvas. Começar um novo relatório mesmo assim?"))return;MODO="P";CUR=null;S=novoC();SUJO=false;listaSel();render();}
+function duplicarSim(){S=JSON.parse(JSON.stringify(S));S.titulo=(S.titulo||"Simulação")+" (cópia)";CUR=null;SUJO=true;listaSel();render();msg("Cópia criada — ajuste e clique em Salvar.","#5b5446");}
+async function salvarSim(){if(!(S.titulo||"").trim()){msg("Dê um nome (item 1).","#8f1d24");var t=document.getElementById("f_titulo");if(t)t.focus();return;}
+  var d=JSON.parse(JSON.stringify(S));var rec={titulo:S.titulo.trim(),data:S.data||null,dados:d,updated_at:new Date().toISOString()};
+  var r=CUR?await sb.from("evento_simulacoes").update(rec).eq("id",CUR).select("*").single():await sb.from("evento_simulacoes").insert(rec).select("*").single();
+  if(r.error){msg("Erro: "+r.error.message,"#8f1d24");return;}
+  var x=r.data;SIMS=SIMS.filter(function(s){return s.id!==x.id;});SIMS.unshift(x);CUR=x.id;SUJO=false;listaSel();side();
+  var fz=await finReceitasPrest(x.id,S);msg(fz.erro?("Salvo, mas não lançou no Financeiro: "+fz.erro):("✔ Salvo"+(fz.n?(" · "+fz.n+" receita(s) no Financeiro"):"")),fz.erro?"#8f1d24":"#2f6b3a");}
+// As "Outras receitas" marcadas como já recebidas na prestação de contas entram no
+// Financeiro (tabela receitas). fonte = "prest:<id da prestação>:<linha>" — a cada
+// Salvar as linhas desta prestação são refeitas, então mudar ou desmarcar não duplica.
+// Categoria Contribuições (Eventos é reservado às inscrições e não entra no resumo).
+async function finReceitasPrest(id,X){try{
+  var del=await sb.from("receitas").delete().like("fonte","prest:"+id+":%");if(del.error)return {erro:del.error.message};
+  if(!X||X.status!=="realizado"||X.kind==="consolidado")return {n:0};
+  var ano=parseInt((""+(X.data||"")).slice(0,4),10)||new Date().getFullYear();
+  var L=[];(X.receitas||[]).forEach(function(r,i){var v=num(r.valor);if(r.recebido&&v>0)L.push({ano:ano,categoria:"Contribuições",descricao:((r.nome||"Receita").trim()||"Receita")+" · "+(X.titulo||"Evento"),valor:v,pago:true,fonte:"prest:"+id+":"+i});});
+  if(!L.length)return {n:0};var ins=await sb.from("receitas").insert(L);if(ins.error)return {erro:ins.error.message};return {n:L.length};
+}catch(e){return {erro:""+(e&&e.message||e)};}}
+async function excluirSim(){if(!CUR){novaSim(true);return;}if(!confirm("Excluir \""+S.titulo+"\"?"))return;var r=await sb.from("evento_simulacoes").delete().eq("id",CUR);if(r.error){msg("Erro: "+r.error.message,"#8f1d24");return;}await finReceitasPrest(CUR,null);SIMS=SIMS.filter(function(s){return s.id!==CUR;});SUJO=false;if(SIMS.length)abrirSim(SIMS[0].id);else novaSim(true);msg("Excluído.","#5b5446");}
+// ===== Lançar no Financeiro: receita dos participantes + despesas do evento (prestação de contas) =====
+// fonte = "prestfin:<id da prestação>:<linha>" em receitas, despesas e reembolso_gm — relançar refaz, não duplica.
+var LF_CATS=["Jantares e Confrarias","Aquisição de vinhos","Serviços de Sommeliers, Educadores e Tradutores","Material Didático e de Comunicação","Eventos ou Locação","Eventos Culturais","Recepção e Hospitalidade","Relações Públicas","Fotógrafo e Videomaker","Insígnias, Medalhas e Paramentos","Tributos sobre Importação / Frete","Taxas de Cartão e Boletos"];
+function lfCat(n){n=(n||"").toLowerCase();if(/gr[aá]fica|comunica/.test(n))return "Material Didático e de Comunicação";if(/loca[cç][aã]o|flores|decora/.test(n))return "Eventos ou Locação";if(/m[uú]sic/.test(n))return "Eventos Culturais";if(/fot[oó]g|v[ií]deo/.test(n))return "Fotógrafo e Videomaker";if(/sommelier|rolha/.test(n))return "Serviços de Sommeliers, Educadores e Tradutores";if(/frete|transporte/.test(n))return "Tributos sobre Importação / Frete";if(/brinde|medalha|diploma/.test(n))return "Insígnias, Medalhas e Paramentos";return "Jantares e Confrarias";}
+var LF=null;
+async function lancarFinanceiro(){if(!CUR){msg("Salve a prestação de contas antes de lançar no Financeiro.","#8f1d24");return;}if(SUJO){if(!confirm("Há alterações não salvas. Salvar agora e continuar?"))return;await salvarSim();if(SUJO)return;}
+  var C=calc(),X=S,EVL=evLig(X),ano=parseInt((""+(X.data||"")).slice(0,4),10)||new Date().getFullYear(),tit=(X.titulo||"Evento").trim(),dt=X.data?new Date(X.data+"T12:00:00").toLocaleDateString("pt-BR"):"";
+  var L=[];
+  var part=C.arrecReal-C.Ror;if(!EVL&&part>0.009)L.push({t:"r",desc:tit+(dt?" "+dt:"")+" — pagamentos dos participantes",cat:"Eventos (fora do site)",v:Math.round(part*100)/100});
+  if(C.rest>0.009)L.push({t:"d",desc:(C.fech?"Restaurante":"Jantar ("+C.P+" pessoas)")+(X.local?" · "+X.local:"")+" — "+tit,cat:"Jantares e Confrarias",v:Math.round(C.rest*100)/100});
+  (X.custos||[]).forEach(function(c){var v=num(c.valor)*(c.modo==="pessoa"?C.P:1);if(v>0.009)L.push({t:"d",desc:(c.nome||"Custo")+" — "+tit,cat:lfCat(c.nome),v:Math.round(v*100)/100});});
+  if(C.impr>0.009)L.push({t:"d",desc:"Imprevistos — "+tit,cat:"Jantares e Confrarias",v:Math.round(C.impr*100)/100});
+  var vAd=0;(X.vinhos||[]).forEach(function(w){var v=(w.qtd||0)*num(w.preco);if(w.pago||!(v>0))return;if(w.adega){vAd+=v;return;}L.push({t:"d",desc:"Vinho "+(w.nome||"")+" ("+w.qtd+" gf) — "+tit,cat:"Aquisição de vinhos",v:Math.round(v*100)/100});});
+  if(vAd>0.009)L.push({t:"d",desc:"Vinhos da Adega ("+(X.vinhos||[]).filter(function(w){return w.adega&&!w.pago;}).map(function(w){return w.nome;}).slice(0,3).join(", ")+") — "+tit,cat:"Aquisição de vinhos",v:Math.round(vAd*100)/100,adega:1});
+  // despesas que já existem no Financeiro (mesmo ano e valor, lançadas à mão) não são lançadas de novo
+  var ex=await sb.from("despesas").select("id,valor,pago,descricao,categoria,fonte").eq("ano",ano);var EX=ex.error?[]:(ex.data||[]),semFonte=!ex.error;
+  if(ex.error){var ex2=await sb.from("despesas").select("id,valor,pago,descricao,categoria").eq("ano",ano);EX=ex2.data||[];}
+  var usados={};L.forEach(function(l){if(l.t!=="d")return;var m=EX.find(function(e){return !usados[e.id]&&!(e.fonte&&(""+e.fonte).indexOf("prestfin:"+CUR+":")===0)&&Math.abs((Number(e.valor)||0)-l.v)<0.01;});if(m){usados[m.id]=1;l.ja=m;}});
+  LF={L:L,ano:ano,id:CUR,semFonte:!semFonte};
+  var box=document.getElementById("mLF");if(!box){box=document.createElement("div");box.id="mLF";box.style.cssText="position:fixed;inset:0;background:rgba(20,29,56,.55);z-index:10050;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;";document.body.appendChild(box);}box.style.display="flex";
+  var inp="padding:6px 8px;border:1px solid #ddd0ad;border-radius:8px;font-size:13px;width:100%;box-sizing:border-box;";
+  var lin=L.map(function(l,k){var R=l.t==="r";return "<tr style='border-top:1px solid #eee3c8;'><td style='padding:6px;'><input type='checkbox' id='lfOk"+k+"' "+(l.ja||l.adega?"":"checked")+"></td><td style='padding:6px;'><span style='font-size:11px;letter-spacing:1px;color:"+(R?"#2f6b3a":"#8f1d24")+";'>"+(R?"RECEITA":"DESPESA")+"</span><input id='lfD"+k+"' value=\""+esc(l.desc)+"\" style='"+inp+"'>"+(l.adega&&!l.ja?"<div style='font-size:11.5px;color:#8a6a1f;margin-top:3px;'>Vinhos da Adega: marque só se a compra deles <b>ainda não</b> foi lançada como despesa no Financeiro (senão conta duas vezes).</div>":"")+(l.ja?"<div style='font-size:11.5px;color:#8a6a1f;margin-top:3px;'>Já existe no Financeiro: “"+esc(l.ja.descricao||l.ja.categoria||"")+"” ("+(l.ja.pago?"paga":"a pagar")+") — não lança de novo"+(l.ja.pago?"":"; pague por lá")+".</div>":"")+"</td>"
+    +"<td style='padding:6px;width:190px;'>"+(R?"<div style='font-size:12.5px;'>Eventos (fora do site)</div>":"<select id='lfC"+k+"' style='"+inp+"'>"+LF_CATS.map(function(c){return "<option"+(c===l.cat?" selected":"")+">"+c+"</option>";}).join("")+"</select>")+"</td>"
+    +"<td style='padding:6px;width:120px;'><input id='lfV"+k+"' value='"+l.v.toFixed(2).replace(".",",")+"' style='"+inp+"text-align:right;'></td>"
+    +"<td style='padding:6px;width:150px;'>"+(R?"<span style='font-size:12.5px;'>recebido</span>":"<select id='lfQ"+k+"' style='"+inp+"'><option value='cdb'>Paga pela Commanderie</option><option value='manu'>Paga pelo Manu</option><option value='luli'>Paga pelo Luli</option><option value='apagar'>A pagar</option></select>")+"</td></tr>";}).join("");
+  box.innerHTML="<div style='background:#fffdf7;border-radius:14px;max-width:980px;width:100%;padding:18px 20px;margin:auto;font-family:Arial,sans-serif;'><h3 style='font-family:Georgia,serif;color:#1e2a56;font-weight:normal;margin:0 0 4px;'>&#128228; Lançar no Financeiro · "+esc(tit)+"</h3>"
+   +"<div style='font-size:12.5px;color:#8a8270;'>Ano "+ano+". Confira, desmarque o que não deve entrar e clique em Lançar. Se lançar de novo depois de corrigir a prestação, os lançamentos desta prestação são refeitos (não duplicam).</div>"
+   +(EVL?"<div style='font-size:12.5px;color:#5b5446;margin-top:6px;'>Os pagamentos dos participantes vêm das reservas do evento do calendário (Confirmar pagamento) — não entram aqui.</div>":"")
+   
+   +(L.some(function(l){return l.ja;})?"<div style='font-size:12.5px;color:#8a6a1f;margin-top:6px;'>Linhas com o mesmo valor de uma despesa já lançada vêm desmarcadas.</div>":"")
+   +"<div style='overflow-x:auto;margin-top:10px;'><table style='width:100%;border-collapse:collapse;font-size:13px;'><tbody>"+(lin||"<tr><td>Nada para lançar.</td></tr>")+"</tbody></table></div>"
+   +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;'><button class='btn v' onclick='lfConfirmar()'>Lançar no Financeiro</button><button class='btn' style='background:transparent;color:#1e2a56;border:1.5px solid #b08a3a;' onclick=\"document.getElementById('mLF').style.display='none'\">Cancelar</button><span id='lfMsg' style='font-size:13px;'></span></div></div>";}
+async function lfConfirmar(){var N=LF;if(!N)return;var m=document.getElementById("lfMsg"),R=[],D=[],G=[];
+  for(var k=0;k<N.L.length;k++){if(!document.getElementById("lfOk"+k).checked)continue;var l=N.L[k],v=num(document.getElementById("lfV"+k).value),desc=document.getElementById("lfD"+k).value.trim()||l.desc,f="prestfin:"+N.id+":"+k;if(!(v>0))continue;v=Math.round(v*100)/100;
+    if(l.t==="r")R.push({ano:N.ano,categoria:"Eventos (fora do site)",descricao:desc,valor:v,pago:true,fonte:f});
+    else{var q=document.getElementById("lfQ"+k).value,cat=document.getElementById("lfC"+k).value;D.push({ano:N.ano,categoria:cat,descricao:desc,valor:v,pago:q!=="apagar",fonte:f});if(q==="manu"||q==="luli")G.push({pessoa:q,tipo:"adiantamento",data:new Date().toISOString().slice(0,10),valor:v,descricao:"Despesa paga pel"+(q==="manu"?"o Manu":"o Luli")+": "+cat+" — "+desc,fonte:f});}}
+  m.style.color="#8a8270";m.textContent="Lançando…";var pre="prestfin:"+N.id+":%";
+  var d1=await sb.from("receitas").delete().like("fonte",pre),d2=await sb.from("despesas").delete().like("fonte",pre),d3=await sb.from("reembolso_gm").delete().like("fonte",pre);
+  var e=[d1,d2,d3].map(function(x){return x.error&&x.error.message;}).filter(Boolean)[0];
+  if(e){m.style.color="#8f1d24";m.textContent=/fonte/.test(e)?"Rode antes o SQL eventos_no_financeiro.sql no Supabase.":"Erro: "+e;return;}
+  var ins=[R.length?sb.from("receitas").insert(R):null,D.length?sb.from("despesas").insert(D):null,G.length?sb.from("reembolso_gm").insert(G):null];
+  for(var i=0;i<ins.length;i++){if(!ins[i])continue;var r=await ins[i];if(r.error){m.style.color="#8f1d24";m.textContent="Erro: "+r.error.message;return;}}
+  document.getElementById("mLF").style.display="none";msg("✔ No Financeiro: "+R.length+" receita(s) e "+D.length+" despesa(s)"+(G.length?" ("+G.length+" a reembolsar)":""),"#2f6b3a");}
+function msg(t,c){var m=document.getElementById("msg");m.style.color=c||"#5b5446";m.textContent=t;clearTimeout(window._mt);window._mt=setTimeout(function(){m.textContent="";},4000);}
+// ---------- edição ----------
+function set(path,v,re){var o=S,k=path.split(".");for(var i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v;SUJO=true;if(re)render();else side();}
+function evSel(){var R=window.EVPEND&&EVPEND.daPrest?EVPEND:null;if(!R)return "";var L=[];try{L=Object.values(EVPEND._todos?EVPEND._todos():{});}catch(e){}
+  var lig=evLig(S);var auto=!S.evento_id;
+  return "<label class='l' style='grid-column:1/-1;'><span>Evento do calendário · quem ainda não pagou vem de lá</span><select class='inp' onchange=\"set('evento_id',this.value||null,1)\"><option value=''>"+(auto?(lig?("Automático pela data: "+esc(lig.titulo||"")):"Automático pela data (nenhum evento nesta data)"):"Automático pela data")+"</option>"
+    +L.sort(function(a,b){return (""+b.data).localeCompare(""+a.data);}).map(function(e){return "<option value='"+esc(e.id)+"'"+(S.evento_id===e.id?" selected":"")+">"+esc((e.data?e.data.split("-").reverse().join("/")+" · ":"")+(e.titulo||""))+"</option>";}).join("")+"</select>"
+    +(lig?("<small style='display:block;color:#5b5446;margin-top:4px;'>"+(lig.nomes.length?("Ainda não pagaram: "+esc(lig.nomes.join(", "))):"Todos já pagaram ✔")+"</small>"):"")+"</label>";}
+function stepper(path,val,sm){return "<span class='st"+(sm?" sm":"")+"'><button type='button' onclick=\"stp('"+path+"',-1)\">−</button><input inputmode='numeric' value='"+(val||0)+"' oninput=\"set('"+path+"',Math.max(0,parseInt(this.value,10)||0))\" onblur='render()'><button type='button' onclick=\"stp('"+path+"',1)\">+</button></span>";}
+function stp(path,d){var o=S,k=path.split(".");for(var i=0;i<k.length-1;i++)o=o[k[i]];var n=Math.max(0,(parseInt(o[k[k.length-1]],10)||0)+d);o[k[k.length-1]]=n;SUJO=true;render();}
+function money(path,val,w){return "<span class='money'><input class='inp' inputmode='decimal' value='"+fv(val)+"' placeholder='0,00' style='"+(w?("width:"+w+"px;"):"")+"' oninput=\"set('"+path+"',num(this.value))\" onblur='render()'></span>";}
+function seg(path,val,opts){return "<span class='seg'>"+opts.map(function(o){return "<button type='button' class='"+(val===o[0]?"on":"")+"' onclick=\"set('"+path+"','"+o[0]+"',1)\">"+o[1]+"</button>";}).join("")+"</span>";}
+function render(){var _b=document.getElementById("btnLF");if(_b)_b.style.display=(!isCons()&&S&&S.status==="realizado")?"":"none";if(isCons()){renderCons();return;}
+  var C=calc();var p=S.p,real=S.status==="realizado";var h="";var n=0;function I(){n++;return "<i>"+n+"</i>";}
+  document.getElementById("h1").textContent=real?"Prestação de contas do evento":"Simulação de custo do evento";
+  document.getElementById("h1s").textContent=real?"Despesas e recebimentos do evento realizado. Mude qualquer número para ver como ficaria.":"Preencha os custos e as pessoas — o sistema calcula o rateio necessário para cobrir todas as despesas.";
+  h+="<div class='sec'><h2>"+I()+"Evento</h2><div class='d'>Nome, data e tipo do evento.</div>"+(real?"":"<div style='margin:0 0 10px;'><button class='btn g' style='font-size:12.5px;padding:6px 12px;' onclick='passarPrest()'>✔ O evento aconteceu? Passar para a prestação de contas</button></div>")+"<div class='f2'>"
+    +"<label class='l' style='grid-column:1/-1;'><span>Nome do evento *</span><input class='inp' id='f_titulo' value='"+esc(S.titulo)+"' placeholder='Ex.: Capítulo XI · Jantar de entronização' oninput=\"set('titulo',this.value)\"></label>"
+    +"<label class='l'><span>Data</span><input class='inp' type='date' value='"+esc(S.data)+"' oninput=\"set('data',this.value)\"></label>"
+    +"<label class='l'><span>Tipo</span><select class='inp' onchange=\"set('tipo',this.value,1)\">"+["Jantar","Almoço","Degustação","Coquetel"].map(function(t){return "<option"+(S.tipo===t?" selected":"")+">"+t+"</option>";}).join("")+"</select></label>"
+    +"<label class='l' style='grid-column:span 2;'><span>Local / restaurante</span><input class='inp' value='"+esc(S.local)+"' placeholder='Ex.: Piselli Boa Vista' oninput=\"set('local',this.value)\"></label>"
+    +(real?evSel():"")+"</div></div>";
+  var EVL=evLig(S);
+  function arBox(k){if(!real)return "";if(EVL)return "<div class='arx' title='"+esc(EVL.nomes.join(", "))+"'>ainda não pagaram <b>"+(EVL[k]||0)+"</b> <small style='color:#8a8270;'>· pelo evento</small></div>";return "<div class='arx'>ainda não pagaram "+stepper("ar."+k,(S.ar||{})[k],1)+"</div>";}
+  h+="<div class='sec'><h2>"+I()+"Pessoas</h2><div class='d'>"+(real?"Quem veio. Use − e + para ver como ficaria com um membro ou convidado a mais ou a menos.":"Quantas pessoas devem vir. Use − e + para simular mais ou menos gente.")+"</div><div class='pp'>"
+    +"<div class='pc pg'><b>Membros que pagam</b><small>pagam o valor de membro</small>"+stepper("p.mp",p.mp)+arBox("mp")+"</div>"
+    +"<div class='pc pg'><b>Convidados que pagam</b><small>pagam o valor de convidado</small>"+stepper("p.cp",p.cp)+arBox("cp")+"</div>"
+    +"<div class='pc co'><b>Membros / Conselho que não pagam</b><small>Grão-Mestre, Mestres, anfitrião…</small>"+stepper("p.mc",p.mc)+"</div>"
+    +"<div class='pc co'><b>Convidados que não pagam</b><small>cortesia: palestrante, imprensa, produtor…</small>"+stepper("p.cc",p.cc)+"</div>"
+    +"</div><div class='sub2'><span>Total de pessoas no evento</span><b>"+C.P+" pessoas · "+C.pag+" pagantes · "+(C.P-C.pag)+" cortesias</b></div></div>";
+  h+="<div class='sec'><h2>"+I()+esc(S.tipo)+" (restaurante)</h2><div class='d'>Preço por pessoa (conta todas as pessoas, inclusive cortesias) ou valor fechado da conta.</div><div style='margin-bottom:10px;'>"+seg("rest_modo",S.rest_modo,[["pessoa","Preço por pessoa"],["fechado","Valor fechado"]])+"</div><div class='f2'>"
+    +(C.fech?("<label class='l'><span>Valor total da conta</span>"+money("rest_total",S.rest_total,170)+"</label>"):("<label class='l'><span>Preço por pessoa</span>"+money("preco_pessoa",S.preco_pessoa,150)+"</label><label class='l'><span>Taxa de serviço (%)</span><input class='inp' inputmode='decimal' value='"+num(S.servico_pct)+"' oninput=\"set('servico_pct',num(this.value))\" onblur='render()' style='width:90px;'></label>"))
+    +"</div><div class='sub2'><span>"+(C.fech?"Valor fechado":(brl(C.porPessoaRest)+" × "+C.P+" pessoas"))+"</span><b>"+brl(C.rest)+"</b></div></div>";
+  h+="<div class='sec'><h2>"+I()+"Vinhos</h2><div class='d'>Acrescente os vinhos. Pode puxar da Adega da Commanderie (já vem com o valor de aquisição) ou digitar outro.</div>";
+  h+=S.vinhos.length?("<table><thead><tr><th>Vinho</th><th>Garrafas</th><th>Preço/gf</th><th class='n'>Total</th><th></th></tr></thead><tbody>"+S.vinhos.map(function(v,i){return "<tr><td><input class='inp' value='"+esc(v.nome)+"' placeholder='Nome do vinho' oninput=\"set('vinhos."+i+".nome',this.value)\" style='width:100%;min-width:150px;'>"+(v.adega?("<div class='tag'>da Adega · "+v.est+" em estoque"+(v.qtd>v.est?" <b style='color:#8f1d24;'>· mais do que tem!</b>":"")+"</div>"):"")+"<label class='tag' style='display:inline-flex;gap:4px;align-items:center;cursor:pointer;margin-top:3px;'><input type='checkbox' "+(v.pago?"checked":"")+" onchange=\"set('vinhos."+i+".pago',this.checked,1)\" style='width:auto;'> já pago (não entra no custo)</label></td><td>"+stepper("vinhos."+i+".qtd",v.qtd,1)+"</td><td>"+money("vinhos."+i+".preco",v.preco,110)+"</td><td class='n'>"+(v.pago?"<span class='tag'>já pago</span>":brl((v.qtd||0)*num(v.preco)))+"</td><td><button class='x' title='Tirar' onclick='S.vinhos.splice("+i+",1);SUJO=true;render()'>×</button></td></tr>";}).join("")+"</tbody></table>"):"";
+  var _dif=(S.vinhos||[]).filter(function(v){if(!v.adega)return false;var a=ADEGA.find(function(x){return ""+x.id===""+v.adega;});return a&&a.valor_unit!=null&&Math.abs(Number(a.valor_unit)-num(v.preco))>0.009;}).length;
+  if(_dif)h+="<div style='margin-top:10px;padding:9px 12px;border-radius:9px;background:#fbf6ea;border:1px solid #ddd0ad;font-size:13px;color:#5b5446;'>"+_dif+" vinho(s) da Adega com preço diferente do atual na Adega (por exemplo, depois de diluir os impostos da nota). <button class='add' style='margin-left:6px;' onclick='atualizarPrecosAdega()'>&#8635; Atualizar preços da Adega</button></div>";
+  h+="<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;'><button class='add' onclick=\"S.vinhos.push({nome:'',qtd:6,preco:0});SUJO=true;render()\">+ Vinho</button>"
+    +(ADEGA.length?("<select class='inp' onchange='daAdega(this.value);this.value=\"\"' style='max-width:320px;'><option value=''>+ Vinho da Adega…</option>"+ADEGA.map(function(v){return "<option value='"+v.id+"'>"+esc(v.nome+(v.formato&&v.formato!=="750 mL"?(" "+v.formato):"")+(v.safra?(" "+v.safra):""))+" · "+v.est+" gf"+(v.valor_unit!=null?(" · "+brl(v.valor_unit)):"")+"</option>";}).join("")+"</select>"):"")+"</div>";
+  h+="<div class='sub2'><span>"+C.garr+" garrafas"+(C.P&&C.garr?(" · "+(C.garr/C.P).toLocaleString("pt-BR",{maximumFractionDigits:2})+" garrafa por pessoa"):"")+"</span><b>"+brl(C.vin)+"</b></div></div>";
+  h+="<div class='sec'><h2>"+I()+"Outros custos</h2><div class='d'>Deixe em branco o que não tiver. Escolha se o valor é fixo ou por pessoa. Pode acrescentar outros.</div><table><tbody>"+S.custos.map(function(c,i){return "<tr><td><input class='inp' value='"+esc(c.nome)+"' oninput=\"set('custos."+i+".nome',this.value)\" style='width:100%;min-width:160px;'></td><td>"+money("custos."+i+".valor",c.valor,120)+"</td><td><select class='inp' onchange=\"set('custos."+i+".modo',this.value,1)\" style='font-size:12.5px;'><option value='fixo'"+(c.modo!=="pessoa"?" selected":"")+">valor fixo</option><option value='pessoa'"+(c.modo==="pessoa"?" selected":"")+">por pessoa</option></select></td><td class='n'>"+(num(c.valor)?brl(c.modo==="pessoa"?num(c.valor)*C.P:num(c.valor)):"<span class='tag'>—</span>")+"</td><td><button class='x' title='Tirar' onclick='S.custos.splice("+i+",1);SUJO=true;render()'>×</button></td></tr>";}).join("")+"</tbody></table>"
+    +"<div style='display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;'><button class='add' onclick=\"S.custos.push({nome:'',valor:0,modo:'fixo'});SUJO=true;render()\">+ Outro custo</button>"
+    +"<label style='display:flex;align-items:center;gap:6px;font-size:13px;color:#5b5446;'>Reserva para imprevistos <input class='inp' inputmode='decimal' value='"+num(S.imprevistos_pct)+"' oninput=\"set('imprevistos_pct',num(this.value))\" onblur='render()' style='width:60px;'> %</label></div>"
+    +"<div class='sub2'><span>Outros custos</span><b>"+brl(C.outros+C.impr)+"</b></div></div>";
+  h+="<div class='sec'><h2>"+I()+"Outras receitas <span class='tag' style='font-family:Arial;'>(opcional)</span></h2><div class='d'>Patrocínio, participação dos produtores, anuidades recebidas no evento, venda de vinhos…</div>"
+    +(S.receitas.length?("<table><tbody>"+S.receitas.map(function(r,i){return "<tr><td><input class='inp' value='"+esc(r.nome)+"' placeholder='Descrição' oninput=\"set('receitas."+i+".nome',this.value)\" style='width:100%;min-width:160px;'></td><td>"+money("receitas."+i+".valor",r.valor,120)+"</td><td>"+(real?("<label class='tag' style='display:inline-flex;gap:4px;align-items:center;cursor:pointer;'><input type='checkbox' "+(r.recebido?"checked":"")+" onchange=\"set('receitas."+i+".recebido',this.checked,1)\" style='width:auto;'> já recebido</label>"):"")+"</td><td><button class='x' onclick='S.receitas.splice("+i+",1);SUJO=true;render()'>×</button></td></tr>";}).join("")+"</tbody></table>"):"")
+    +"<div style='margin-top:8px;'><button class='add' onclick=\"S.receitas.push({nome:'',valor:0,recebido:"+(real?"true":"false")+"});SUJO=true;render()\">+ Receita</button></div>"+(C.Ro?("<div class='sub2'><span>Outras receitas</span><b>"+brl(C.Ro)+"</b></div>"):"")+"</div>";
+  var sugM=arred(C.nec,C.ar),sugI=arred(C.igual,C.ar);
+  h+="<div class='sec'><h2>"+I()+(real?"Valores cobrados":"Rateio (quanto cobrar)")+"</h2><div class='d'>"+(real?"Quanto pagou cada membro e cada convidado.":"Coloque o valor do convidado; o sistema mostra quanto o membro precisa pagar para cobrir tudo.")+"</div><div class='f2'>"
+    +"<label class='l'><span>Valor por membro</span>"+money("valor_membro",S.valor_membro,150)+"</label>"
+    +"<label class='l'><span>Valor por convidado</span>"+money("valor_convidado",S.valor_convidado,150)+"</label>"
+    +"<label class='l'><span>Nome na prestação de contas</span><input class='inp' value='"+esc(S.rot_m||"")+"' placeholder='Membros (ex.: Mestres)' oninput=\"set('rot_m',this.value)\"></label><label class='l'><span>Arredondar para cima de</span><select class='inp' onchange=\"set('arred',Number(this.value),1)\">"+[1,10,50,100].map(function(a){return "<option value='"+a+"'"+(num(S.arred)===a?" selected":"")+">R$ "+a+"</option>";}).join("")+"</select></label></div>"
+    +"<div style='margin-top:12px;display:grid;gap:8px;'>"
+    +"<div class='pc pg' style='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;'><span><b>Para cobrir tudo, o membro precisaria pagar</b><small style='margin:0;'>com convidado a "+brl0(C.vc)+(C.Ro?(" e "+brl0(C.Ro)+" de outras receitas"):"")+"</small></span><span><b style='font-family:Georgia,serif;font-size:22px;display:inline;'>"+(p.mp?brl0(sugM):"—")+"</b> "+(p.mp?"<button class='btn v' style='padding:6px 12px;font-size:12.5px;margin-left:6px;' onclick='usar("+sugM+",null)'>usar</button>":"")+"</span></div>"
+    +"<div class='pc' style='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;'><span><b>Ou mesmo valor para todos que pagam</b><small style='margin:0;'>membro e convidado iguais</small></span><span><b style='font-family:Georgia,serif;font-size:22px;display:inline;'>"+(C.pag?brl0(sugI):"—")+"</b> "+(C.pag?"<button class='btn g' style='padding:6px 12px;font-size:12.5px;margin-left:6px;' onclick='usar("+sugI+","+sugI+")'>usar</button>":"")+"</span></div></div>";
+  var lin=[],base=p.mp||0,ini=Math.max(1,base-8);for(var m=ini;m<=base+8;m+=2)lin.push(m);if(lin.indexOf(base)<0&&base>0){lin.push(base);lin.sort(function(a,b){return a-b;});}
+  h+="<div style='margin-top:14px;'><b style='font-size:13px;color:var(--navy);'>E se vierem mais ou menos membros?</b><div class='hint'>Mantendo os convidados e as cortesias. A linha destacada é a situação atual.</div><table class='sens' style='margin-top:6px;'><thead><tr><th>Membros que pagam</th><th class='n'>Pessoas</th><th class='n'>Custo total</th><th class='n'>Membro precisaria pagar</th><th class='n'>Resultado com "+brl0(C.vm)+"</th></tr></thead><tbody>"
+    +lin.map(function(mm){var X=JSON.parse(JSON.stringify(S));X.p.mp=mm;X.status="simulacao";var c=calc(X);return "<tr"+(mm===base?" class='me'":"")+"><td>"+mm+"</td><td class='n'>"+c.P+"</td><td class='n'>"+brl0(c.total)+"</td><td class='n'>"+brl0(arred(c.nec,c.ar))+"</td><td class='n "+(c.resultado>=0?"ok":"bad")+"'>"+(c.resultado>=0?"+ ":"− ")+brl0(Math.abs(c.resultado))+"</td></tr>";}).join("")+"</tbody></table></div></div>";
+  var cnt={mp:0,cp:0,mc:0,cc:0};S.lista.forEach(function(x){cnt[x.cat]=(cnt[x.cat]||0)+1;});
+  h+="<div class='sec'><h2>"+I()+"Lista de presença <span class='tag' style='font-family:Arial;'>(opcional)</span></h2><div class='d'>Coloque os nomes. Ao digitar, os membros aparecem na lista. Sai impressa junto.</div>"
+    +(S.lista.length?("<table><tbody>"+S.lista.map(function(x,i){return "<tr><td style='width:28px;color:#9a937f;'>"+(i+1)+"</td><td><input class='inp' list='dlMemb' value='"+esc(x.nome)+"' oninput=\"set('lista."+i+".nome',this.value)\" style='width:100%;min-width:160px;'></td><td><select class='inp' onchange=\"set('lista."+i+".cat',this.value,1)\" style='font-size:12.5px;'>"+Object.keys(CATS).map(function(k){return "<option value='"+k+"'"+(x.cat===k?" selected":"")+">"+CATS[k]+"</option>";}).join("")+"</select></td><td><input class='inp' value='"+esc(x.obs||"")+"' placeholder='obs. / restrição' oninput=\"set('lista."+i+".obs',this.value)\" style='width:100%;min-width:110px;'></td><td><button class='x' onclick='S.lista.splice("+i+",1);SUJO=true;render()'>×</button></td></tr>";}).join("")+"</tbody></table>"):"")
+    +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;'><input class='inp' id='lNome' list='dlMemb' placeholder='Nome' style='flex:1;min-width:170px;' onkeydown=\"if(event.key==='Enter')addLista()\"><select class='inp' id='lCat'>"+Object.keys(CATS).map(function(k){return "<option value='"+k+"'>"+CATS[k]+"</option>";}).join("")+"</select><button class='add' onclick='addLista()'>+ Acrescentar</button></div>"
+    +(S.lista.length?("<div class='sub2' style='flex-wrap:wrap;'><span>"+Object.keys(CATS).map(function(k){return "<span class='cat c-"+k+"'>"+CATS[k].replace(/ \(.*/,"")+(k==="mc"||k==="cc"?" cortesia":"")+": "+cnt[k]+"</span>";}).join(" ")+"</span><button class='btn g' style='padding:6px 12px;font-size:12.5px;' onclick='usarLista()'>Usar estas quantidades em Pessoas</button></div>"):"")+"</div>";
+  h+="<div class='sec'><h2>"+I()+"Observações</h2><textarea class='inp' rows='3' style='width:100%;' placeholder='Ex.: menu, horário, combinado com o restaurante…' oninput=\"set('obs',this.value)\">"+esc(S.obs||"")+"</textarea></div>";
+  document.getElementById("form").innerHTML=h;side();}
+function side(){if(isCons()){sideCons();return;}var C=calc(),p=S.p;
+  var h="<div class='res'><h3>Custo do evento</h3>"
+    +"<div class='row'><span>"+esc(S.tipo)+" ("+C.P+" pessoas)</span><b>"+brl(C.rest)+"</b></div>"
+    +(C.vin||C.garr?("<div class='row'><span>Vinhos"+(C.garr?(" ("+C.garr+" gf)"):"")+"</span><b>"+brl(C.vin)+"</b></div>"):"")
+    +"<div class='row'><span>Outros custos</span><b>"+brl(C.outros)+"</b></div>"
+    +(C.impr?("<div class='row'><span>Imprevistos ("+num(S.imprevistos_pct)+"%)</span><b>"+brl(C.impr)+"</b></div>"):"")
+    +"<div class='row tot'><span>Total</span><b>"+brl(C.total)+"</b></div>"
+    +"<div style='font-size:12px;color:#c9c3d8;margin-top:4px;'>"+brl(C.porPessoa)+" por pessoa presente</div></div>";
+  if(C.real){h+="<div class='big'><div class='k'>Recebimentos</div><div style='display:flex;justify-content:space-between;font-size:14px;margin-top:6px;'><span>Recebido</span><b>"+brl(C.arrecReal)+"</b></div><div style='display:flex;justify-content:space-between;font-size:14px;'><span>Com valores a receber</span><b>"+brl(C.arrec)+"</b></div>"
+      +"<div style='margin-top:10px;' class='k'>Saldo realizado</div><div class='v "+(C.resultadoReal>=0?"ok":"bad")+"'>"+sbrl(C.resultadoReal)+"</div><div class='k' style='margin-top:6px;'>Com valores a receber</div><div class='v "+(C.resultado>=0?"ok":"bad")+"' style='font-size:22px;'>"+sbrl(C.resultado)+"</div></div>";}
+  else{h+="<div class='big'><div class='k'>Membro precisa pagar</div><div class='v'>"+(p.mp?brl0(arred(C.nec,C.ar)):"—")+"</div><div class='hint'>com "+(p.cp||0)+" convidado(s) a "+brl0(C.vc)+" e "+((p.mc||0)+(p.cc||0))+" cortesia(s)</div></div>";
+    h+="<div class='big'><div class='k'>Com os valores escolhidos</div><div class='hint' style='margin:4px 0 6px;'>"+(p.mp||0)+" membros × "+brl0(C.vm)+" + "+(p.cp||0)+" convidados × "+brl0(C.vc)+(C.Ro?(" + "+brl0(C.Ro)+" outras receitas"):"")+"</div>"
+    +"<div style='display:flex;justify-content:space-between;font-size:14px;'><span>Arrecadação</span><b>"+brl(C.arrec)+"</b></div><div style='display:flex;justify-content:space-between;font-size:14px;'><span>Custo total</span><b>"+brl(C.total)+"</b></div>"
+    +"<div style='margin-top:8px;'>"+(C.vm||C.vc?("<span class='pill "+(C.resultado>=0?"ok":"bad")+"'>"+(C.resultado>=0?"✔ Cobre tudo · sobra ":"✖ Falta ")+brl(Math.abs(C.resultado))+"</span>"):"<span class='hint'>Coloque o valor do membro e do convidado.</span>")+"</div>"
+    +(C.minM&&C.vm?("<div class='hint' style='margin-top:8px;'>Para fechar a conta a "+brl0(C.vm)+", precisa de no mínimo <b style='color:var(--navy);'>"+C.minM+" membros pagantes</b>"+(p.mp>=C.minM?" ✔":" (hoje: "+(p.mp||0)+")")+".</div>"):(C.vm&&C.vm<=C.custoVar?"<div class='hint bad' style='margin-top:8px;'>O valor do membro é menor que o custo de cada pessoa ("+brl0(C.custoVar)+"): quanto mais gente, maior o prejuízo.</div>":""))+"</div>";}
+  h+="<button class='btn v' style='width:100%;' onclick='salvarSim()'>&#128190; Salvar</button>"+(S.status==="realizado"?"<button class='btn' style='width:100%;margin-top:8px;' onclick='lancarFinanceiro()'>&#128228; Lançar no Financeiro</button>":"")+(SUJO?"<div class='hint' style='text-align:center;margin-top:6px;color:#b06a1f;'>alterações ainda não salvas</div>":"");
+  document.getElementById("side").innerHTML=h;}
+function passarPrest(){if(!confirm("Passar \""+(S.titulo||"este evento")+"\" para a Prestação de contas? Depois coloque os valores reais e quem ainda não pagou."))return;S.status="realizado";S.imprevistos_pct=0;MODO="P";SUJO=true;listaSel();render();msg("Agora é prestação de contas — ajuste e clique em Salvar.","#2f6b3a");}
+function usar(m,c){S.valor_membro=m;if(c!=null)S.valor_convidado=c;SUJO=true;render();}
+function atualizarPrecosAdega(){var n=0;(S.vinhos||[]).forEach(function(v){if(!v.adega)return;var a=ADEGA.find(function(x){return ""+x.id===""+v.adega;});if(a&&a.valor_unit!=null&&Math.abs(Number(a.valor_unit)-num(v.preco))>0.009){v.preco=Number(a.valor_unit);v.est=a.est;n++;}});if(n){SUJO=true;render();}alert(n?("Preço atualizado em "+n+" vinho(s). Não esqueça de salvar o evento."):"Os preços já estão iguais aos da Adega.");}
+function daAdega(id){var v=ADEGA.find(function(x){return ""+x.id===""+id;});if(!v)return;S.vinhos.push({nome:v.nome+(v.formato&&v.formato!=="750 mL"?(" "+v.formato):"")+(v.safra?(" "+v.safra):""),qtd:Math.min(6,v.est),preco:v.valor_unit!=null?Number(v.valor_unit):0,adega:v.id,est:v.est});SUJO=true;render();}
+function addLista(){var n=document.getElementById("lNome").value.trim();if(!n)return;var c=document.getElementById("lCat").value;S.lista.push({nome:n,cat:c});SUJO=true;render();var i=document.getElementById("lNome");i.focus();document.getElementById("lCat").value=c;}
+function usarLista(){var c={mp:0,cp:0,mc:0,cc:0};S.lista.forEach(function(x){c[x.cat]=(c[x.cat]||0)+1;});S.p=c;SUJO=true;render();msg("Quantidades atualizadas pela lista.","#2f6b3a");}
+window.addEventListener("beforeunload",function(e){if(SUJO){e.preventDefault();e.returnValue="";}});
+// ---------- relatório de vários eventos ----------
+function evsCons(){return (S.ids||[]).map(function(id){var x=SIMS.find(function(s){return s.id===id;});if(!x)return null;var d=Object.assign(novoS(),JSON.parse(JSON.stringify(x.dados||{})));d.titulo=x.titulo;d.data=x.data||"";if(!d.ar)d.ar={mp:0,cp:0};return d;}).filter(Boolean).sort(function(a,b){return (""+a.data).localeCompare(""+b.data);});}
+function calcCons(){var E=evsCons().map(function(d){return {d:d,C:calc(d)};});var tD=0,tR=0,tA=0;E.forEach(function(e){tD+=e.C.total;tR+=(e.C.real?e.C.arrecReal:e.C.arrec);tA+=e.C.arrec;});var aj=0,ajR=0;(S.ajustes||[]).forEach(function(a){aj+=num(a.valor);if(a.recebido!==false)ajR+=num(a.valor);});
+  return {E:E,tD:tD,tR:tR,tA:tA,s:tR-tD,sA:tA-tD,aj:aj,ajR:ajR,f:tR-tD+ajR,fA:tA-tD+aj};}
+function renderCons(){var K=calcCons();document.getElementById("h1").textContent="Relatório de despesas e recebimentos";document.getElementById("h1s").textContent="Junta vários eventos (simulados ou realizados) num relatório só, com o visual da Commanderie.";
+  var evs=SIMS.filter(function(x){return (x.dados||{}).kind!=="consolidado";});
+  var h="<div class='sec'><h2><i>1</i>Relatório</h2><div class='d'>Nome e período do relatório.</div><div class='f2'><label class='l' style='grid-column:1/-1;'><span>Título *</span><input class='inp' id='f_titulo' value='"+esc(S.titulo)+"' placeholder='Ex.: Jantares de 21 e 22 de outubro de 2026' oninput=\"set('titulo',this.value)\"></label><label class='l' style='grid-column:1/-1;'><span>Subtítulo (opcional)</span><input class='inp' value='"+esc(S.subtitulo||"")+"' oninput=\"set('subtitulo',this.value)\"></label><label class='l'><span>Data</span><input class='inp' type='date' value='"+esc(S.data||"")+"' oninput=\"set('data',this.value)\"></label></div></div>";
+  h+="<div class='sec'><h2><i>2</i>Eventos do relatório</h2><div class='d'>Marque os eventos. Para mudar algo de um evento (um membro ou convidado a mais), abra o evento, altere e salve — o relatório atualiza sozinho.</div>"+(evs.length?evs.map(function(x){var on=(S.ids||[]).indexOf(x.id)>=0;var d=Object.assign(novoS(),x.dados||{});var c=calc(d);return "<label style='display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ece0c2;cursor:pointer;'><input type='checkbox' "+(on?"checked":"")+" onchange='togEv(\""+x.id+"\",this.checked)' style='width:18px;height:18px;'><span style='flex:1;'><b style='font-weight:normal;color:var(--navy);font-family:Georgia,serif;font-size:15px;'>"+esc(rotulo(x))+"</b><div class='tag'>despesas "+brl(c.total)+" · saldo "+sbrl(c.real?c.resultadoReal:c.resultado)+"</div></span><a class='tag' style='color:var(--navy);cursor:pointer;' onclick='event.preventDefault();abrirSim(\""+x.id+"\")'>abrir ›</a></label>";}).join(""):"<div class='hint'>Nenhum evento salvo ainda.</div>")+"</div>";
+  h+="<div class='sec'><h2><i>3</i>Ajustes do relatório</h2><div class='d'>Valores que não são de um evento só — ex.: participação dos produtores (+) ou uma despesa comum (−).</div>"+((S.ajustes||[]).length?("<table><tbody>"+S.ajustes.map(function(a,i){return "<tr><td><input class='inp' value='"+esc(a.nome)+"' oninput=\"set('ajustes."+i+".nome',this.value)\" style='width:100%;min-width:160px;'></td><td><span class='money'><input class='inp' inputmode='decimal' value='"+(num(a.valor)?((num(a.valor)<0?"-":"")+fv(Math.abs(num(a.valor)))):"")+"' oninput=\"set('ajustes."+i+".valor',num(this.value))\" onblur='render()'></span></td><td><label class='tag' style='display:inline-flex;gap:4px;align-items:center;cursor:pointer;'><input type='checkbox' "+(a.recebido!==false?"checked":"")+" onchange=\"set('ajustes."+i+".recebido',this.checked,1)\" style='width:auto;'> já realizado</label></td><td><button class='x' onclick='S.ajustes.splice("+i+",1);SUJO=true;render()'>×</button></td></tr>";}).join("")+"</tbody></table><div class='hint'>Use − na frente para valor negativo (ex.: -500,00).</div>"):"")+"<div style='margin-top:8px;'><button class='add' onclick=\"S.ajustes.push({nome:'Participação dos produtores',valor:0,recebido:true});SUJO=true;render()\">+ Ajuste</button></div></div>";
+  h+="<div class='sec'><h2><i>4</i>Consolidado</h2><table class='cons'><thead><tr><th>Descrição</th><th class='n'>Realizado</th><th class='n'>Com valores a receber</th></tr></thead><tbody>"
+    +K.E.map(function(e){return "<tr><td>Despesas · "+esc(dCurta(e.d))+"</td><td class='n'>"+v2(e.C.total)+"</td><td class='n'>"+v2(e.C.total)+"</td></tr>";}).join("")+"<tr class='t'><td>Total de despesas</td><td class='n'>"+v2(K.tD)+"</td><td class='n'>"+v2(K.tD)+"</td></tr>"
+    +K.E.map(function(e){return "<tr><td>Recebimentos · "+esc(dCurta(e.d,1))+"</td><td class='n'>"+v2(e.C.real?e.C.arrecReal:e.C.arrec)+"</td><td class='n'>"+v2(e.C.arrec)+"</td></tr>";}).join("")+"<tr class='t'><td>Total de recebimentos</td><td class='n'>"+v2(K.tR)+"</td><td class='n'>"+v2(K.tA)+"</td></tr>"
+    +"<tr class='t'><td>Saldo dos eventos</td><td class='n "+(K.s<0?"bad":"ok")+"'>"+sbrl(K.s).replace("R$ ","")+"</td><td class='n "+(K.sA<0?"bad":"ok")+"'>"+sbrl(K.sA).replace("R$ ","")+"</td></tr>"
+    +(S.ajustes||[]).filter(function(a){return num(a.valor);}).map(function(a){return "<tr><td>"+esc(a.nome)+"</td><td class='n "+(num(a.valor)<0?"bad":"ok")+"'>"+(a.recebido!==false?sbrl(num(a.valor)).replace("R$ ",""):"—")+"</td><td class='n "+(num(a.valor)<0?"bad":"ok")+"'>"+sbrl(num(a.valor)).replace("R$ ","")+"</td></tr>";}).join("")
+    +"<tr class='f'><td>Saldo final</td><td class='n'>"+sbrl(K.f)+"</td><td class='n'>"+sbrl(K.fA)+"</td></tr></tbody></table></div>";
+  h+="<div class='sec'><h2><i>5</i>Observações</h2><textarea class='inp' rows='3' style='width:100%;' placeholder='Aparece no rodapé do relatório' oninput=\"set('obs',this.value)\">"+esc(S.obs||"")+"</textarea></div>";
+  document.getElementById("form").innerHTML=h;side();}
+function sideCons(){var K=calcCons();document.getElementById("side").innerHTML="<div class='res'><h3>Saldo final</h3><div class='row'><span>Despesas ("+K.E.length+" eventos)</span><b>"+brl(K.tD)+"</b></div><div class='row'><span>Recebido</span><b>"+brl(K.tR)+"</b></div>"+(K.aj?("<div class='row'><span>Ajustes</span><b>"+sbrl(K.ajR)+"</b></div>"):"")+"<div class='row tot'><span>Realizado</span><b>"+sbrl(K.f)+"</b></div><div class='row' style='border:none;'><span>Com valores a receber</span><b>"+sbrl(K.fA)+"</b></div></div><button class='btn v' style='width:100%;' onclick='salvarSim()'>&#128190; Salvar</button>"+(SUJO?"<div class='hint' style='text-align:center;margin-top:6px;color:#b06a1f;'>alterações ainda não salvas</div>":"");}
+function togEv(id,on){S.ids=(S.ids||[]).filter(function(x){return x!==id;});if(on)S.ids.push(id);SUJO=true;render();}
+function dCurta(d,soData){var dt=d.data?new Date(d.data+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):"";return soData?(dt||d.titulo):((dt?dt+" ":"")+(d.local||d.titulo||""));}
+// ---------- impressão (visual Commanderie) ----------
+var FONTS="<link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Mulish:ital,wght@0,400;0,600;0,700;1,400&display=swap' rel='stylesheet'>";
+var CSSP="@page{size:A4 portrait;margin:0;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;background:#e9e4d8;font-family:Mulish,Arial,sans-serif;color:#1e2a56;}"
+ +".pg{width:210mm;min-height:297mm;margin:0 auto 10px;background:#f3ede1;padding:9mm;page-break-after:always;position:relative;}.pg:last-child{page-break-after:auto;}"
+ +".fr{border:1.4px solid #1e2a56;outline:1px solid #b08a3a;outline-offset:-5px;min-height:279mm;padding:13mm 13mm 18mm;position:relative;}"
+ +".top{text-align:center;font-size:9.5px;letter-spacing:4px;font-weight:700;}.top i{display:block;width:40px;height:1px;background:#b08a3a;margin:8px auto 0;}"
+ +"h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:36px;line-height:1.08;text-align:center;margin:22px 0 6px;}.subt{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;text-align:center;margin-bottom:20px;}"
+ +".kp{display:flex;background:#1e2a56;color:#fff;}.kp div{flex:1;text-align:center;padding:14px 8px 12px;}.kp div+div{border-left:1px solid rgba(255,255,255,.25);}.kp span{display:block;font-size:8.5px;letter-spacing:2.5px;}.kp b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:32px;margin:4px 0 2px;}.kp small{font-size:8.5px;font-style:italic;color:#d9d3c3;}"
+ +".sh{text-align:center;font-size:9px;letter-spacing:3px;color:#b08a3a;font-weight:700;margin:22px 0 10px;}.cols{display:flex;gap:18px;}.cols>div{flex:1;min-width:0;}.ev{border-top:1px solid #1e2a56;padding-top:8px;margin-bottom:12px;}.ev .dd{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:12px;}.ev h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;margin:0 0 8px;}"
+ +".lb{font-size:8px;letter-spacing:2.5px;color:#b08a3a;font-weight:700;margin:10px 0 3px;}.t{width:100%;border-collapse:collapse;font-size:10px;}.t td{padding:5px 0;border-bottom:1px solid #d9cfb6;}.t td.n{text-align:right;white-space:nowrap;padding-left:6px;}.t tr.s td{font-weight:700;border-top:1px solid #1e2a56;}.t tr.i td{font-style:italic;color:#6a6458;}"
+ +".sd{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;margin-top:8px;}.sd b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:19px;}"
+ +".neg{color:#8f1d24;}.pos{color:#2f6b3a;}.ft{position:absolute;left:13mm;right:13mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:1px;color:#6a6458;}"
+ +".hd2{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:2.5px;font-weight:700;border-bottom:1px solid #1e2a56;padding-bottom:8px;}.hd2 span+span{font-weight:400;color:#6a6458;}"
+ +"h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:30px;margin:26px 0 0;}.it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:14px;margin-bottom:16px;}"
+ +".ct{width:100%;border-collapse:collapse;font-size:10.5px;}.ct th{font-size:8px;letter-spacing:2px;color:#b08a3a;text-align:left;padding:7px 4px;border-bottom:1px solid #1e2a56;font-weight:700;}.ct th.n,.ct td.n{text-align:right;}.ct td{padding:8px 4px;border-bottom:1px solid #d9cfb6;}.ct tr.s td{font-weight:700;border-bottom:1px solid #1e2a56;}.ct tr.f td{background:#1e2a56;color:#fff;font-weight:700;padding:11px 8px;}.ct tr.f td.n{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:500;}.nt{font-style:italic;font-size:9px;color:#6a6458;line-height:1.6;margin-top:14px;}"
+ +".chk{display:inline-block;width:10px;height:10px;border:1px solid #1e2a56;}@media screen{.pg{box-shadow:0 2px 10px rgba(0,0,0,.15);margin:14px auto;}}";
+function tbl(L,sub,lbl){return L.map(function(l){return "<tr><td>"+l[0]+"</td><td class='n'>"+v2(l[1])+"</td></tr>";}).join("")+(sub?("<tr class='s'><td>"+lbl+"</td><td class='n'>"+v2(sub)+"</td></tr>"):"");}
+function blocoEv(X){var L=linhasEvento(X),C=L.C;var tR=L.R.reduce(function(t,l){return t+l[1];},0),tA=L.AR.reduce(function(t,l){return t+l[1];},0);
+  var h="<div class='ev'><div class='dd'>"+esc(cap1(fdat(X.data).replace(/ de \d{4}$/,"")))+"</div><h3>"+esc((X.tipo||"Evento")+(X.local?(" no "+X.local):""))+"</h3>"
+    +"<div class='lb'>DESPESAS</div><table class='t'>"+tbl(L.D,C.total,"Total de despesas")+"</table>"
+    +"<div class='lb'>RECEBIMENTOS</div><table class='t'>"+(C.real?(tbl(L.R,null)+"<tr class='s'><td>Total recebido</td><td class='n'>"+v2(tR)+"</td></tr>"+L.AR.map(function(l){return "<tr class='i'><td>"+l[0]+"</td><td class='n'>"+v2(l[1])+"</td></tr>";}).join("")+(L.AR.length?"<tr class='s'><td>Total com valores a receber</td><td class='n'>"+v2(tR+tA)+"</td></tr>":"")):tbl(L.R,C.arrec,"Total previsto"))+"</table>";
+  if(C.real){h+="<div class='sd'><span>Saldo realizado</span><b class='"+(C.resultadoReal<0?"neg":"pos")+"'>"+sbrl(C.resultadoReal)+"</b></div>"+(L.AR.length?"<div class='sd'><span>Com valores a receber</span><b class='"+(C.resultado<0?"neg":"pos")+"'>"+sbrl(C.resultado)+"</b></div>":"");}
+  else h+="<div class='sd'><span>Resultado previsto</span><b class='"+(C.resultado<0?"neg":"pos")+"'>"+sbrl(C.resultado)+"</b></div>";
+  return h+"</div>";}
+function pagina(inner,rod,n,tot){return "<div class='pg'><div class='fr'>"+inner+"<div class='ft'><span>Commanderie de Bordeaux au Brésil"+(rod?(" · "+rod):"")+"</span><span>"+n+" / "+tot+"</span></div></div></div>";}
+function imprimir(modo){var pgs=[];
+  if(isCons()){var K=calcCons();if(!K.E.length){alert("Marque pelo menos um evento no relatório.");return;}
+    var ajTxt=K.aj?(K.aj>0?", já com "+(S.ajustes||[]).filter(function(a){return num(a.valor);}).map(function(a){return a.nome.toLowerCase();}).join(" e "):""):"";
+    var p1="<div class='top'>COMMANDERIE DE BORDEAUX AU BRÉSIL<i></i></div><h1>Relatório de despesas<br>e recebimentos</h1><div class='subt'>"+esc(S.subtitulo||S.titulo)+"</div>"
+      +"<div class='kp'><div><span>SALDO FINAL REALIZADO</span><b>"+sbrl(K.f)+"</b><small>"+(K.f<0?"negativo":"positivo")+ajTxt+"</small></div><div><span>COM VALORES A RECEBER</span><b>"+sbrl(K.fA)+"</b><small>"+(K.fA<0?"negativo":"positivo")+(K.tA-K.tR?(", após receber "+brl(K.tA-K.tR)):"")+"</small></div></div>"
+      +"<div class='sh'>OS EVENTOS</div>";
+    var blocos=K.E.map(function(e){return blocoEv(e.d);});for(var i=0;i<blocos.length;i+=2)p1+="<div class='cols'><div>"+blocos[i]+"</div><div>"+(blocos[i+1]||"")+"</div></div>";
+    pgs.push(p1);
+    var p2="<div class='hd2'><span>RELATÓRIO DE DESPESAS E RECEBIMENTOS</span><span>CONSOLIDADO</span></div><h2>Consolidado "+(K.E.length===2?"dos dois eventos":"dos eventos")+"</h2><div class='it'>Valores em reais (R$)</div><table class='ct'><thead><tr><th>DESCRIÇÃO</th><th class='n'>REALIZADO</th><th class='n'>COM VALORES A RECEBER</th></tr></thead><tbody>"
+      +K.E.map(function(e){return "<tr><td>Despesas · "+esc(dCurta(e.d))+"</td><td class='n'>"+v2(e.C.total)+"</td><td class='n'>"+v2(e.C.total)+"</td></tr>";}).join("")+"<tr class='s'><td>Total de despesas</td><td class='n'>"+v2(K.tD)+"</td><td class='n'>"+v2(K.tD)+"</td></tr>"
+      +K.E.map(function(e){return "<tr><td>Recebimentos · "+esc(dCurta(e.d,1))+"</td><td class='n'>"+v2(e.C.real?e.C.arrecReal:e.C.arrec)+"</td><td class='n'>"+v2(e.C.arrec)+"</td></tr>";}).join("")+"<tr class='s'><td>Total de recebimentos</td><td class='n'>"+v2(K.tR)+"</td><td class='n'>"+v2(K.tA)+"</td></tr>"
+      +"<tr class='s'><td>Saldo "+(K.E.length===2?"dos dois eventos":"dos eventos")+"</td><td class='n "+(K.s<0?"neg":"pos")+"'>"+sbrl(K.s).replace("R$ ","")+"</td><td class='n "+(K.sA<0?"neg":"pos")+"'>"+sbrl(K.sA).replace("R$ ","")+"</td></tr>"
+      +(S.ajustes||[]).filter(function(a){return num(a.valor);}).map(function(a){return "<tr><td class='"+(num(a.valor)<0?"neg":"pos")+"'>"+esc(a.nome)+"</td><td class='n "+(num(a.valor)<0?"neg":"pos")+"'>"+(a.recebido!==false?sbrl(num(a.valor)).replace("R$ ",""):"—")+"</td><td class='n "+(num(a.valor)<0?"neg":"pos")+"'>"+sbrl(num(a.valor)).replace("R$ ","")+"</td></tr>";}).join("")
+      +"<tr class='f'><td>Saldo final</td><td class='n'>"+sbrl(K.f).replace("R$ ","")+"</td><td class='n'>"+sbrl(K.fA).replace("R$ ","")+"</td></tr></tbody></table>"
+      +"<div class='nt'>“Realizado” considera apenas os valores já recebidos. “Com valores a receber” inclui também o que ainda falta receber"+(S.obs?(". "+esc(S.obs)):".")+"</div>";
+    pgs.push(p2);}
+  else{var L=linhasEvento(S),C=L.C,p=S.p,real=C.real;
+    var kp=real?("<div class='kp'><div><span>SALDO REALIZADO</span><b>"+sbrl(C.resultadoReal)+"</b><small>com "+brl(C.arrecReal)+" recebidos</small></div><div><span>COM VALORES A RECEBER</span><b>"+sbrl(C.resultado)+"</b><small>"+(C.arrec-C.arrecReal?("após receber "+brl(C.arrec-C.arrecReal)):"tudo já recebido")+"</small></div></div>")
+      :("<div class='kp'><div><span>CUSTO TOTAL</span><b>"+brl(C.total)+"</b><small>"+brl(C.porPessoa)+" por pessoa presente</small></div><div><span>MEMBRO PRECISA PAGAR</span><b>"+(p.mp?brl0(arred(C.nec,C.ar)):"—")+"</b><small>com convidado a "+brl0(C.vc)+"</small></div><div><span>RESULTADO COM "+brl0(C.vm)+"</span><b>"+sbrl(C.resultado).replace(",00","")+"</b><small>"+(C.resultado>=0?"cobre todas as despesas":"não cobre as despesas")+"</small></div></div>");
+    var p1="<div class='top'>COMMANDERIE DE BORDEAUX AU BRÉSIL<i></i></div><h1>"+(real?"Relatório de despesas<br>e recebimentos":"Simulação de custo")+"</h1><div class='subt'>"+esc(S.titulo||"")+(S.data?(" · "+esc(new Date(S.data+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}))):"")+"</div>"+kp
+      +"<div class='sh'>O EVENTO</div>"
+      +"<div class='cols'><div>"+blocoEv(S)+"</div><div><div class='ev'><div class='dd'>quem vem</div><h3>Pessoas</h3><table class='t'><tr><td>Membros que pagam</td><td class='n'>"+(p.mp||0)+"</td></tr><tr><td>Convidados que pagam</td><td class='n'>"+(p.cp||0)+"</td></tr><tr><td>Membros / Conselho (cortesia)</td><td class='n'>"+(p.mc||0)+"</td></tr><tr><td>Convidados de cortesia</td><td class='n'>"+(p.cc||0)+"</td></tr><tr class='s'><td>Total de pessoas</td><td class='n'>"+C.P+"</td></tr></table>"
+      +"<div class='lb'>VALORES</div><table class='t'><tr><td>Valor por membro</td><td class='n'>"+v2(C.vm)+"</td></tr><tr><td>Valor por convidado</td><td class='n'>"+v2(C.vc)+"</td></tr>"+(real?"":"<tr><td>Membro precisaria pagar (cobre tudo)</td><td class='n'>"+(p.mp?v2(arred(C.nec,C.ar)):"—")+"</td></tr><tr><td>Mesmo valor para todos</td><td class='n'>"+(C.pag?v2(arred(C.igual,C.ar)):"—")+"</td></tr>")+"</table>"
+      +(C.minM&&C.vm?("<div class='nt' style='margin-top:8px;'>A "+brl0(C.vm)+" por membro, o evento fecha a conta com no mínimo <b>"+C.minM+" membros pagantes</b>.</div>"):"")+"</div></div></div>";
+    if(!real){var lin=[],base=p.mp||0,ini=Math.max(1,base-6);for(var m=ini;m<=base+6;m+=2)lin.push(m);if(lin.indexOf(base)<0&&base>0){lin.push(base);lin.sort(function(a,b){return a-b;});}
+      p1+="<div class='sh' style='margin-top:10px;'>E SE VIEREM MAIS OU MENOS MEMBROS?</div><table class='ct'><thead><tr><th>MEMBROS QUE PAGAM</th><th class='n'>PESSOAS</th><th class='n'>CUSTO TOTAL</th><th class='n'>MEMBRO PRECISARIA PAGAR</th><th class='n'>RESULTADO A "+brl0(C.vm)+"</th></tr></thead><tbody>"+lin.map(function(mm){var X=JSON.parse(JSON.stringify(S));X.p.mp=mm;var c=calc(X);return "<tr"+(mm===base?" class='s'":"")+"><td>"+mm+"</td><td class='n'>"+c.P+"</td><td class='n'>"+v2(c.total)+"</td><td class='n'>"+v2(arred(c.nec,c.ar))+"</td><td class='n "+(c.resultado<0?"neg":"pos")+"'>"+sbrl(c.resultado).replace("R$ ","")+"</td></tr>";}).join("")+"</tbody></table>";}
+    if(S.obs)p1+="<div class='nt'>"+esc(S.obs)+"</div>";
+    pgs.push(p1);
+    if(S.lista.length){var ord=["mp","cp","mc","cc"];var LL=S.lista.slice().sort(function(a,b){return ord.indexOf(a.cat)-ord.indexOf(b.cat)||a.nome.localeCompare(b.nome);});
+      pgs.push("<div class='hd2'><span>"+esc((S.titulo||"").toUpperCase())+"</span><span>LISTA DE PRESENÇA</span></div><h2>Lista de presença</h2><div class='it'>"+LL.length+" pessoas"+(S.data?(" · "+new Date(S.data+"T12:00:00").toLocaleDateString("pt-BR")):"")+"</div><table class='ct'><thead><tr><th>Nº</th><th>NOME</th><th>TIPO</th><th>SITUAÇÃO</th><th>OBS.</th><th class='n'>PRESENTE</th></tr></thead><tbody>"
+        +LL.map(function(x,i){var pg=x.cat==="mp"||x.cat==="cp";return "<tr><td>"+(i+1)+"</td><td style=\"font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;\">"+esc(x.nome)+"</td><td>"+(x.cat==="mp"||x.cat==="mc"?"Membro":"Convidado")+"</td><td>"+(pg?("Paga "+brl0(x.cat==="mp"?C.vm:C.vc)):"Cortesia")+"</td><td>"+esc(x.obs||"")+"</td><td class='n'><span class='chk'></span></td></tr>";}).join("")+"</tbody></table><div class='nt'>Assinale a coluna Presente na chegada.</div>");}}
+  var html=pgs.map(function(x,i){return pagina(x,"",i+1,pgs.length);}).join("");
+  var w=window.open("","_blank");if(!w){alert("Permita janelas pop-up para imprimir.");return;}
+  var nome=(S.titulo||"relatorio").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  var bar="<div class='tb'><span>"+esc(S.titulo||"Relatório")+"</span><button onclick='baixarPDF()'>&#128196; Baixar PDF</button><button onclick='window.print()'>&#128424; Imprimir</button><span id='pm'></span></div>";
+  var js="var NOME="+JSON.stringify(nome)+";function lib(u){return new Promise(function(ok,er){var x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=function(){er('não consegui carregar '+u)};document.head.appendChild(x);});}function baixarPDF(){var m=document.getElementById('pm');m.textContent='Gerando o PDF…';Promise.all([window.html2canvas?1:lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),window.jspdf?1:lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).then(function(){return document.fonts?document.fonts.ready:1;}).then(function(){var P=[].slice.call(document.querySelectorAll('.pg'));var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});var i=0;function prox(){if(i>=P.length){pdf.save(NOME+'.pdf');m.textContent='✔ PDF baixado';return;}var el=P[i];html2canvas(el,{scale:2,backgroundColor:'#f3ede1',useCORS:true,logging:false}).then(function(c){if(i)pdf.addPage();var h=c.height/c.width*210;var w=210;if(h>297){w=210*297/h;h=297;}pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(210-w)/2,0,w,h);i++;prox();}).catch(function(e){m.textContent='Erro: '+e;});}prox();}).catch(function(e){m.textContent='Erro: '+e+' — use Imprimir e escolha Salvar como PDF.';});}"
+    +"window.onload=function(){setTimeout(function(){"+(modo==="pdf"?"baixarPDF();":"window.print();")+"},800);};";
+  w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>"+esc(S.titulo||"Relatório")+"</title>"+FONTS+"<style>"+CSSP+".tb{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#1e2a56;color:#f3e3bd;padding:10px;font-family:Arial,sans-serif;font-size:13px;}.tb button{background:#b08a3a;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;}@media print{.tb{display:none;}}</style></head><body>"+bar+html+"<script>"+js+"<\/script></body></html>");w.document.close();}
+document.addEventListener("DOMContentLoaded",init);
+</script><script src="js/painel-shell.js?v=20261212" data-esconder=".dtop"></script><script src="/js/redes-rodape.js?v=4" defer></script>
+</body></html>

@@ -66,8 +66,15 @@ body.og .brasao{width:150px}body.og h1{font-size:62px}body.og .lang,body.og .sep
 @keyframes escreve{to{clip-path:inset(-30% -4% -30% -4%);-webkit-clip-path:inset(-30% -4% -30% -4%)}}
 @media (prefers-reduced-motion:reduce){.sig .rub,.sig .esc{clip-path:none;-webkit-clip-path:none}.ass.assina .sig .rub,.ass.assina .sig .esc{animation:none}}
 body.og .sig .rub,body.og .sig .esc{clip-path:none;-webkit-clip-path:none}
+
+/* botão voltar */
+.volta{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:5;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efe6cf;text-decoration:none;background:rgba(15,22,48,.78);border:1px solid rgba(210,178,106,.6);border-radius:20px;padding:8px 14px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.volta:hover{background:rgba(210,178,106,.2)}
+body.og .volta{display:none}
+@media (max-width:520px){.wrap{padding-top:58px}}
 </style></head><body>
 <canvas id="neve" aria-hidden="true"></canvas>
+<a class="volta" id="volta" href="index.html">&#8592; Voltar</a>
 <div class="wrap"><div class="card" role="article" aria-label="Cartão de Boas Festas">
   <span class="canto a"></span><span class="canto b"></span><span class="canto c"></span><span class="canto d"></span>
   <svg class="deco ramo" viewBox="0 0 140 90" aria-hidden="true"><g fill="none" stroke="#d2b26a" stroke-width="1.2" stroke-linecap="round"><path d="M8 20 C40 22 70 34 118 70"/><path d="M30 23 l-6 -12 M30 23 l-12 2 M50 29 l-4 -13 M50 29 l-13 4 M70 38 l-2 -13 M70 38 l-12 6 M90 50 l1 -13 M90 50 l-11 8 M106 61 l4 -11 M106 61 l-9 9"/></g><g fill="#8f1d24"><circle cx="44" cy="36" r="3.4"/><circle cx="50" cy="40" r="3"/><circle cx="40" cy="41" r="2.7"/></g><g fill="#d2b26a"><circle cx="84" cy="57" r="2.2"/><circle cx="24" cy="30" r="1.8"/></g></svg>
@@ -95,6 +102,9 @@ body.og .sig .rub,body.og .sig .esc{clip-path:none;-webkit-clip-path:none}
 <script>
 (function(){var q=new URLSearchParams(location.search);
   if(q.get("og")){document.body.classList.add("og");}
+  (function(){var b=document.getElementById("volta"),r="";try{var u=new URL(document.referrer);if(u.origin===location.origin&&!/boas-festas/.test(u.pathname))r=u.pathname+u.search+u.hash;}catch(e){}
+    if(r){b.href=r;b.innerHTML="&#8592; "+(/painel-conselho|painel-/.test(r)?"Painel do Conselho":(/painel=1|area-do-socio/.test(r)?"Painel do Comendador":"Voltar"));b.onclick=function(e){if(history.length>1){e.preventDefault();history.back();}};}
+    else{b.href="index.html";b.innerHTML="&#8592; Site da Commanderie";}})();
   function limpa(s){return (s||"").replace(/[<>]/g,"").trim().slice(0,40);}
   var n=limpa(q.get("n")),t=(q.get("t")||"c").toLowerCase(),f=q.get("f")==="1";
   var pt,fr;

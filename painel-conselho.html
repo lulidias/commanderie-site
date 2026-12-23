@@ -838,7 +838,7 @@ async function bfEnviarEmail(){var L=BF.m.filter(function(m){return BF.sel[m.id]
   var ja=L.filter(function(m){return (BF.env[m.id]||{}).email;}).length;
   if(!confirm("Enviar o cartão de Boas Festas por e-mail para "+L.length+" membro(s)?"+(ja?"\n\nAtenção: "+ja+" deles já receberam por e-mail.":"")))return;
   var b=document.getElementById("bfEnv"),msg=document.getElementById("bfMsg");b.disabled=true;b.innerHTML="Enviando…";
-  var itens=L.map(function(m){var S=bfSaud(m);return {id:m.id,pt:S.pt,fr:S.fr,link:bfLink(m)};});var r=await sb.rpc("boas_festas_enviar",{p_itens:itens});
+  var itens=L.map(function(m){var S=bfSaud(m);return {id:m.id,pt:S.pt,fr:S.fr,sem:bfSem(m),link:bfLink(m)};});var r=await sb.rpc("boas_festas_enviar",{p_itens:itens});
   if(r.error){msg.innerHTML="<span style=\"color:#8f1d24;\">Erro: "+esc(r.error.message)+(/boas_festas_enviar/.test(r.error.message)?" — rode o SQL boas_festas_2026.sql no Supabase.":"")+"</span>";bfConta();return;}
   msg.innerHTML="<span style=\"color:#2f6b3a;\">&#10003; "+(r.data||0)+" e-mail(s) enviado(s).</span>";var agora=new Date().toISOString();L.forEach(function(m){(BF.env[m.id]=BF.env[m.id]||{}).email=agora;delete BF.sel[m.id];});renderFestas();}
 function renderCaixa(){

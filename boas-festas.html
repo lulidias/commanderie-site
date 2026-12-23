@@ -103,8 +103,13 @@ body.og .volta{display:none}
 (function(){var q=new URLSearchParams(location.search);
   if(q.get("og")){document.body.classList.add("og");}
   (function(){var b=document.getElementById("volta"),r="";try{var u=new URL(document.referrer);if(u.origin===location.origin&&!/boas-festas/.test(u.pathname))r=u.pathname+u.search+u.hash;}catch(e){}
-    if(r){b.href=r;b.innerHTML="&#8592; "+(/painel-conselho|painel-/.test(r)?"Painel do Conselho":(/painel=1|area-do-socio/.test(r)?"Painel do Comendador":"Voltar"));b.onclick=function(e){if(history.length>1){e.preventDefault();history.back();}};}
-    else{b.href="index.html";b.innerHTML="&#8592; Site da Commanderie";}})();
+    var nome=function(x){return /painel-conselho|painel-|adega|factures/.test(x)?"Painel do Conselho":(/painel=1|area-do-socio|livro-de-ouro/.test(x)?"Painel do Comendador":"Voltar");};
+    if(r){b.href=r;b.innerHTML="&#8592; "+nome(r);}
+    else{b.href="index.html?painel=1";b.innerHTML="&#8592; Painel do Comendador";}
+    b.onclick=function(e){
+      if(r&&history.length>1){e.preventDefault();history.back();return;}          /* volta exatamente para a página anterior */
+      if(window.opener&&!window.opener.closed){e.preventDefault();window.close();setTimeout(function(){location.href=b.href;},300);return;} /* aberto em outra aba: fecha e volta */
+    };})();
   function limpa(s){return (s||"").replace(/[<>]/g,"").trim().slice(0,40);}
   var n=limpa(q.get("n")),t=(q.get("t")||"c").toLowerCase(),f=q.get("f")==="1";
   var pt,fr;

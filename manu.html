@@ -515,7 +515,7 @@ async function iniciar(){var st=document.getElementById("st");
   var u=(await sb.auth.getUser()).data.user;
   if(u){var m=await sb.from("membros").select("nome,grau").eq("user_id",u.id).maybeSingle();var g=((m&&m.data&&m.data.grau)||"").toLowerCase(),nm=((m&&m.data&&m.data.nome)||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
     if(/gr[aã]o/.test(g)||/^luli\b/.test(nm)){document.getElementById("abaAces").style.display="";abrir();
-      var s=document.createElement("script");s.src="js/painel-shell.js?v=20261212";s.setAttribute("data-esconder",".dtop");document.body.appendChild(s);return;}}
+      var s=document.createElement("script");s.src="js/painel-shell.js?v=20261223";s.setAttribute("data-esconder",".dtop");document.body.appendChild(s);return;}}
   if(k){var r=await sb.rpc("manu_entrar",{p_token:k});
     if(!r.error&&r.data){var d=r.data;document.getElementById("quem").innerHTML=esc(d.nome||d.email)+(d.empresa?" · "+esc(d.empresa):"")+" · <a href='#' onclick='sairConv();return false;'>Sair</a>";abrir();return;}
     try{localStorage.removeItem("manu_k");}catch(e){}telaLogin("O link expirou ou não é mais válido. Peça um novo abaixo. · Le lien a expiré, demandez-en un nouveau.");return;}
